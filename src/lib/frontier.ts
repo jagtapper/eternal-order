@@ -6,7 +6,7 @@ import { compileMDX } from "next-mdx-remote/rsc";
 import { mdxComponents } from "@/components/content/Mdx";
 
 // Yuga Signal frontier cards. content/yuga-signal/*.mdx,
-// ranked by the weekly frontier slate (not by date).
+// sorted newest-first by publish date (displayOrder/rank break same-day ties).
 
 export { GROKBOT_LINK, YUGA_TEMPLATE_LINK } from "@/lib/yuga-links";
 
@@ -113,7 +113,12 @@ export function getFrontierCards(): FrontierCard[] {
       const { data } = matter(fs.readFileSync(path.join(DIR, f), "utf8"));
       return toCard(f.replace(/\.mdx$/, ""), data);
     })
-    .sort((a, b) => a.displayOrder - b.displayOrder || a.rank - b.rank);
+    .sort(
+      (a, b) =>
+        b.date.localeCompare(a.date) ||
+        a.displayOrder - b.displayOrder ||
+        a.rank - b.rank,
+    );
 }
 
 export async function getFrontierCard(

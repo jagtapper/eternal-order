@@ -28,7 +28,12 @@ export function GET() {
   const dir = path.join(process.cwd(), "content", "yuga-signal");
   const items = getFrontierCards()
     .filter((c) => c.status === "Ready" && !c.alternate)
-    .sort((a, b) => a.displayOrder - b.displayOrder || a.rank - b.rank)
+    .sort(
+      (a, b) =>
+        b.date.localeCompare(a.date) ||
+        a.displayOrder - b.displayOrder ||
+        a.rank - b.rank,
+    )
     .map((c) => {
       const raw = fs.readFileSync(path.join(dir, `${c.slug}.mdx`), "utf8");
       const url = `${BASE}/education/yuga-signal/${c.slug}`;
