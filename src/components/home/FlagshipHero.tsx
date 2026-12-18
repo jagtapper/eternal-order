@@ -1,4 +1,5 @@
 import { HeroMedia } from "@/components/home/HeroMedia";
+import { VedicTerm } from "@/components/VedicTerm";
 
 const pills = [
   { href: "#desks", label: "Latest dispatches" },
@@ -7,7 +8,10 @@ const pills = [
 
 export function FlagshipHero() {
   return (
-    <section className="relative h-[90dvh] min-h-[32rem] overflow-hidden bg-ink">
+    <section
+      id="enter-eternal-order"
+      className="relative h-[88dvh] min-h-[32rem] scroll-mt-0 overflow-hidden bg-ink"
+    >
       <HeroMedia />
 
       <div
@@ -29,7 +33,7 @@ export function FlagshipHero() {
             data-hero-item
             className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold"
           >
-            Eternal Order · Sanatan Dharma
+            Eternal Order · <VedicTerm id="sanatan-dharma">Sanatan Dharma</VedicTerm>
           </p>
           <h1
             data-hero-item
@@ -41,7 +45,7 @@ export function FlagshipHero() {
             data-hero-item
             className="mt-5 max-w-md text-[15px] leading-relaxed text-ivory-dim md:text-lg"
           >
-            Four faculties of mind. Four Yugas. Four aims.
+            Four faculties of mind. Four <VedicTerm id="yuga">Yugas</VedicTerm>. Four aims.
           </p>
           <nav
             data-hero-item

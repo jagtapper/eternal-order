@@ -200,6 +200,111 @@ a {
   border-radius: calc(1.75rem - 0.4rem);
 }
 
+.varna-well {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.varna-scene[data-scene="on"] .varna-well {
+  display: block;
+  position: relative;
+  min-height: 7.5rem;
+}
+
+.varna-scene[data-scene="on"] .varna-copy {
+  position: absolute;
+  inset: 0;
+}
+
+.varna-scene[data-scene="on"] .varna-track {
+  height: 240vh;
+}
+
+.varna-scene[data-scene="on"] .varna-stage {
+  position: sticky;
+  top: var(--stage-top);
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+  height: calc(100dvh - var(--stage-top));
+  padding: 0.5rem 0 0.85rem;
+  overflow: hidden;
+  background: rgb(13 11 10 / 0.78);
+}
+
+@media (min-width: 768px) {
+  .varna-scene[data-scene="on"] .varna-track {
+    height: 360vh;
+  }
+
+  .varna-scene[data-scene="on"] .varna-stage {
+    padding: 0.75rem 0 1rem;
+  }
+}
+
+.vedic-term {
+  cursor: help;
+  border-bottom: 1px dotted rgb(217 139 69 / 0.55);
+  transition: border-color 300ms ease, color 300ms ease;
+}
+
+.vedic-term:hover,
+.vedic-term:focus-visible {
+  border-bottom-color: #d98b45;
+  color: #f5ece0;
+}
+
+.vedic-tip {
+  position: fixed;
+  z-index: 80;
+  display: flex;
+  width: min(16.5rem, calc(100vw - 1.5rem));
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgb(217 139 69 / 0.45);
+  border-radius: 0.85rem;
+  background: #14100c;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.45);
+  pointer-events: none;
+}
+
+.vedic-tip__term {
+  font-family: var(--font-display), serif;
+  font-size: 0.95rem;
+  color: #d98b45;
+}
+
+.vedic-tip__meaning {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #f5ece0;
+}
+
+.enter-order__arrow {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter-order__arrow {
+    animation: enter-nudge 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes enter-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
 .hero-still {
   object-position: center 42%;
 }

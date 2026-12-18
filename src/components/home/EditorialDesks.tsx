@@ -6,8 +6,9 @@ import { FrontierThumb } from "@/components/content/FrontierThumb";
 import { formatDate } from "@/lib/content";
 import type { FrontierCard } from "@/lib/frontier";
 import type { NowNote, Spotlight } from "@/lib/now";
+import { VedicTerm } from "@/components/VedicTerm";
 
-const ROWS = 3;
+const ROWS = 2;
 
 function Desk({
   label,
@@ -22,7 +23,17 @@ function Desk({
     <div className="flex min-w-0 flex-col lg:px-7 lg:first:pl-0 lg:last:pr-0">
       <div className="mb-5 flex items-baseline justify-between gap-3 border-b border-gold/35 pb-3">
         <h3 className="font-display text-[1.35rem] tracking-tight text-ivory">
-          {label}
+          {label === "Yuga Signal" ? (
+            <>
+              <VedicTerm id="yuga">Yuga</VedicTerm> Signal
+            </>
+          ) : label === "Sanatan Spotlight" ? (
+            <>
+              <VedicTerm id="sanatan">Sanatan</VedicTerm> Spotlight
+            </>
+          ) : (
+            label
+          )}
         </h3>
         <Link
           href={href}
@@ -46,7 +57,7 @@ function Meta({ children }: { children: ReactNode }) {
 
 function LeadTitle({ children }: { children: ReactNode }) {
   return (
-    <h4 className="mt-2 line-clamp-3 font-display text-[1.45rem] leading-[1.18] tracking-tight text-ivory transition-colors duration-500 group-hover:text-gold">
+    <h4 className="mt-2 line-clamp-2 font-display text-[1.25rem] leading-[1.18] tracking-tight text-ivory transition-colors duration-500 group-hover:text-gold">
       {children}
     </h4>
   );
@@ -122,25 +133,22 @@ export function EditorialDesks({
     <section
       id="desks"
       aria-labelledby="desks-title"
-      className="scroll-mt-28 border-t border-ivory/10 px-5 py-14 md:px-8 md:py-20"
+      className="flex min-h-[100dvh] scroll-mt-28 flex-col px-5 pb-5 pt-24 md:px-8 md:pt-28"
     >
-      <div className="mx-auto max-w-[1180px]">
-        <div className="max-w-xl" data-reveal>
+      <div className="mx-auto flex w-full max-w-[1180px] flex-1 flex-col">
+        <div className="max-w-xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
             Dispatches
           </p>
           <h2
             id="desks-title"
-            className="mt-3 font-display text-4xl leading-[1.05] tracking-[-0.03em] text-ivory md:text-5xl"
+            className="mt-2 font-display text-4xl leading-[1.05] tracking-[-0.03em] text-ivory md:text-5xl"
           >
             Latest dispatches
           </h2>
         </div>
 
-        <div
-          data-reveal
-          className="mt-12 grid gap-14 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-ivory/10"
-        >
+        <div className="mt-8 grid flex-1 gap-10 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-ivory/10">
           {leadFrontier ? (
             <Desk label="Yuga Signal" href="/education#yuga-signal">
               <Link
@@ -150,7 +158,7 @@ export function EditorialDesks({
                 <FrontierThumb
                   card={leadFrontier}
                   aspect={1.6}
-                  aspectClass="aspect-[16/10]"
+                  aspectClass="aspect-[16/9]"
                 />
                 <Meta>
                   {leadFrontier.source}
@@ -172,7 +180,7 @@ export function EditorialDesks({
           {leadNote ? (
             <Desk label="Michigan Now" href="/now">
               <Link href={leadNote.href ?? "/now"} className="group block">
-                <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="relative aspect-[16/9] overflow-hidden">
                   <Image
                     src={leadNote.cover}
                     alt={leadNote.alt}
@@ -206,7 +214,7 @@ export function EditorialDesks({
                 rel="noopener noreferrer"
                 className="group block"
               >
-                <div className="relative aspect-[16/10] overflow-hidden">
+                <div className="relative aspect-[16/9] overflow-hidden">
                   <Image
                     src={leadSpotlight.cover}
                     alt={leadSpotlight.alt}
@@ -232,6 +240,18 @@ export function EditorialDesks({
               />
             </Desk>
           ) : null}
+        </div>
+
+        <div className="mt-6 flex justify-center pb-2 pt-4">
+          <a
+            href="#enter-eternal-order"
+            className="enter-order inline-flex items-center gap-3 rounded-full border border-gold/45 bg-ink/40 px-5 py-2.5 font-mono text-[12px] uppercase tracking-[0.16em] text-gold transition-colors duration-500 hover:border-gold hover:text-ivory"
+          >
+            Enter Eternal Order
+            <span className="enter-order__arrow" aria-hidden="true">
+              ↓
+            </span>
+          </a>
         </div>
       </div>
     </section>

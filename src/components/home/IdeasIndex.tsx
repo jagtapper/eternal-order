@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { EssayDrawer } from "@/components/home/EssayDrawer";
+import { VedicTerm } from "@/components/VedicTerm";
 import type { Article } from "@/lib/content";
 import {
   antahkarana,
@@ -9,9 +10,29 @@ import {
   mahabhuta,
   panchamrita,
   purusharthas,
-  varnas,
-  yugas,
 } from "@/lib/site";
+
+function IdeaHeading({ title }: { title: string }) {
+  if (title === "Dharma, Artha, Kama, Moksha") {
+    return (
+      <>
+        <VedicTerm id="dharma">Dharma</VedicTerm>,{" "}
+        <VedicTerm id="artha">Artha</VedicTerm>,{" "}
+        <VedicTerm id="kama">Kama</VedicTerm>,{" "}
+        <VedicTerm id="moksha">Moksha</VedicTerm>
+      </>
+    );
+  }
+  if (title === "Ramayana and Mahabharata") {
+    return (
+      <>
+        <VedicTerm id="ramayana">Ramayana</VedicTerm> and{" "}
+        <VedicTerm id="mahabharata">Mahabharata</VedicTerm>
+      </>
+    );
+  }
+  return title;
+}
 
 function Filed({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -60,39 +81,6 @@ const essays: {
   body: ReactNode;
 }[] = [
   {
-    title: "How the Caste System held a Society",
-    thesis: "Division of labor held the society: four functions, none a leftover.",
-    image: "/images/varna-brahmana.jpg",
-    alt: "A study desk of palm-leaf manuscripts and a saffron lamp",
-    body: (
-      <>
-        <p>
-          The working idea was division of labor: knowledge, protection,
-          production, and craft, each necessary, none a leftover. Standing was
-          supposed to be able to move with skill and conduct. The later freeze
-          is what made the map look like a cage.
-        </p>
-        <p>
-          The <em>Purusha Sukta</em> also pictures the four as limbs of one
-          cosmic body. That image is traditional. It is a picture of
-          integration, not a biology lesson.
-        </p>
-        <Series
-          items={varnas.map((item) => ({
-            key: item.slug,
-            sanskrit: item.sanskrit,
-            title: item.title,
-            kicker: item.kicker,
-            body: item.body,
-          }))}
-        />
-        <Filed href="/education/four-varnas">
-          Division of labor, not a ranking
-        </Filed>
-      </>
-    ),
-  },
-  {
     title: "Dharma, Artha, Kama, Moksha",
     thesis: "Four aims of a life, walked as philosophy.",
     image: "/images/dharma-svadharma.jpg",
@@ -116,32 +104,6 @@ const essays: {
         <Filed href="/education/dharma-artha-kama-moksha">
           Read the four aims
         </Filed>
-      </>
-    ),
-  },
-  {
-    title: "Four Yugas",
-    thesis: "A Puranic clock for how dharma, and a people’s memory, thins.",
-    image: "/images/yuga-satya.jpg",
-    alt: "Four gold lamp flames burning evenly in a dark stone courtyard",
-    body: (
-      <>
-        <p>
-          Satya, Treta, Dvapara, Kali. A Puranic clock for how dharma, and with
-          it a people&apos;s memory, thins across ages. Not a scientific
-          calendar. A way of saying: forgetting is not new, and remembering is
-          the work of the thin age.
-        </p>
-        <Series
-          items={yugas.map((item) => ({
-            key: item.slug,
-            sanskrit: item.sanskrit,
-            title: item.title,
-            kicker: `${item.kicker} · ${item.also}`,
-            body: item.body,
-          }))}
-        />
-        <Filed href="/education/four-yugas">Read the four ages</Filed>
       </>
     ),
   },
@@ -171,7 +133,7 @@ const essays: {
     body: (
       <>
         <blockquote>
-          Village, jati, language, and court were all real. They were also how
+          Village, <VedicTerm id="jati">jati</VedicTerm>, language, and court were all real. They were also how
           a people was kept from acting as a people.
         </blockquote>
         <p>
@@ -260,10 +222,15 @@ export function IdeasIndex({ featured }: { featured?: Article }) {
       <>
         <p>
           Vedanta and yoga do not split memory into four kinds. They name four
-          functions of the inner instrument, the <em>antahkarana</em>.{" "}
-          <em>Citta</em> is the store. <em>Manas</em> moves. <em>Buddhi</em>{" "}
-          decides. <em>Ahamkara</em> says I. Ahankar is the same word in a
-          shorter spelling.
+          functions of the inner instrument, the{" "}
+          <em>
+            <VedicTerm id="antahkarana">antahkarana</VedicTerm>
+          </em>
+          . <em><VedicTerm id="citta">Citta</VedicTerm></em> is the store.{" "}
+          <em><VedicTerm id="manas">Manas</VedicTerm></em> moves.{" "}
+          <em><VedicTerm id="buddhi">Buddhi</VedicTerm></em> decides.{" "}
+          <em><VedicTerm id="ahamkara">Ahamkara</VedicTerm></em> says I. Ahankar
+          is the same word in a shorter spelling.
         </p>
         <Series
           items={antahkarana.map((item) => ({
@@ -313,7 +280,7 @@ export function IdeasIndex({ featured }: { featured?: Article }) {
                 />
               </div>
               <h3 className="mt-5 font-display text-[1.85rem] leading-[1.12] tracking-tight text-ivory md:text-[2.05rem]">
-                {card.title}
+                <IdeaHeading title={card.title} />
               </h3>
               <p className="mt-2 max-w-md text-[15px] leading-snug text-ivory-dim">
                 {card.thesis}
