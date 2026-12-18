@@ -7,7 +7,7 @@ export function Epics() {
     <section className="relative min-h-[88vh] overflow-hidden" data-parallax-section>
       <div data-parallax-layer data-speed="-0.12" className="absolute inset-0 scale-110">
         <Image
-          src="/images/epics-rivers.jpg"
+          src="/images/epics-rivers.webp"
           alt="Two riverbanks at dusk joined by a thin filament of saffron light"
           fill
           sizes="100vw"

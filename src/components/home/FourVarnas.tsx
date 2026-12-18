@@ -103,7 +103,7 @@ export function FourVarnas() {
   }, []);
 
   return (
-    <section ref={rootRef} className="varna-scene relative overflow-hidden py-10 md:py-14">
+    <section ref={rootRef} className="varna-scene relative overflow-x-clip py-10 md:py-14">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="sticky top-0 h-[100dvh] overflow-hidden relative">
           <Image

@@ -52,7 +52,7 @@ export function Yugas() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden px-5 py-12 md:px-8 md:py-16">
+    <section className="relative overflow-x-clip px-5 py-12 md:px-8 md:py-16">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="relative sticky top-0 h-[100dvh] overflow-hidden">
           <Image

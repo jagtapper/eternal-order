@@ -8,6 +8,7 @@ import { Subscribe } from "@/components/site/Subscribe";
 import { formatDate, type Article } from "@/lib/content";
 import type { NowNote, Spotlight } from "@/lib/now";
 import type { FrontierCard } from "@/lib/frontier";
+import { homepageStill } from "@/lib/homepage-stills";
 import { kindMeta } from "@/lib/site";
 
 const lanes = [
@@ -15,28 +16,28 @@ const lanes = [
     href: "/education",
     kicker: "Lessons",
     title: "The inner map",
-    image: "/images/cover-antahkarana.jpg",
+    image: "/images/cover-antahkarana.webp",
     alt: "Four gold threads crossing on a dark manuscript page",
   },
   {
     href: "/videos",
     kicker: "Shorts",
     title: "Short posts",
-    image: "/images/note-prana.jpg",
+    image: "/images/note-prana.webp",
     alt: "A single gold filament of light aimed through a dark room",
   },
   {
     href: "/digests",
     kicker: "Digests",
     title: "Weekly pulse",
-    image: "/images/cover-rta.jpg",
+    image: "/images/cover-rta.webp",
     alt: "A night sky reflected in a still well with one gold grain of light",
   },
   {
     href: "/ideas",
     kicker: "Ideas",
     title: "Deeper churn",
-    image: "/images/cover-unity-essay.jpg",
+    image: "/images/cover-unity-essay.webp",
     alt: "Two different wooden doors ajar onto the same dark lane",
   },
 ] as const;
@@ -59,7 +60,7 @@ export function Hero({
     <section className="relative overflow-hidden px-5 pb-4 pt-24 md:px-8 md:pt-[6.75rem]">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <Image
-          src="/images/hero-stepwell.jpg"
+          src="/images/hero-stepwell.webp"
           alt=""
           fill
           priority
@@ -117,7 +118,7 @@ export function Hero({
               <article className="h-full">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-[1.2rem] md:aspect-auto md:h-full md:min-h-[220px]">
                   <Image
-                    src={newest.cover}
+                    src={homepageStill(newest.cover)}
                     alt={newest.alt}
                     fill
                     priority

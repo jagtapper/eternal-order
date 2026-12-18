@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { kindMeta } from "@/lib/site";
 import type { Article } from "@/lib/content";
+import { homepageStill } from "@/lib/homepage-stills";
 
 export function FeaturedFilm({ piece }: { piece?: Article }) {
   if (!piece) return null;
@@ -33,7 +34,7 @@ export function FeaturedFilm({ piece }: { piece?: Article }) {
           <div className="media-frame">
             <div className="relative aspect-[16/9] overflow-hidden">
               <Image
-                src={piece.cover}
+                src={homepageStill(piece.cover)}
                 alt={piece.alt}
                 fill
                 sizes="(max-width: 1180px) 100vw, 1180px"
