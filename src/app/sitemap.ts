@@ -3,7 +3,7 @@ import { getFrontierCards } from "@/lib/frontier";
 import { kindMeta, site } from "@/lib/site";
 
 export default function sitemap() {
-  const staticRoutes = ["", "/education", "/videos", "/digests", "/ideas", "/now", "/about"].map(
+  const staticRoutes = ["", "/education", "/videos", "/digests", "/ideas", "/now", "/spotlight", "/about"].map(
     (path) => ({
       url: `${site.url}${path}`,
       lastModified: new Date(),

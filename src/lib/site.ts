@@ -29,7 +29,7 @@ export const purusharthas = [
     sanskrit: "धर्म",
     kicker: "How you hold the line",
     body: "The restraint that keeps the other three aims from wrecking you. Duty, yes, but also the grain of things: what can be done without lying to yourself.",
-    image: "/images/dharma-svadharma.jpg",
+    image: "/images/dharma-svadharma.webp",
     alt: "A solitary oil lamp burning in a carved stone alcove",
   },
   {
@@ -38,7 +38,7 @@ export const purusharthas = [
     sanskrit: "अर्थ",
     kicker: "The means to stand",
     body: "Livelihood, property, skill, a surplus you can share. The old thought never treated wealth as a sin. It treated unbound appetite as disorder.",
-    image: "/images/dharma-rashtra.jpg",
+    image: "/images/dharma-rashtra.webp",
     alt: "An empty stone assembly hall with a bar of dawn light",
   },
   {
@@ -47,7 +47,7 @@ export const purusharthas = [
     sanskrit: "काम",
     kicker: "Desire with a house around it",
     body: "Love, beauty, children, the ordinary hunger to be close to someone. Not a guilty leftover. A legitimate aim, provided it does not eat the other three.",
-    image: "/images/dharma-kula.jpg",
+    image: "/images/dharma-kula.webp",
     alt: "Two ancestral doorways opening onto a dusk courtyard",
   },
   {
@@ -56,7 +56,7 @@ export const purusharthas = [
     sanskrit: "मोक्ष",
     kicker: "The room that keeps the rest honest",
     body: "Release. The reminder that even a well-run life is not the last word. Without this, dharma becomes policing, artha becomes hoarding, kama becomes appetite with a speech.",
-    image: "/images/dharma-sanatana.jpg",
+    image: "/images/dharma-sanatana.webp",
     alt: "A dark archive corridor of manuscripts ending in saffron light",
   },
 ] as const;
@@ -69,7 +69,7 @@ export const yugas = [
     sanskrit: "सत्य युग",
     kicker: "Dharma on four legs",
     body: "The age of truth. Memory is whole. Speech, act, and inner life still match. Also called Krita: what is done is complete.",
-    image: "/images/yuga-satya.jpg",
+    image: "/images/yuga-satya.webp",
     alt: "Four gold lamp flames burning evenly in a dark stone courtyard",
   },
   {
@@ -79,7 +79,7 @@ export const yugas = [
     sanskrit: "त्रेता युग",
     kicker: "Dharma on three legs",
     body: "A third of the fullness is gone. Ritual and kingship have to carry what once lived unforced. Traditional placement of the Ramayana.",
-    image: "/images/yuga-treta.jpg",
+    image: "/images/yuga-treta.webp",
     alt: "Three ritual fire altars receding in a stone hall at dusk",
   },
   {
@@ -89,7 +89,7 @@ export const yugas = [
     sanskrit: "द्वापर युग",
     kicker: "Dharma on two legs",
     body: "Certainty thins. Kin, law, and desire collide. Traditional placement of the Mahabharata. Memory still works, but it has to be argued for.",
-    image: "/images/yuga-dvapara.jpg",
+    image: "/images/yuga-dvapara.webp",
     alt: "Two facing stone seats across a cracked floor with scattered dice",
   },
   {
@@ -99,7 +99,7 @@ export const yugas = [
     sanskrit: "कलि युग",
     kicker: "Dharma on one leg",
     body: "The store is noisy and short. Forgetting is the weather. Remembering who we are becomes a practice, not a default. That is why a journal like this exists.",
-    image: "/images/yuga-kali.jpg",
+    image: "/images/yuga-kali.webp",
     alt: "A single thin saffron wick burning in a vast dark warehouse",
   },
 ] as const;
@@ -111,7 +111,7 @@ export const varnas = [
     sanskrit: "ब्राह्मण",
     kicker: "Learning and counsel",
     body: "Study, teaching, and advice that can tell power no. In the division of labor this is the knowledge function. Skill and conduct could move a person toward it.",
-    image: "/images/varna-brahmana.jpg",
+    image: "/images/varna-brahmana.webp",
     alt: "A study desk of palm-leaf manuscripts and a saffron lamp",
   },
   {
@@ -120,7 +120,7 @@ export const varnas = [
     sanskrit: "क्षत्रिय",
     kicker: "Protection and public duty",
     body: "The security function: force with a limit, so a household can sleep and a market can open. Recognition and service, not only birth, were how standing was supposed to move.",
-    image: "/images/varna-kshatriya.jpg",
+    image: "/images/varna-kshatriya.webp",
     alt: "A sheathed sword and shield on a stone bench in an empty guard room",
   },
   {
@@ -129,7 +129,7 @@ export const varnas = [
     sanskrit: "वैश्य",
     kicker: "Production and trade",
     body: "Grain, cattle, craft-wealth, commerce. The surplus function. A people that cannot make and trade cannot feed its other work.",
-    image: "/images/varna-vaishya.jpg",
+    image: "/images/varna-vaishya.webp",
     alt: "Brass scales, grain sacks, and coins on a merchant counter",
   },
   {
@@ -138,7 +138,7 @@ export const varnas = [
     sanskrit: "शूद्र",
     kicker: "Craft, service, making",
     body: "The making function: build, mend, serve, keep the ordinary day possible. Not leftover labor. The rest of the system cannot eat without it.",
-    image: "/images/varna-shudra.jpg",
+    image: "/images/varna-shudra.webp",
     alt: "A potter's wheel with wet clay in a dark workshop",
   },
 ] as const;
@@ -150,7 +150,7 @@ export const antahkarana = [
     sanskrit: "चित्त",
     kicker: "The store",
     body: "Mind-stuff. Impressions, habits, the sediment of what you have lived. This is the faculty closest to memory. The others work in it and on it.",
-    image: "/images/mind-citta.jpg",
+    image: "/images/mind-citta.webp",
     alt: "Gold dust settling in layered sediment in a dark stone basin",
   },
   {
@@ -159,7 +159,7 @@ export const antahkarana = [
     sanskrit: "मनस्",
     kicker: "The mover",
     body: "The mind that receives the senses, wavers, wants, and compares. It does not decide. It brings the next thing into view.",
-    image: "/images/mind-manas.jpg",
+    image: "/images/mind-manas.webp",
     alt: "A dark pool with many crossing ripples going different ways",
   },
   {
@@ -168,7 +168,7 @@ export const antahkarana = [
     sanskrit: "बुद्धि",
     kicker: "The judge",
     body: "Discernment. The cut that says this, not that. Without buddhi, memory is only weather and manas never lands.",
-    image: "/images/mind-buddhi.jpg",
+    image: "/images/mind-buddhi.webp",
     alt: "A single sharp blade of saffron light cutting a dark room in two",
   },
   {
@@ -177,7 +177,7 @@ export const antahkarana = [
     sanskrit: "अहंकार",
     kicker: "The I-maker",
     body: "The sense that a thought, a memory, a duty is mine. Needed to walk a life. Ruinous when it swallows the other three.",
-    image: "/images/mind-ahamkara.jpg",
+    image: "/images/mind-ahamkara.webp",
     alt: "A dark bronze hand-mirror standing on a stone floor",
   },
 ] as const;
@@ -189,7 +189,7 @@ export const mahabhuta = [
     sanskrit: "Prthivi",
     role: "Support",
     body: "Solidity, smell, the ground that holds a house.",
-    image: "/images/element-earth.jpg",
+    image: "/images/element-earth.webp",
     alt: "Dark basalt and ochre earth with mineral dust",
   },
   {
@@ -198,7 +198,7 @@ export const mahabhuta = [
     sanskrit: "Apas",
     role: "Cohesion",
     body: "Flow, binding, what moves without going rigid.",
-    image: "/images/element-water.jpg",
+    image: "/images/element-water.webp",
     alt: "Black still water with a single gold ripple",
   },
   {
@@ -207,7 +207,7 @@ export const mahabhuta = [
     sanskrit: "Agni",
     role: "Transformation",
     body: "Heat, form, the cook that can also burn.",
-    image: "/images/element-fire.jpg",
+    image: "/images/element-fire.webp",
     alt: "A single small flame rising from dark charcoal",
   },
   {
@@ -216,7 +216,7 @@ export const mahabhuta = [
     sanskrit: "Vayu",
     role: "Motion",
     body: "Contact, travel, the weather between things.",
-    image: "/images/element-air.jpg",
+    image: "/images/element-air.webp",
     alt: "A thin veil of smoke folding through near-black space",
   },
   {
@@ -225,7 +225,7 @@ export const mahabhuta = [
     sanskrit: "Akasa",
     role: "The field",
     body: "Openness, the room in which the rest can happen.",
-    image: "/images/element-space.jpg",
+    image: "/images/element-space.webp",
     alt: "A near-void field with one distant saffron point of light",
   },
 ] as const;
@@ -237,7 +237,7 @@ export const panchamrita = [
     sanskrit: "Dadhi",
     pairsWith: "Earth",
     body: "Substance that has set.",
-    image: "/images/nectar-curd.jpg",
+    image: "/images/nectar-curd.webp",
     alt: "A brass bowl of thick curd in saffron lamp light",
   },
   {
@@ -246,7 +246,7 @@ export const panchamrita = [
     sanskrit: "Ksheera",
     pairsWith: "Water",
     body: "Flow that still nourishes.",
-    image: "/images/nectar-milk.jpg",
+    image: "/images/nectar-milk.webp",
     alt: "A brass bowl of milk in saffron lamp light",
   },
   {
@@ -255,7 +255,7 @@ export const panchamrita = [
     sanskrit: "Ghrita",
     pairsWith: "Fire",
     body: "What fire has refined.",
-    image: "/images/nectar-ghee.jpg",
+    image: "/images/nectar-ghee.webp",
     alt: "A brass bowl of ghee in saffron lamp light",
   },
   {
@@ -264,7 +264,7 @@ export const panchamrita = [
     sanskrit: "Madhu",
     pairsWith: "Air",
     body: "Gathered from many flights.",
-    image: "/images/nectar-honey.jpg",
+    image: "/images/nectar-honey.webp",
     alt: "A brass bowl of honey in saffron lamp light",
   },
   {
@@ -273,7 +273,7 @@ export const panchamrita = [
     sanskrit: "Sharkara",
     pairsWith: "Space",
     body: "What dissolves and fills.",
-    image: "/images/nectar-sugar.jpg",
+    image: "/images/nectar-sugar.webp",
     alt: "A brass dish of sugar crystals in saffron lamp light",
   },
 ] as const;

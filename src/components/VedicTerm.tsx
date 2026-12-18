@@ -1,9 +1,9 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
   useId,
-  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
@@ -12,138 +12,144 @@ import { createPortal } from "react-dom";
 import {
   vedicGlossary,
   vedicMatchers,
-  type VedicTermKey,
+  type VedicGlossaryId,
 } from "@/data/vedicGlossary";
 
-export function VedicTerm({
-  name,
-  children,
-  className = "",
-}: {
-  name: VedicTermKey;
-  children?: ReactNode;
-  className?: string;
-}) {
-  const entry = vedicGlossary[name];
-  const tipId = useId();
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const tipRef = useRef<HTMLDivElement>(null);
-  const openedByPointer = useRef(false);
-  const wasOpenOnPointer = useRef(false);
-  const lastTouchAt = useRef(0);
-  const [open, setOpen] = useState(false);
+type Pos = { top: number; left: number };
 
-  useLayoutEffect(() => {
-    if (!open) return;
-    const place = () => {
-      const button = buttonRef.current;
-      const tip = tipRef.current;
-      if (!button || !tip) return;
-      const rect = button.getBoundingClientRect();
-      const tipRect = tip.getBoundingClientRect();
-      const pad = 12;
-      let left = rect.left + rect.width / 2 - tipRect.width / 2;
-      left = Math.max(pad, Math.min(left, window.innerWidth - tipRect.width - pad));
-      const preferAbove = rect.top > window.innerHeight * 0.4;
-      let top = preferAbove ? rect.top - tipRect.height - 8 : rect.bottom + 8;
-      if (!preferAbove && top + tipRect.height > window.innerHeight - pad) {
-        top = rect.top - tipRect.height - 8;
-      }
-      if (preferAbove && top < pad) top = rect.bottom + 8;
-      top = Math.max(pad, Math.min(top, window.innerHeight - tipRect.height - pad));
-      tip.style.left = `${left}px`;
-      tip.style.top = `${top}px`;
-      tip.style.visibility = "visible";
-    };
-    place();
-    window.addEventListener("scroll", place, true);
-    window.addEventListener("resize", place);
-    return () => {
-      window.removeEventListener("scroll", place, true);
-      window.removeEventListener("resize", place);
-    };
-  }, [open]);
+export function VedicTerm({
+  id,
+  children,
+}: {
+  id: VedicGlossaryId;
+  children?: ReactNode;
+}) {
+  const entry = vedicGlossary[id];
+  const tipId = useId();
+  const anchorRef = useRef<HTMLSpanElement>(null);
+  const tipRef = useRef<HTMLSpanElement>(null);
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState<Pos>({ top: 0, left: 0 });
+  const pinned = useRef(false);
+  const openedByFocus = useRef(false);
+
+  const place = useCallback(() => {
+    const anchor = anchorRef.current;
+    if (!anchor) return;
+    const rect = anchor.getBoundingClientRect();
+    const width = Math.min(260, window.innerWidth - 24);
+    let left = rect.left;
+    if (left + width > window.innerWidth - 12) {
+      left = window.innerWidth - width - 12;
+    }
+    if (left < 12) left = 12;
+    const tipHeight = tipRef.current?.offsetHeight ?? 72;
+    let top = rect.bottom + 8;
+    if (top + tipHeight > window.innerHeight - 12) {
+      top = Math.max(12, rect.top - tipHeight - 8);
+    }
+    setPos({ top, left });
+  }, []);
+
+  const show = useCallback(
+    (pin: boolean) => {
+      pinned.current = pin;
+      setOpen(true);
+      requestAnimationFrame(place);
+    },
+    [place],
+  );
+
+  const hide = useCallback(() => {
+    pinned.current = false;
+    setOpen(false);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
+    place();
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setOpen(false);
-      }
+      if (event.key === "Escape") hide();
     };
     const onPointer = (event: PointerEvent) => {
-      const target = event.target as Node | null;
-      if (!target) return;
-      if (buttonRef.current?.contains(target) || tipRef.current?.contains(target)) return;
-      setOpen(false);
+      const target = event.target as Node;
+      if (anchorRef.current?.contains(target)) return;
+      if (tipRef.current?.contains(target)) return;
+      hide();
     };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onPointer);
+    const onReposition = () => place();
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    window.addEventListener("scroll", onReposition, true);
+    window.addEventListener("resize", onReposition);
     return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onPointer);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+      window.removeEventListener("scroll", onReposition, true);
+      window.removeEventListener("resize", onReposition);
     };
-  }, [open]);
+  }, [open, hide, place]);
 
   return (
     <>
-      <button
-        ref={buttonRef}
-        type="button"
+      <span
+        ref={anchorRef}
+        role="button"
         tabIndex={0}
-        data-vedic-term={name}
         aria-expanded={open}
         aria-describedby={open ? tipId : undefined}
-        className={`inline cursor-help border-0 bg-transparent p-0 align-baseline font-[inherit] text-[length:inherit] leading-[inherit] tracking-[inherit] text-inherit underline decoration-gold/55 decoration-dotted underline-offset-[0.22em] transition-[text-decoration-color] duration-300 hover:decoration-gold focus-visible:decoration-gold ${className}`}
-        onPointerEnter={(event) => {
-          if (event.pointerType !== "mouse") return;
-          if (Date.now() - lastTouchAt.current < 700) return;
-          setOpen(true);
+        className="vedic-term"
+        onMouseEnter={() => {
+          if (window.matchMedia("(hover: hover)").matches) show(false);
         }}
-        onPointerLeave={(event) => {
-          if (event.pointerType !== "mouse") return;
-          if (document.activeElement === buttonRef.current) return;
-          setOpen(false);
+        onMouseLeave={() => {
+          if (!pinned.current) hide();
         }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
-        onPointerDown={(event) => {
-          event.stopPropagation();
-          openedByPointer.current = true;
-          wasOpenOnPointer.current =
-            buttonRef.current?.getAttribute("aria-expanded") === "true";
-          if (event.pointerType === "touch") lastTouchAt.current = Date.now();
+        onFocus={() => {
+          openedByFocus.current = true;
+          show(true);
+        }}
+        onBlur={(event) => {
+          if (tipRef.current?.contains(event.relatedTarget as Node)) return;
+          openedByFocus.current = false;
+          hide();
         }}
         onClick={(event) => {
           event.preventDefault();
           event.stopPropagation();
-          if (!openedByPointer.current) {
-            setOpen(true);
+          // A tap focuses first, which opens the tip. The click that follows
+          // must not treat that as a second tap and close it again.
+          if (openedByFocus.current) {
+            openedByFocus.current = false;
+            show(true);
             return;
           }
-          openedByPointer.current = false;
-          setOpen(!wasOpenOnPointer.current);
+          if (open && pinned.current) hide();
+          else show(true);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            event.stopPropagation();
+            if (open && pinned.current) hide();
+            else show(true);
+          }
         }}
       >
-        {children ?? entry.label}
-      </button>
+        {children ?? entry.term}
+      </span>
       {open
         ? createPortal(
-            <div
+            <span
               ref={tipRef}
               id={tipId}
               role="tooltip"
-              className="pointer-events-none fixed z-[80] max-w-[16.5rem] rounded-xl border border-gold/35 bg-ink px-3.5 py-2.5 shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
-              style={{ top: 0, left: 0, visibility: "hidden" }}
+              className="vedic-tip"
+              style={{ top: pos.top, left: pos.left }}
             >
-              <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
-                {entry.label}
-              </span>
-              <span className="mt-1 block text-[13px] leading-snug text-ivory-dim">
-                {entry.meaning}
-              </span>
-            </div>,
+              <span className="vedic-tip__term">{entry.term}</span>
+              <span className="vedic-tip__meaning">{entry.meaning}</span>
+            </span>,
             document.body,
           )
         : null}
@@ -157,7 +163,7 @@ export function VedicText({ text }: { text: string }) {
   let index = 0;
 
   while (cursor < text.length) {
-    let best: { at: number; length: number; key: VedicTermKey; raw: string } | null =
+    let best: { at: number; length: number; key: VedicGlossaryId; raw: string } | null =
       null;
     const slice = text.slice(cursor);
     for (const matcher of vedicMatchers) {
@@ -178,7 +184,7 @@ export function VedicText({ text }: { text: string }) {
     }
     if (best.at > cursor) parts.push(text.slice(cursor, best.at));
     parts.push(
-      <VedicTerm key={`${best.key}-${index}`} name={best.key}>
+      <VedicTerm key={`${best.key}-${index}`} id={best.key}>
         {best.raw}
       </VedicTerm>,
     );

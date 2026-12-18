@@ -140,7 +140,7 @@ export function ProtocolSelector({
                     className="rounded-full border border-ivory/12 px-3.5 py-2"
                   >
                     <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
-                      <VedicTerm name={constitutionalTermKey[item.term]}>
+                      <VedicTerm id={constitutionalTermKey[item.term]}>
                         {item.term}
                       </VedicTerm>
                     </span>
@@ -153,7 +153,7 @@ export function ProtocolSelector({
               <details key={active.id} className="group mt-8 max-w-2xl border-t border-ivory/10">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-mono text-[11px] uppercase tracking-[0.16em] text-gold [&::-webkit-details-marker]:hidden">
                   Read daily rhythm &amp;{" "}
-                  <VedicTerm name="rasayana">rasayana</VedicTerm> protocol
+                  <VedicTerm id="rasayana">rasayana</VedicTerm> protocol
                   <span
                     aria-hidden="true"
                     className="text-ivory/40 transition-transform duration-500 group-open:rotate-45 motion-reduce:transition-none"
@@ -164,7 +164,7 @@ export function ProtocolSelector({
                 <div className="grid gap-8 pb-2 md:grid-cols-2">
                   <div>
                     <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
-                      <VedicTerm name="dinacharya">Dinacharya</VedicTerm>
+                      <VedicTerm id="dinacharya">Dinacharya</VedicTerm>
                     </p>
                     <ol className="space-y-3">
                       {active.dinacharya.map((cue, index) => (
@@ -188,7 +188,7 @@ export function ProtocolSelector({
                           <VedicText text={item.note} />
                         </p>
                         <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ivory-dim">
-                          <VedicTerm name="anupana">Anupana</VedicTerm>
+                          <VedicTerm id="anupana">Anupana</VedicTerm>
                           <span className="mx-1.5 text-ivory/25">/</span>
                           <span className="normal-case tracking-normal">{item.anupana}</span>
                         </p>
@@ -223,7 +223,7 @@ export function ProtocolSelector({
           />
           <div className="relative z-[1] mx-auto flex min-h-[34rem] max-w-[1180px] flex-col justify-end px-5 py-12 md:min-h-[40rem] md:px-8 md:py-16">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
-              Classical <VedicTerm name="rasayana">Rasayanas</VedicTerm>
+              Classical <VedicTerm id="rasayana">Rasayanas</VedicTerm>
             </p>
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
               {partnerKeys.map((key) => {

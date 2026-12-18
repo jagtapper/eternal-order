@@ -28,7 +28,7 @@ export function UnityLesson() {
           <div className="media-frame">
             <div className="relative aspect-[16/10] overflow-hidden">
               <Image
-                src="/images/unity-fort.jpg"
+                src="/images/unity-fort.webp"
                 alt="A Deccan mountain fortress at dawn, saffron rim light on dark stone"
                 fill
                 sizes="(max-width: 1024px) 100vw, 55vw"

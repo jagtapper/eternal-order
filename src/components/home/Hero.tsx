@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Atmosphere } from "@/components/motion/Atmosphere";
+import { HeroMedia } from "@/components/home/HeroMedia";
 import { Now } from "@/components/home/Now";
+import { VedicTerm } from "@/components/VedicTerm";
 import { YugaSignalInviteBar } from "@/components/content/YugaSignalInvite";
 import { Subscribe } from "@/components/site/Subscribe";
 import { formatDate, type Article } from "@/lib/content";
 import type { NowNote, Spotlight } from "@/lib/now";
 import type { FrontierCard } from "@/lib/frontier";
+import { homepageStill } from "@/lib/homepage-stills";
 import { kindMeta } from "@/lib/site";
 
 const lanes = [
@@ -14,28 +16,28 @@ const lanes = [
     href: "/education",
     kicker: "Lessons",
     title: "The inner map",
-    image: "/images/cover-antahkarana.jpg",
+    image: "/images/cover-antahkarana.webp",
     alt: "Four gold threads crossing on a dark manuscript page",
   },
   {
     href: "/videos",
     kicker: "Shorts",
     title: "Short posts",
-    image: "/images/note-prana.jpg",
+    image: "/images/note-prana.webp",
     alt: "A single gold filament of light aimed through a dark room",
   },
   {
     href: "/digests",
     kicker: "Digests",
     title: "Weekly pulse",
-    image: "/images/cover-rta.jpg",
+    image: "/images/cover-rta.webp",
     alt: "A night sky reflected in a still well with one gold grain of light",
   },
   {
     href: "/ideas",
     kicker: "Ideas",
     title: "Deeper churn",
-    image: "/images/cover-unity-essay.jpg",
+    image: "/images/cover-unity-essay.webp",
     alt: "Two different wooden doors ajar onto the same dark lane",
   },
 ] as const;
@@ -54,37 +56,37 @@ export function Hero({
   const latestHref = `${kindMeta[newest.kind].href}/${newest.slug}`;
 
   return (
-    <section
-      data-parallax-section
-      className="relative min-h-[100dvh] overflow-hidden"
-    >
-      <div
-        data-parallax-layer
-        data-speed="-0.16"
-        className="absolute inset-0 scale-110"
-      >
+    <>
+    <section className="relative overflow-hidden px-5 pb-4 pt-24 md:px-8 md:pt-[6.75rem]">
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <Image
-          src="/images/hero-stepwell.jpg"
-          alt="An ancient stepwell at night, a shaft of saffron light falling through dark stone"
+          src="/images/hero-stepwell.webp"
+          alt=""
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-center opacity-40"
         />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/70 to-ink" />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/45 to-ink" />
-      <Atmosphere />
-
-      <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-[1180px] flex-col justify-between gap-6 px-5 pb-8 pt-24 md:gap-8 md:px-8 md:pb-12 md:pt-[6.75rem]">
-        <div data-hero-item>
-          <Now notes={notes} spotlights={spotlights} frontier={frontier} />
+      <div className="relative z-10 mx-auto max-w-[1180px]">
+        <Now notes={notes} spotlights={spotlights} frontier={frontier} />
+        <div className="mt-5 flex justify-center">
+          <a
+            href="#enter-eternal-order"
+            className="enter-order inline-flex items-center gap-3 rounded-full border border-gold/45 bg-ink/50 px-5 py-2.5 font-mono text-[12px] uppercase tracking-[0.16em] text-gold transition-colors duration-500 hover:border-gold hover:text-ivory"
+          >
+            Enter Eternal Order
+            <span className="enter-order__arrow" aria-hidden="true">
+              ↓
+            </span>
+          </a>
         </div>
+      </div>
+    </section>
 
-        {frontier.length > 0 ? (
-          <div data-hero-item>
-            <YugaSignalInviteBar />
-          </div>
-        ) : null}
+    <div className="mx-auto flex max-w-[1180px] flex-col gap-6 px-5 py-6 md:gap-8 md:px-8 md:py-8">
+        {frontier.length > 0 ? <YugaSignalInviteBar /> : null}
 
         <div className="flex flex-col gap-6 md:gap-8">
         <div
@@ -116,7 +118,7 @@ export function Hero({
               <article className="h-full">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-[1.2rem] md:aspect-auto md:h-full md:min-h-[220px]">
                   <Image
-                    src={newest.cover}
+                    src={homepageStill(newest.cover)}
                     alt={newest.alt}
                     fill
                     priority
@@ -169,31 +171,37 @@ export function Hero({
           </div>
         </div>
           <Subscribe variant="hero" />
-          <div className="max-w-3xl">
-            <p
-              data-hero-item
-              className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-gold"
-            >
-              Eternal Order
-              <span className="mx-2 text-ivory/30">|</span>
-              Sanatan Dharma
-            </p>
-            <h1
-              data-hero-item
-              className="font-display text-[2.15rem] leading-[1.08] tracking-[-0.035em] text-ivory sm:text-5xl lg:text-[3.35rem]"
-            >
-              A Way of Life, not a Religion.
-            </h1>
-            <p
-              data-hero-item
-              className="mt-4 max-w-xl text-[15px] leading-relaxed text-ivory-dim md:text-base"
-            >
-              Four faculties of mind. Four Yugas. Four aims. A way of life, not
-              a faith you join.
-            </p>
-          </div>
+        </div>
+    </div>
+
+    <section
+      id="enter-eternal-order"
+      className="relative h-[68dvh] min-h-[22rem] overflow-hidden bg-ink"
+    >
+      <HeroMedia />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink via-ink/70 to-ink/15 md:hidden"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-ink via-ink/55 to-transparent md:block"
+        aria-hidden="true"
+      />
+      <div className="relative z-10 mx-auto flex h-full max-w-[1180px] flex-col justify-center px-5 py-10 md:px-8">
+        <div className="max-w-xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
+            Eternal Order · <VedicTerm id="sanatan-dharma">Sanatan Dharma</VedicTerm>
+          </p>
+          <h1 className="mt-3 max-w-[12em] font-display text-[2.15rem] leading-[1.06] tracking-[-0.035em] text-ivory sm:text-5xl lg:text-[3.35rem]">
+            A Way of Life, not a Religion.
+          </h1>
+          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-ivory-dim md:text-base">
+            Four faculties of mind. Four <VedicTerm id="yuga">Yugas</VedicTerm>.
+            Four aims. A way of life, not a faith you join.
+          </p>
         </div>
       </div>
     </section>
+    </>
   );
 }

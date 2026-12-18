@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { VedicTerm } from "@/components/VedicTerm";
 
 export function Epics() {
   return (
     <section className="relative min-h-[88vh] overflow-hidden" data-parallax-section>
       <div data-parallax-layer data-speed="-0.12" className="absolute inset-0 scale-110">
         <Image
-          src="/images/epics-rivers.jpg"
+          src="/images/epics-rivers.webp"
           alt="Two riverbanks at dusk joined by a thin filament of saffron light"
           fill
           sizes="100vw"
@@ -17,11 +18,9 @@ export function Epics() {
 
       <div className="relative mx-auto flex min-h-[88vh] max-w-[1180px] items-end px-5 py-20 md:px-8">
         <div className="max-w-2xl">
-          <h2
-            data-split-reveal
-            className="font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-6xl"
-          >
-            Ramayana and Mahabharata
+          <h2 className="font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-6xl">
+            <VedicTerm id="ramayana">Ramayana</VedicTerm> and{" "}
+            <VedicTerm id="mahabharata">Mahabharata</VedicTerm>
           </h2>
           <p data-reveal className="mt-6 max-w-lg text-base leading-relaxed text-ivory-dim">
             One is about keeping a vow when you have been sent away from the

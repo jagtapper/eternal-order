@@ -92,10 +92,10 @@ export function ProtocolHero() {
 
       <div className="relative z-[1] mx-auto flex h-full max-w-[1180px] flex-col justify-end px-5 pb-10 md:px-8 md:pb-14">
         <p className="relative z-10 font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
-          <VedicTerm name="sharira-sadhana">Sharira-Sadhana</VedicTerm>
+          <VedicTerm id="sharira-sadhana">Sharira-Sadhana</VedicTerm>
           <span className="mx-2 text-ivory/35">·</span>
           <span className="font-deva text-[15px] normal-case tracking-normal">
-            <VedicTerm name="sharira-sadhana">शरीर-साधना</VedicTerm>
+            <VedicTerm id="sharira-sadhana">शरीर-साधना</VedicTerm>
           </span>
         </p>
         <h1 className="relative z-0 mt-4 max-w-[11em] font-display text-4xl leading-[1.02] tracking-[-0.035em] text-ivory sm:text-6xl md:text-7xl">
@@ -103,7 +103,7 @@ export function ProtocolHero() {
         </h1>
         <p className="mt-5 max-w-md text-base leading-relaxed text-ivory-dim md:text-lg">
           Circadian discipline for longevity across the{" "}
-          <VedicTerm name="yuga">Yuga</VedicTerm> cycle.
+          <VedicTerm id="yuga">Yuga</VedicTerm> cycle.
         </p>
         <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center">
           <a
@@ -120,7 +120,7 @@ export function ProtocolHero() {
                   key={item.href}
                   className="rounded-full border border-ivory/15 px-3.5 py-1.5 text-[12px] tracking-[0.08em] text-ivory-dim"
                 >
-                  <VedicTerm name="rasayana">Rasayana</VedicTerm>
+                  <VedicTerm id="rasayana">Rasayana</VedicTerm>
                 </span>
               ) : (
                 <a

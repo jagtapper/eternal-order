@@ -12,10 +12,10 @@ export function VesselCue() {
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <p className="relative z-10 font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
-                <VedicTerm name="sharira-sadhana">Sharira-Sadhana</VedicTerm>
+                <VedicTerm id="sharira-sadhana">Sharira-Sadhana</VedicTerm>
               </p>
               <p className="relative z-10 mt-2 font-deva text-xl text-gold">
-                <VedicTerm name="sharira-sadhana">शरीर-साधना</VedicTerm>
+                <VedicTerm id="sharira-sadhana">शरीर-साधना</VedicTerm>
               </p>
               <h2
                 id="vessel-protocol-cue"
@@ -29,7 +29,7 @@ export function VesselCue() {
                 className="mt-4 max-w-xl text-[15px] leading-relaxed text-ivory-dim md:text-base"
               >
                 Circadian discipline and classical constitutional resilience for
-                longevity across the <VedicTerm name="yuga">Yuga</VedicTerm> cycle.
+                longevity across the <VedicTerm id="yuga">Yuga</VedicTerm> cycle.
               </p>
             </div>
             <div data-reveal className="shrink-0">

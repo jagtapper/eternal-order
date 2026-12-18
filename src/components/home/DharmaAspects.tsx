@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { purusharthas } from "@/lib/site";
+import { VedicTerm } from "@/components/VedicTerm";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -155,11 +156,11 @@ export function DharmaAspects() {
   return (
     <section ref={rootRef} className="aims-scene py-12 md:py-20">
       <div className="mx-auto max-w-[1280px] px-5 md:px-8">
-        <h2
-          data-split-reveal
-          className="scroll-mt-28 max-w-4xl font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-5xl"
-        >
-          Dharma, Artha, Kama, Moksha
+        <h2 className="scroll-mt-28 max-w-4xl font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-5xl">
+          <VedicTerm id="dharma">Dharma</VedicTerm>,{" "}
+          <VedicTerm id="artha">Artha</VedicTerm>,{" "}
+          <VedicTerm id="kama">Kama</VedicTerm>,{" "}
+          <VedicTerm id="moksha">Moksha</VedicTerm>
         </h2>
         <p
           data-reveal

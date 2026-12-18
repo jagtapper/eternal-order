@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { antahkarana } from "@/lib/site";
+import { VedicTerm } from "@/components/VedicTerm";
 
 export function InnerInstrument() {
   return (
@@ -15,10 +16,15 @@ export function InnerInstrument() {
           </h2>
           <p data-reveal className="mt-5 max-w-xl text-base leading-relaxed text-ivory-dim">
             Vedanta and yoga do not split memory into four kinds. They name four
-            functions of the inner instrument, the <em>antahkarana</em>.{" "}
-            <em>Citta</em> is the store. <em>Manas</em> moves. <em>Buddhi</em>{" "}
-            decides. <em>Ahamkara</em> says I. Ahankar is the same word in a
-            shorter spelling.
+            functions of the inner instrument, the{" "}
+            <em>
+              <VedicTerm id="antahkarana">antahkarana</VedicTerm>
+            </em>
+            . <em><VedicTerm id="citta">Citta</VedicTerm></em> is the store.{" "}
+            <em><VedicTerm id="manas">Manas</VedicTerm></em> moves.{" "}
+            <em><VedicTerm id="buddhi">Buddhi</VedicTerm></em> decides.{" "}
+            <em><VedicTerm id="ahamkara">Ahamkara</VedicTerm></em> says I.
+            Ahankar is the same word in a shorter spelling.
           </p>
         </div>
 

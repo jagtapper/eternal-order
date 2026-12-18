@@ -4,6 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { yugas } from "@/lib/site";
+import { VedicTerm } from "@/components/VedicTerm";
+import type { VedicGlossaryId } from "@/data/vedicGlossary";
+
+const yugaTerm: Record<string, VedicGlossaryId> = {
+  satya: "satya",
+  treta: "treta",
+  dvapara: "dvapara",
+  kali: "kali",
+};
 
 export function Yugas() {
   const listRef = useRef<HTMLOListElement>(null);
@@ -43,17 +52,30 @@ export function Yugas() {
   }, []);
 
   return (
-    <section className="px-5 py-24 md:px-8 md:py-32">
-      <div className="mx-auto max-w-[1180px]">
+    <section className="relative overflow-x-clip px-5 py-12 md:px-8 md:py-16">
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="relative sticky top-0 h-[100dvh] overflow-hidden">
+          <Image
+            src="/home/yuga-cycle-backdrop.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-right opacity-40"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/84 to-ink/45" />
+        </div>
+      </div>
+      <div className="relative mx-auto max-w-[1180px]">
         <div className="max-w-2xl">
-          <h2
-            data-split-reveal
-            className="font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-6xl"
-          >
-            Four Yugas
+          <h2 className="font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-6xl">
+            Four <VedicTerm id="yuga">Yugas</VedicTerm>
           </h2>
           <p data-reveal className="mt-5 max-w-xl text-base leading-relaxed text-ivory-dim">
-            Satya, Treta, Dvapara, Kali. A Puranic clock for how dharma, and
+            <VedicTerm id="satya">Satya</VedicTerm>,{" "}
+            <VedicTerm id="treta">Treta</VedicTerm>,{" "}
+            <VedicTerm id="dvapara">Dvapara</VedicTerm>,{" "}
+            <VedicTerm id="kali">Kali</VedicTerm>. A Puranic clock for how{" "}
+            <VedicTerm id="dharma">dharma</VedicTerm>, and
             with it a people&apos;s memory, thins across ages. Not a scientific
             calendar. A way of saying: forgetting is not new, and remembering
             is the work of the thin age.
@@ -62,7 +84,7 @@ export function Yugas() {
 
         <ol
           ref={listRef}
-          className="relative mt-16 list-none space-y-14 pl-8 md:pl-12"
+          className="relative mt-10 list-none space-y-10 pl-8 md:pl-12"
         >
           <span
             className="absolute bottom-6 left-[11px] top-6 w-px bg-ivory/10 md:left-[15px]"
@@ -96,7 +118,9 @@ export function Yugas() {
                 <div className="md:col-span-6">
                   <p className="font-deva text-xl text-gold">{yuga.sanskrit}</p>
                   <h3 className="mt-2 font-display text-3xl tracking-tight text-ivory md:text-4xl">
-                    {yuga.title}
+                    <VedicTerm id={yugaTerm[yuga.slug] ?? "yuga"}>
+                      {yuga.title}
+                    </VedicTerm>
                   </h3>
                   <p className="mt-2 text-ivory-dim">
                     {yuga.kicker}
