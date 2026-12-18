@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   buildTrackedUrl,
@@ -8,15 +8,9 @@ import {
   type PartnerKey,
   type PartnerLink,
 } from "@/config/commerceLinks";
-import {
-  constitutionalTerms,
-  defaultProtocolId,
-  protocols,
-  type ProtocolId,
-} from "@/data/protocols";
+import { defaultProtocolId, protocols, type ProtocolId } from "@/data/protocols";
 import { Reveal } from "@/components/protocol/Reveal";
 import { VedicTerm, VedicText } from "@/components/VedicTerm";
-import { constitutionalTermKey } from "@/data/vedicGlossary";
 
 const partnerLabels: Record<PartnerKey, string> = {
   banyan: "Banyan Botanicals",
@@ -31,27 +25,14 @@ export function ProtocolSelector({
   partners: Record<PartnerKey, PartnerLink>;
 }) {
   const [activeId, setActiveId] = useState<ProtocolId>(defaultProtocolId);
-  const listRef = useRef<HTMLDivElement>(null);
-  const indicatorRef = useRef<HTMLSpanElement>(null);
   const active = protocols.find((state) => state.id === activeId) ?? protocols[0];
 
   useEffect(() => {
-    const list = listRef.current;
-    const indicator = indicatorRef.current;
-    if (!list || !indicator) return;
-
-    const measure = () => {
-      const button = list.querySelector<HTMLElement>('[aria-selected="true"]');
-      if (!button) return;
-      indicator.style.left = `${button.offsetLeft}px`;
-      indicator.style.width = `${button.offsetWidth}px`;
-    };
-
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(list);
-    document.fonts?.ready.then(measure);
-    return () => observer.disconnect();
+    const tab = document.getElementById(`protocol-tab-${activeId}`);
+    const scroller = tab?.parentElement?.parentElement;
+    if (!tab || !scroller) return;
+    const left = tab.offsetLeft - (scroller.clientWidth - tab.offsetWidth) / 2;
+    scroller.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
   }, [activeId]);
 
   function move(from: ProtocolId, direction: 1 | -1 | "start" | "end") {
@@ -72,12 +53,18 @@ export function ProtocolSelector({
       <section id="states" className="scroll-mt-28 px-5 py-24 md:px-8 md:py-32">
         <div className="mx-auto max-w-[1180px]">
           <Reveal>
-            <div className="overflow-x-auto pb-1">
+            <h2 className="max-w-xl font-display text-3xl leading-[1.15] tracking-[-0.03em] text-ivory md:text-5xl">
+              Choose what best fits your current season
+            </h2>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ivory-dim">
+              Select the operating constraint most applicable to your daily routine
+              right now.
+            </p>
+            <div className="mt-8 overflow-x-auto pb-2 md:overflow-visible">
               <div
-                ref={listRef}
                 role="tablist"
-                aria-label="Sharira-Sadhana states"
-                className="relative flex w-max gap-7 md:w-full md:justify-between"
+                aria-label="Current season"
+                className="flex w-max gap-2 md:grid md:w-full md:grid-cols-3 md:gap-3 lg:grid-cols-6"
                 onKeyDown={(event) => {
                   if (event.key === "ArrowRight" || event.key === "ArrowDown") {
                     event.preventDefault();
@@ -94,11 +81,6 @@ export function ProtocolSelector({
                   }
                 }}
               >
-                <span
-                  ref={indicatorRef}
-                  aria-hidden="true"
-                  className="absolute bottom-0 h-px bg-gold transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
-                />
                 {protocols.map((state) => {
                   const selected = state.id === active.id;
                   return (
@@ -111,11 +93,22 @@ export function ProtocolSelector({
                       aria-controls={`protocol-panel-${state.id}`}
                       tabIndex={selected ? 0 : -1}
                       onClick={() => setActiveId(state.id)}
-                      className={`shrink-0 pb-3 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors duration-500 ${
-                        selected ? "text-ivory" : "text-stone hover:text-ivory-dim"
+                      className={`min-w-[11.5rem] shrink-0 rounded-2xl border px-4 py-3 text-left transition-colors duration-500 md:min-w-0 ${
+                        selected
+                          ? "border-gold bg-gold/10 text-ivory"
+                          : "border-ivory/12 text-stone hover:border-ivory/25 hover:text-ivory-dim"
                       }`}
                     >
-                      {state.kicker}
+                      <span
+                        className={`block text-[15px] leading-snug ${
+                          selected ? "text-ivory" : "text-ivory-dim"
+                        }`}
+                      >
+                        {state.situation}
+                      </span>
+                      <span className="mt-1.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-gold/80">
+                        {state.epoch}
+                      </span>
                     </button>
                   );
                 })}
@@ -128,67 +121,58 @@ export function ProtocolSelector({
               role="tabpanel"
               id={`protocol-panel-${active.id}`}
               aria-labelledby={`protocol-tab-${active.id}`}
-              className="border-t border-ivory/10 pt-10"
             >
-              <p className="max-w-2xl font-display text-3xl leading-[1.2] tracking-[-0.03em] text-ivory md:text-5xl">
-                <VedicText text={active.line} />
+              <h3 className="max-w-3xl font-display text-3xl leading-[1.15] tracking-[-0.03em] text-ivory md:text-5xl">
+                <VedicText text={active.headline} />
+              </h3>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory-dim">
+                <VedicText text={active.summary} />
               </p>
-              <ul className="relative z-10 mt-8 flex flex-wrap gap-2">
-                {active.focus.map((item) => (
-                  <li
-                    key={item.term}
-                    className="rounded-full border border-ivory/12 px-3.5 py-2"
-                  >
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
-                      <VedicTerm id={constitutionalTermKey[item.term]}>
-                        {item.term}
-                      </VedicTerm>
-                    </span>
-                    <span className="sr-only">{constitutionalTerms[item.term]}</span>
-                    <span className="ml-2 text-[13px] text-ivory-dim">{item.cue}</span>
-                  </li>
-                ))}
-              </ul>
 
-              <details key={active.id} className="group mt-8 max-w-2xl border-t border-ivory/10">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-mono text-[11px] uppercase tracking-[0.16em] text-gold [&::-webkit-details-marker]:hidden">
-                  Read daily rhythm &amp;{" "}
-                  <VedicTerm id="rasayana">rasayana</VedicTerm> protocol
-                  <span
-                    aria-hidden="true"
-                    className="text-ivory/40 transition-transform duration-500 group-open:rotate-45 motion-reduce:transition-none"
-                  >
-                    +
-                  </span>
-                </summary>
-                <div className="grid gap-8 pb-2 md:grid-cols-2">
-                  <div>
-                    <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
-                      <VedicTerm id="dinacharya">Dinacharya</VedicTerm>
-                    </p>
-                    <ol className="space-y-3">
-                      {active.dinacharya.map((cue, index) => (
-                        <li
-                          key={cue}
-                          className="flex gap-3 text-[14px] leading-relaxed text-ivory-dim"
-                        >
-                          <span className="font-mono text-[10px] text-gold">0{index + 1}</span>
-                          <span>
-                            <VedicText text={cue} />
+              <div className="mt-10 grid gap-4 lg:grid-cols-2">
+                <article className="rounded-[1.5rem] border border-ivory/10 bg-surface px-5 py-6 md:px-7 md:py-7">
+                  <h4 className="font-display text-2xl tracking-tight text-ivory">
+                    Daily Rhythm (4 Steps)
+                  </h4>
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
+                    <VedicTerm id="dinacharya">Dinacharya</VedicTerm>
+                  </p>
+                  <ol className="mt-6 space-y-5">
+                    {active.dinacharya.map((step, index) => (
+                      <li key={`${active.id}-${step.anchor}-${index}`} className="flex gap-4">
+                        <span className="mt-0.5 font-mono text-[11px] text-gold">
+                          0{index + 1}
+                        </span>
+                        <span>
+                          <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
+                            {step.anchor}
                           </span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                  <ul className="space-y-4">
+                          <span className="mt-1 block text-[15px] leading-relaxed text-ivory-dim">
+                            <VedicText text={step.text} />
+                          </span>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </article>
+
+                <article className="rounded-[1.5rem] border border-ivory/10 bg-surface px-5 py-6 md:px-7 md:py-7">
+                  <h4 className="font-display text-2xl tracking-tight text-ivory">
+                    Botanical Support
+                  </h4>
+                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
+                    <VedicTerm id="rasayana">Rasayana</VedicTerm>
+                  </p>
+                  <ul className="mt-6 space-y-5">
                     {active.rasayanas.map((item) => (
-                      <li key={item.name}>
-                        <p className="font-display text-lg text-ivory">{item.name}</p>
+                      <li key={`${active.id}-${item.name}`}>
+                        <p className="text-[15px] leading-snug text-ivory">{item.role}</p>
+                        <p className="mt-1 font-display text-lg text-ivory-dim">{item.name}</p>
                         <p className="mt-1 text-[13px] leading-relaxed text-stone">
                           <VedicText text={item.note} />
                         </p>
-                        <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ivory-dim">
-                          <VedicTerm id="anupana">Anupana</VedicTerm>
+                        <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ivory-dim">
+                          With / <VedicTerm id="anupana">Anupana</VedicTerm>
                           <span className="mx-1.5 text-ivory/25">/</span>
                           <span className="normal-case tracking-normal">{item.anupana}</span>
                         </p>
@@ -200,8 +184,20 @@ export function ProtocolSelector({
                       </li>
                     ))}
                   </ul>
-                </div>
-              </details>
+                </article>
+              </div>
+
+              <p className="mt-6 text-[13px] leading-relaxed text-stone">
+                For the full printable guide, see the{" "}
+                <a href="#codex" className="text-gold transition-colors hover:text-ivory">
+                  Codex
+                </a>
+                . For sourcing, see the{" "}
+                <a href="#rasayana" className="text-gold transition-colors hover:text-ivory">
+                  vetted botanicals
+                </a>
+                .
+              </p>
             </div>
           </Reveal>
         </div>

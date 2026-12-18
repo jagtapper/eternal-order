@@ -9,14 +9,13 @@ export const protocolIds = [
 
 export type ProtocolId = (typeof protocolIds)[number];
 
-export type ConstitutionalTerm = "Ojas" | "Agni" | "Sattva" | "Medha";
-
-export type ProtocolFocus = {
-  term: ConstitutionalTerm;
-  cue: string;
+export type ProtocolStep = {
+  anchor: string;
+  text: string;
 };
 
 export type ProtocolRasayana = {
+  role: string;
   name: string;
   anupana: string;
   timing: string;
@@ -26,93 +25,108 @@ export type ProtocolRasayana = {
 export type ProtocolState = {
   id: ProtocolId;
   title: string;
-  sanskrit: string;
-  kicker: string;
-  line: string;
-  focus: readonly ProtocolFocus[];
-  dinacharya: readonly string[];
+  situation: string;
+  epoch: string;
+  headline: string;
+  summary: string;
+  dinacharya: readonly ProtocolStep[];
   rasayanas: readonly ProtocolRasayana[];
-};
-
-export const constitutionalTerms: Record<ConstitutionalTerm, string> = {
-  Ojas: "ओजस्",
-  Agni: "अग्नि",
-  Sattva: "सत्त्व",
-  Medha: "मेधा",
 };
 
 export const protocols: readonly ProtocolState[] = [
   {
     id: "sandhya-surge",
     title: "Sandhya Surge",
-    sanskrit: "संध्या",
-    kicker: "Junction",
-    line: "Sandhya holds the hinge of dawn and dusk.",
-    focus: [
-      { term: "Ojas", cue: "Reserve, kept at the hinge" },
-      { term: "Agni", cue: "Light at both hinges" },
-      { term: "Sattva", cue: "Quiet mind at dawn" },
-      { term: "Medha", cue: "The same short return" },
-    ],
+    situation: "Transition & Reset",
+    epoch: "Sandhya · Junction",
+    headline: "When the day turns at dawn or dusk, reset the hour before it fills.",
+    summary:
+      "A quiet hinge, warm water, and a light evening meal keep the transition from scattering.",
     dinacharya: [
-      "Scrape the tongue at waking, rinse, and sit before you speak.",
-      "Take the first water warm.",
-      "Keep the dusk meal light, and finish it before the evening hinge.",
-      "Let the last of the light be screen-quiet.",
+      {
+        anchor: "Dawn",
+        text: "Scrape the tongue at waking, rinse, and sit for a few breaths before you speak.",
+      },
+      {
+        anchor: "Dawn",
+        text: "Take the first water warm, before tea or a screen.",
+      },
+      {
+        anchor: "Dusk",
+        text: "Keep the evening meal light, and finish it before the day turns.",
+      },
+      {
+        anchor: "Evening",
+        text: "Let the last of the light be screen-quiet.",
+      },
     ],
     rasayanas: [
       {
+        role: "Calm morning transition",
         name: "Tulsi",
         anupana: "Warm infusion",
         timing: "Dawn, after the tongue is clear",
         note: "Classical support for sattva at the opening of the day.",
       },
       {
+        role: "Mental clarity and focus",
         name: "Brahmi / Gotu Kola",
         anupana: "Warm water",
         timing: "After the morning sit, before the day fills",
         note: "Classical support for medha, the faculty of retention and clear regard.",
       },
       {
+        role: "A clean start to the morning",
         name: "Copper tongue scraper",
         anupana: "Not ingested",
         timing: "Waking, before water or food",
-        note: "A dinacharya instrument. It clears the night coat so the morning signal starts clean.",
+        note: "A dinacharya instrument. It clears the night coat so the morning starts clean.",
       },
     ],
   },
   {
     id: "kali-locked",
     title: "Kali Locked",
-    sanskrit: "कलि",
-    kicker: "Held",
-    line: "Kali, held: ojas conserved, agni kept to a regular hour.",
-    focus: [
-      { term: "Ojas", cue: "Conserve the reserve" },
-      { term: "Agni", cue: "Meals on one hour" },
-      { term: "Sattva", cue: "An earlier close" },
-      { term: "Medha", cue: "One repeated anchor" },
-    ],
+    situation: "High Output",
+    epoch: "Kali · Held",
+    headline: "When the workload is heavy and the day is held tight, protect a regular hour.",
+    summary:
+      "Fixed waking and lights-down times, a midday meal, and an earlier close keep a demanding season from spending the reserve.",
     dinacharya: [
-      "Hold a waking hour and a lights-down hour, including the days that run late.",
-      "Take the main meal while the sun is high.",
-      "Leave one interval after dusk with no screen.",
-      "Oil the feet before sleep. A small abhyanga. The day is closed.",
+      {
+        anchor: "Day",
+        text: "Hold a waking hour and a lights-down hour, including the days that run late.",
+      },
+      {
+        anchor: "Midday",
+        text: "Take the main meal while the sun is high.",
+      },
+      {
+        anchor: "Evening",
+        text: "Leave one interval after dusk with no screen.",
+      },
+      {
+        anchor: "Night",
+        text: "Oil the feet before sleep. A small abhyanga. The day is closed.",
+      },
     ],
     rasayanas: [
       {
+        role: "Evening steadiness",
         name: "Ashwagandha",
         anupana: "Warm milk, or warm water",
         timing: "Evening, after the day has turned",
         note: "Classically used to steady the vessel and support ojas.",
       },
       {
+        role: "Steady baseline vitality",
         name: "Shilajit",
         anupana: "Warm water",
         timing: "Morning, apart from the heavy meal",
         note: "A mineral-pitch rasayana, classically taken to support ojas. Follow the partner's labeled serving. A rice-grain of resin in warm water is the traditional measure.",
       },
       {
+        role: "Support for the constitutional reserve",
         name: "Amalaki / Chyawanprash",
         anupana: "Warm water alongside a small portion",
         timing: "Morning",
@@ -123,35 +137,46 @@ export const protocols: readonly ProtocolState[] = [
   {
     id: "kali-unanchored",
     title: "Kali Unanchored",
-    sanskrit: "कलि",
-    kicker: "Unanchored",
-    line: "Kali, unanchored, returns to tongue, fire, and a dusk clearing.",
-    focus: [
-      { term: "Ojas", cue: "Rhythm restores the reserve" },
-      { term: "Agni", cue: "Three meals, one main" },
-      { term: "Sattva", cue: "A day with edges" },
-      { term: "Medha", cue: "One morning return" },
-    ],
+    situation: "Overloaded & Noisy",
+    epoch: "Kali · Unanchored",
+    headline: "When meals, sleep, and attention drift, put three anchors back in the day.",
+    summary:
+      "A morning scrape, three real meals, and the same short sit give a noisy day edges again.",
     dinacharya: [
-      "Tongue scraper at waking, then a few slow passes with a kansa wand, before any intake.",
-      "Three meals. A real gap between the last one and sleep.",
-      "Walk a little after the main meal.",
-      "Same place, same short sit, every morning.",
+      {
+        anchor: "Dawn",
+        text: "Scrape the tongue at waking, then take a few slow passes with a kansa wand, before any intake.",
+      },
+      {
+        anchor: "Meals",
+        text: "Eat three meals. Leave a real gap between the last one and sleep.",
+      },
+      {
+        anchor: "After meal",
+        text: "Walk a little after the main meal.",
+      },
+      {
+        anchor: "Dawn",
+        text: "Return to the same place for the same short sit, every morning.",
+      },
     ],
     rasayanas: [
       {
+        role: "A settled close to the day",
         name: "Triphala",
         anupana: "Warm water, apart from the meal",
         timing: "Evening",
         note: "Classical support for agni as the day closes.",
       },
       {
+        role: "Settle before sleep",
         name: "Kansa wand",
         anupana: "A drop of oil if the skin is dry. Not ingested.",
         timing: "Night, a few slow passes on the soles or the face",
         note: "A dinacharya instrument for settling the surface of the body before sleep.",
       },
       {
+        role: "Calm afternoon reset",
         name: "Tulsi",
         anupana: "Warm infusion",
         timing: "Afternoon, when the day has scattered",
@@ -162,35 +187,46 @@ export const protocols: readonly ProtocolState[] = [
   {
     id: "dvapara-refraction",
     title: "Dvapara Refraction",
-    sanskrit: "द्वापर",
-    kicker: "Two legs",
-    line: "Dvapara splits the day, and medha holds a single thread.",
-    focus: [
-      { term: "Ojas", cue: "Stop while it is useful" },
-      { term: "Agni", cue: "One seated meal" },
-      { term: "Sattva", cue: "Fewer inputs at dawn" },
-      { term: "Medha", cue: "Hold one thread" },
-    ],
+    situation: "Split Attention",
+    epoch: "Dvapara · Two legs",
+    headline: "When your day is pulled in ten directions, anchor it to one clear thread.",
+    summary:
+      "One written task at dawn, a short steady gaze, and a seated meal keep medha from dividing.",
     dinacharya: [
-      "At dawn, one written line: the single task the day is for.",
-      "A few minutes of trataka. A mark, or a flame. No strain.",
-      "Main meal seated, without a second screen.",
-      "Close one open loop before sleep.",
+      {
+        anchor: "Dawn",
+        text: "Write one line: the single task the day is for.",
+      },
+      {
+        anchor: "Focus",
+        text: "Take a few minutes of trataka. A mark, or a flame. No strain.",
+      },
+      {
+        anchor: "Main meal",
+        text: "Eat the main meal seated, without a second screen.",
+      },
+      {
+        anchor: "Evening",
+        text: "Close one open loop before sleep.",
+      },
     ],
     rasayanas: [
       {
+        role: "Mental clarity and focus",
         name: "Brahmi / Gotu Kola",
         anupana: "Warm water",
         timing: "Morning",
         note: "Classical support for medha.",
       },
       {
+        role: "Calm morning transition",
         name: "Tulsi",
         anupana: "Warm water, or a short infusion",
         timing: "With the morning water",
         note: "Sattva at the start, before the day splits.",
       },
       {
+        role: "Steady baseline vitality",
         name: "Shilajit",
         anupana: "Warm water",
         timing: "Morning, on days the vessel feels spent",
@@ -201,35 +237,46 @@ export const protocols: readonly ProtocolState[] = [
   {
     id: "treta-agni",
     title: "Treta Agni",
-    sanskrit: "त्रेता",
-    kicker: "Tended fire",
-    line: "Treta keeps the fire and stops before it spends ojas.",
-    focus: [
-      { term: "Ojas", cue: "Stop before the reserve" },
-      { term: "Agni", cue: "Fed once, at midday" },
-      { term: "Sattva", cue: "A tended fire" },
-      { term: "Medha", cue: "Clearer when steady" },
-    ],
+    situation: "Building Discipline",
+    epoch: "Treta · Tended fire",
+    headline: "When the work asks for a long day, feed the fire once and stop in time.",
+    summary:
+      "A light morning, one substantial midday meal, and a lighter evening practice keep agni steady.",
     dinacharya: [
-      "Morning intake light. The substantial meal at midday.",
-      "A few breaths before that meal, so the fire is met.",
-      "After eating, leave the fire alone. No cold flood, no immediate rush.",
-      "Evening practice lighter than the morning one.",
+      {
+        anchor: "Morning",
+        text: "Keep the morning intake light.",
+      },
+      {
+        anchor: "Midday",
+        text: "Take the substantial meal at midday, after a few breaths so the meal is met.",
+      },
+      {
+        anchor: "After meal",
+        text: "After eating, leave the meal alone. No cold flood, and no immediate rush.",
+      },
+      {
+        anchor: "Evening",
+        text: "Keep the evening practice lighter than the morning one.",
+      },
     ],
     rasayanas: [
       {
+        role: "Support for the constitutional reserve",
         name: "Amalaki / Chyawanprash",
         anupana: "Warm water alongside a small portion",
         timing: "Morning, while agni is waking",
         note: "A classical rasayana for the constitutional reserve.",
       },
       {
+        role: "A settled close to the day",
         name: "Triphala",
         anupana: "Warm water, apart from the meal",
         timing: "Evening",
         note: "Classical support for the day's fire as it closes.",
       },
       {
+        role: "Evening steadiness",
         name: "Ashwagandha",
         anupana: "Warm milk, or warm water",
         timing: "Evening, after a long demand on the fire",
@@ -240,41 +287,53 @@ export const protocols: readonly ProtocolState[] = [
   {
     id: "satya-baseline",
     title: "Satya Baseline",
-    sanskrit: "सत्य",
-    kicker: "Four legs",
-    line: "Satya is the ordinary day, each faculty given its hour.",
-    focus: [
-      { term: "Ojas", cue: "Sleep on a set hour" },
-      { term: "Agni", cue: "Midday meal, light edges" },
-      { term: "Sattva", cue: "A short dawn sit" },
-      { term: "Medha", cue: "One practice, returned to" },
-    ],
+    situation: "Steady Maintenance",
+    epoch: "Satya · Four legs",
+    headline: "When the week is already steady, keep the ordinary day intact.",
+    summary:
+      "The same waking window, a midday meal, and one lighter day keep the baseline from drifting.",
     dinacharya: [
-      "The same waking window.",
-      "Tongue, warm water, a short sit, then the day.",
-      "Main meal at midday, and a walk after it.",
-      "One day in seven kept lighter, and closed earlier.",
+      {
+        anchor: "Dawn",
+        text: "Keep the same waking window.",
+      },
+      {
+        anchor: "Morning",
+        text: "Tongue, warm water, a short sit, then the day.",
+      },
+      {
+        anchor: "Midday",
+        text: "Take the main meal at midday, and walk after it.",
+      },
+      {
+        anchor: "Week",
+        text: "Keep one day in seven lighter, and close it earlier.",
+      },
     ],
     rasayanas: [
       {
+        role: "Steady baseline vitality",
         name: "Shilajit",
         anupana: "Warm water",
         timing: "Morning",
         note: "Mineral tone for ojas. A steady classical measure. Follow the partner's labeled serving.",
       },
       {
+        role: "Support for the constitutional reserve",
         name: "Amalaki / Chyawanprash",
         anupana: "Warm water alongside a small portion",
         timing: "Morning",
         note: "Support for the constitutional reserve.",
       },
       {
+        role: "A settled close to the day",
         name: "Triphala",
         anupana: "Warm water, apart from the meal",
         timing: "Evening",
         note: "The day's agni closed with a clearing note.",
       },
       {
+        role: "A clean start to the morning",
         name: "Copper tongue scraper",
         anupana: "Not ingested",
         timing: "Every waking, before water",
