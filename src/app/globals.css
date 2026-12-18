@@ -200,111 +200,18 @@ a {
   border-radius: calc(1.75rem - 0.4rem);
 }
 
-.aim-well,
-.varna-well {
-  display: grid;
-  gap: 2.25rem;
+.hero-still {
+  object-position: center 42%;
 }
 
-.aims-scene[data-scene="on"] .aim-well,
-.varna-scene[data-scene="on"] .varna-well {
-  display: block;
-  position: relative;
-}
-
-.aims-scene[data-scene="on"] .aim-well {
-  min-height: 11.5rem;
-}
-
-.varna-scene[data-scene="on"] .varna-well {
-  min-height: 7.5rem;
-}
-
-.aims-scene[data-scene="on"] .aim-copy,
-.varna-scene[data-scene="on"] .varna-copy {
-  position: absolute;
-  inset: 0;
-}
-
-.aims-scene[data-scene="on"] .aim-track,
-.varna-scene[data-scene="on"] .varna-track {
-  height: 240vh;
-}
-
-.aims-scene[data-scene="on"] .aim-stage,
-.varna-scene[data-scene="on"] .varna-stage {
-  position: sticky;
-  top: var(--stage-top);
-  left: 0;
-  right: 0;
-  z-index: 2;
-  display: flex;
-  align-items: stretch;
-  width: 100%;
-  max-width: 100%;
-  height: calc(100dvh - var(--stage-top));
-  padding: 0.5rem 0 0.85rem;
-  overflow: hidden;
-  background: #0d0b0a;
-}
-
-.aim-mandala-slot {
-  display: flex;
-  flex: 1 1 auto;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.aim-mandala {
-  position: relative;
-  flex-shrink: 0;
-  width: 86%;
-  max-width: 22.5rem;
-  aspect-ratio: 1 / 1;
-  height: auto;
-  overflow: hidden;
-}
-
-@media (min-width: 768px) {
-  .aims-scene[data-scene="on"] .aim-track,
-  .varna-scene[data-scene="on"] .varna-track {
-    height: 360vh;
-  }
-
-  .aims-scene[data-scene="on"] .aim-stage,
-  .varna-scene[data-scene="on"] .varna-stage {
-    padding: 0.75rem 0 1rem;
-  }
-
-  .aim-mandala {
-    width: auto;
-    height: 100%;
-    max-width: 100%;
-    max-height: 100%;
-  }
-
-  .aims-scene[data-scene="on"] .aim-well {
-    min-height: 10rem;
+@media (min-width: 769px) {
+  .hero-still {
+    object-position: 64% center;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .ken {
-    animation: ken 18s cubic-bezier(0.32, 0.72, 0, 1) alternate infinite;
-  }
-}
-
-@keyframes ken {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.06);
-  }
+.essay-drawer::backdrop {
+  background: rgb(13 11 10 / 0.78);
 }
 
 .split-word-mask {

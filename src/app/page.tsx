@@ -1,45 +1,32 @@
 import { Closing } from "@/components/home/Closing";
-import { DharmaAspects } from "@/components/home/DharmaAspects";
-import { DigitalElements } from "@/components/home/DigitalElements";
-import { Epics } from "@/components/home/Epics";
-import { FeaturedFilm } from "@/components/home/FeaturedFilm";
-import { FourVarnas } from "@/components/home/FourVarnas";
-import { Hero } from "@/components/home/Hero";
-import { InnerInstrument } from "@/components/home/InnerInstrument";
-import { UnityLesson } from "@/components/home/UnityLesson";
-import { Yugas } from "@/components/home/Yugas";
+import { EditorialDesks } from "@/components/home/EditorialDesks";
+import { EducationGrid } from "@/components/home/EducationGrid";
+import { FlagshipHero } from "@/components/home/FlagshipHero";
+import { IdeasIndex } from "@/components/home/IdeasIndex";
 import { getAllArticles, getFeatured } from "@/lib/content";
-import { getNowNotes, getSpotlights } from "@/lib/now";
 import { getFrontierCards } from "@/lib/frontier";
+import { getNowNotes, getSpotlights } from "@/lib/now";
 
 export const dynamic = "force-dynamic";
 
 export default function Home() {
   const featured = getFeatured();
   const articles = getAllArticles();
-  const newest =
-    articles.find((item) => item.kind !== "now") ?? featured;
+  const newest = articles.find((item) => item.kind !== "now") ?? featured;
   const notes = getNowNotes();
   const spotlights = getSpotlights();
-  // Yuga Signal cards in display order
   const frontier = getFrontierCards();
 
   return (
     <>
-      <Hero
-        newest={newest!}
+      <FlagshipHero />
+      <EditorialDesks
         notes={notes}
         spotlights={spotlights}
         frontier={frontier}
       />
-      <FourVarnas />
-      <DharmaAspects />
-      <Yugas />
-      <Epics />
-      <UnityLesson />
-      <DigitalElements />
-      <FeaturedFilm piece={featured} />
-      <InnerInstrument />
+      {newest ? <EducationGrid newest={newest} /> : null}
+      <IdeasIndex featured={featured} />
       <Closing />
     </>
   );
