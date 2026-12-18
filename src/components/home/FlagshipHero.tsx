@@ -10,7 +10,7 @@ export function FlagshipHero() {
   return (
     <section
       id="enter-eternal-order"
-      className="relative h-[88dvh] min-h-[32rem] scroll-mt-0 overflow-hidden bg-ink"
+      className="relative h-[70dvh] min-h-[22rem] scroll-mt-0 overflow-hidden bg-ink"
     >
       <HeroMedia />
 
@@ -27,7 +27,7 @@ export function FlagshipHero() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto flex h-full max-w-[1180px] flex-col px-5 pb-12 pt-28 md:justify-center md:px-8 md:pb-16 md:pt-24">
+      <div className="relative z-10 mx-auto flex h-full max-w-[1180px] flex-col px-5 pb-8 pt-24 md:justify-center md:px-8 md:pb-10 md:pt-20">
         <div className="max-w-xl">
           <p
             data-hero-item

@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/Button";
 
 export function Closing() {
   return (
-    <section className="border-t border-ivory/10 px-5 py-16 md:px-8 md:py-20">
+    <section className="border-t border-ivory/10 px-5 py-10 md:px-8 md:py-14">
       <div className="mx-auto max-w-3xl text-center">
         <h2
           data-split-reveal

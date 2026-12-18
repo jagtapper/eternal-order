@@ -77,7 +77,7 @@ export function EducationGrid({ newest }: { newest: Article }) {
     <section
       id="education"
       aria-labelledby="education-title"
-      className="scroll-mt-28 border-t border-ivory/10 px-5 py-14 md:px-8 md:py-20"
+      className="scroll-mt-28 border-t border-ivory/10 px-5 py-10 md:px-8 md:py-14"
     >
       <div className="mx-auto max-w-[1180px]">
         <div className="flex items-end justify-between gap-6" data-reveal>
@@ -102,7 +102,7 @@ export function EducationGrid({ newest }: { newest: Article }) {
 
         <div
           data-reveal
-          className="mt-12 grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 xl:grid-cols-5"
+          className="mt-8 grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-5"
         >
           <Tile
             href={latestHref}

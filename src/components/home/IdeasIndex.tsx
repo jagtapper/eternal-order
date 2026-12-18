@@ -252,7 +252,7 @@ export function IdeasIndex({ featured }: { featured?: Article }) {
     <section
       id="ideas"
       aria-labelledby="ideas-title"
-      className="scroll-mt-28 border-t border-ivory/10 px-5 py-14 md:px-8 md:py-20"
+      className="scroll-mt-28 border-t border-ivory/10 px-5 py-10 md:px-8 md:py-14"
     >
       <div className="mx-auto max-w-[1180px]">
         <div className="max-w-xl" data-reveal>
@@ -267,7 +267,7 @@ export function IdeasIndex({ featured }: { featured?: Article }) {
           </h2>
         </div>
 
-        <div className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-2">
+        <div className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2">
           {cards.map((card) => (
             <article key={card.title} data-reveal className="flex flex-col">
               <div className="group relative aspect-[16/9] overflow-hidden">

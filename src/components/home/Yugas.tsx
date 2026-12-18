@@ -52,7 +52,7 @@ export function Yugas() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden px-5 py-24 md:px-8 md:py-32">
+    <section className="relative overflow-hidden px-5 py-12 md:px-8 md:py-16">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="relative sticky top-0 h-[100dvh] overflow-hidden">
           <Image
@@ -84,7 +84,7 @@ export function Yugas() {
 
         <ol
           ref={listRef}
-          className="relative mt-16 list-none space-y-14 pl-8 md:pl-12"
+          className="relative mt-10 list-none space-y-10 pl-8 md:pl-12"
         >
           <span
             className="absolute bottom-6 left-[11px] top-6 w-px bg-ivory/10 md:left-[15px]"

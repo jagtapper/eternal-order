@@ -197,7 +197,7 @@ export function Subscribe({
   }
 
   return (
-    <section className="px-5 pb-4 pt-16 md:px-8 md:pt-20">
+    <section className="px-5 pb-4 pt-10 md:px-8 md:pt-12">
       <div className="mx-auto max-w-[1180px]">
         <div className="rounded-[1.75rem] border border-ivory/10 bg-surface px-5 py-8 md:px-10 md:py-10">
           <h2 className="font-display text-3xl tracking-[-0.03em] text-ivory md:text-4xl">
