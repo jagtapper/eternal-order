@@ -2,11 +2,11 @@ import { Button } from "@/components/ui/Button";
 
 export function Closing() {
   return (
-    <section className="border-t border-ivory/10 px-5 py-10 md:px-8 md:py-14">
+    <section className="px-5 py-28 md:px-8 md:py-40">
       <div className="mx-auto max-w-3xl text-center">
         <h2
           data-split-reveal
-          className="font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-5xl"
+          className="font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-6xl"
         >
           Live the Order. Do not join a brand.
         </h2>

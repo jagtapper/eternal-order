@@ -1,9 +1,12 @@
 import { Closing } from "@/components/home/Closing";
-import { EditorialDesks } from "@/components/home/EditorialDesks";
-import { EducationGrid } from "@/components/home/EducationGrid";
-import { FlagshipHero } from "@/components/home/FlagshipHero";
+import { DharmaAspects } from "@/components/home/DharmaAspects";
+import { DigitalElements } from "@/components/home/DigitalElements";
+import { Epics } from "@/components/home/Epics";
+import { FeaturedFilm } from "@/components/home/FeaturedFilm";
 import { FourVarnas } from "@/components/home/FourVarnas";
-import { IdeasIndex } from "@/components/home/IdeasIndex";
+import { Hero } from "@/components/home/Hero";
+import { InnerInstrument } from "@/components/home/InnerInstrument";
+import { UnityLesson } from "@/components/home/UnityLesson";
 import { Yugas } from "@/components/home/Yugas";
 import { getAllArticles, getFeatured } from "@/lib/content";
 import { getFrontierCards } from "@/lib/frontier";
@@ -21,16 +24,20 @@ export default function Home() {
 
   return (
     <>
-      <EditorialDesks
+      <Hero
+        newest={newest!}
         notes={notes}
         spotlights={spotlights}
         frontier={frontier}
       />
-      <FlagshipHero />
-      {newest ? <EducationGrid newest={newest} /> : null}
       <FourVarnas />
+      <DharmaAspects />
       <Yugas />
-      <IdeasIndex featured={featured} />
+      <Epics />
+      <UnityLesson />
+      <DigitalElements />
+      <FeaturedFilm piece={featured} />
+      <InnerInstrument />
       <Closing />
     </>
   );
