@@ -1,3 +1,4 @@
+import { VedicTerm } from "@/components/VedicTerm";
 import { Button } from "@/components/ui/Button";
 
 export function VesselCue() {
@@ -10,10 +11,12 @@ export function VesselCue() {
         <div className="rounded-[1.75rem] border border-ivory/10 bg-surface px-6 py-8 md:px-10 md:py-10">
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
-                Sharira-Sadhana
+              <p className="relative z-10 font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
+                <VedicTerm name="sharira-sadhana">Sharira-Sadhana</VedicTerm>
               </p>
-              <p className="mt-2 font-deva text-xl text-gold">शरीर-साधना</p>
+              <p className="relative z-10 mt-2 font-deva text-xl text-gold">
+                <VedicTerm name="sharira-sadhana">शरीर-साधना</VedicTerm>
+              </p>
               <h2
                 id="vessel-protocol-cue"
                 data-split-reveal
@@ -26,7 +29,7 @@ export function VesselCue() {
                 className="mt-4 max-w-xl text-[15px] leading-relaxed text-ivory-dim md:text-base"
               >
                 Circadian discipline and classical constitutional resilience for
-                longevity across the Yuga cycle.
+                longevity across the <VedicTerm name="yuga">Yuga</VedicTerm> cycle.
               </p>
             </div>
             <div data-reveal className="shrink-0">

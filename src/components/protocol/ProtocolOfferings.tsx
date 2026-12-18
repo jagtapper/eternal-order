@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { buildTrackedUrl, commerceLinks } from "@/config/commerceLinks";
 import { Reveal } from "@/components/protocol/Reveal";
+import { VedicText } from "@/components/VedicTerm";
 
 function TrackedAction({ href, children }: { href: string; children: string }) {
   return (
@@ -74,7 +75,7 @@ export function ProtocolOfferings() {
           <Reveal className="flex items-center">
             <div className="w-full px-5 py-16 md:px-14 md:py-20 lg:px-20">
               <h2 className="max-w-[12ch] font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-5xl">
-                Satya Longevity &amp; Circadian Codex
+                <VedicText text="Satya Longevity & Circadian Codex" />
               </h2>
               <p className="mt-4 font-display text-xl text-ivory-dim md:text-2xl">
                 + Lossless Acoustic Suite
@@ -119,7 +120,9 @@ export function ProtocolOfferings() {
           {plates.map((plate) => (
             <Reveal key={plate.title}>
               <article className="bg-ink px-6 py-8 md:px-8 md:py-10">
-                <h3 className="font-display text-3xl tracking-tight text-ivory">{plate.title}</h3>
+                <h3 className="font-display text-3xl tracking-tight text-ivory">
+                  <VedicText text={plate.title} />
+                </h3>
                 <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
                   3mm Brushed Aluminum
                 </p>
@@ -143,7 +146,7 @@ export function ProtocolOfferings() {
         <Reveal>
           <div className="mx-auto flex max-w-[1180px] flex-col gap-6 px-5 py-10 md:flex-row md:items-center md:justify-between md:px-8 md:py-12">
             <p className="font-display text-2xl tracking-[-0.02em] text-ivory md:text-3xl">
-              An interactive reading of the Yuga cycle.
+              An interactive reading of the <VedicText text="Yuga" /> cycle.
             </p>
             <div className="shrink-0">
               {simulatorHref ? (
