@@ -5,6 +5,7 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import type { NowNote, Spotlight } from "@/lib/now";
 import type { FrontierCard } from "@/lib/frontier";
 import { FrontierThumb } from "@/components/content/FrontierThumb";
+import { VedicTerm } from "@/components/VedicTerm";
 
 function Feed({
   label,
@@ -21,7 +22,17 @@ function Feed({
     <div className={`flex min-h-0 flex-col ${className}`}>
       <div className="mb-2.5 flex items-center justify-between gap-3">
         <p className="font-display text-base font-semibold tracking-tight text-gold md:text-lg">
-          {label}
+          {label === "Yuga Signal" ? (
+            <>
+              <VedicTerm id="yuga">Yuga</VedicTerm> Signal
+            </>
+          ) : label === "Sanatan Spotlight" ? (
+            <>
+              <VedicTerm id="sanatan">Sanatan</VedicTerm> Spotlight
+            </>
+          ) : (
+            label
+          )}
         </p>
         {marker}
       </div>

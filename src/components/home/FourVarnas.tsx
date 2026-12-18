@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { varnas } from "@/lib/site";
+import { VedicTerm } from "@/components/VedicTerm";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -102,8 +103,20 @@ export function FourVarnas() {
   }, []);
 
   return (
-    <section ref={rootRef} className="varna-scene py-12 md:py-20">
-      <div className="mx-auto max-w-[1280px] px-5 md:px-8">
+    <section ref={rootRef} className="varna-scene relative overflow-x-clip py-10 md:py-14">
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="sticky top-0 h-[100dvh] overflow-hidden relative">
+          <Image
+            src="/home/varna-order-backdrop.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-right opacity-45"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/82 to-ink/40" />
+        </div>
+      </div>
+      <div className="relative mx-auto max-w-[1280px] px-5 md:px-8">
         <h2
           data-split-reveal
           className="scroll-mt-28 max-w-4xl font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-5xl"
@@ -123,14 +136,14 @@ export function FourVarnas() {
           data-reveal
           className="mt-2 max-w-3xl text-[15px] leading-relaxed text-ivory-dim md:text-base"
         >
-          The <em>Purusha Sukta</em> also pictures the four as limbs of one
+          The <em><VedicTerm id="purusha">Purusha</VedicTerm> Sukta</em> also pictures the four as limbs of one
           cosmic body. That image is traditional. It is a picture of
           integration, not a biology lesson.
         </p>
       </div>
 
-      <div ref={trackRef} className="varna-track mt-5">
-        <div className="varna-stage w-full bg-ink">
+      <div ref={trackRef} className="varna-track relative mt-5">
+        <div className="varna-stage w-full bg-ink/75">
           <div className="mx-auto flex h-full min-h-0 w-full min-w-0 max-w-[1280px] flex-col px-5 md:px-8">
             <div className="flex min-h-0 flex-1">
               <div className="relative flex h-full min-h-[18rem] w-full flex-col overflow-hidden rounded-[1.5rem] border border-ivory/10 bg-gold/20 p-[3px] md:min-h-[22rem] md:rounded-[2rem]">
@@ -185,7 +198,7 @@ export function FourVarnas() {
                           {varna.sanskrit}
                         </p>
                         <h3 className="font-display text-2xl tracking-tight text-ivory md:text-3xl">
-                          {varna.title}
+                          <VedicTerm id="varna">{varna.title}</VedicTerm>
                         </h3>
                       </div>
                     </article>

@@ -9,19 +9,17 @@ import { InnerInstrument } from "@/components/home/InnerInstrument";
 import { UnityLesson } from "@/components/home/UnityLesson";
 import { Yugas } from "@/components/home/Yugas";
 import { getAllArticles, getFeatured } from "@/lib/content";
-import { getNowNotes, getSpotlights } from "@/lib/now";
 import { getFrontierCards } from "@/lib/frontier";
+import { getNowNotes, getSpotlights } from "@/lib/now";
 
 export const dynamic = "force-dynamic";
 
 export default function Home() {
   const featured = getFeatured();
   const articles = getAllArticles();
-  const newest =
-    articles.find((item) => item.kind !== "now") ?? featured;
+  const newest = articles.find((item) => item.kind !== "now") ?? featured;
   const notes = getNowNotes();
   const spotlights = getSpotlights();
-  // Yuga Signal cards in display order
   const frontier = getFrontierCards();
 
   return (
