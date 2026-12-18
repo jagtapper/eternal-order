@@ -1,22 +1,56 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowUpRight } from "@phosphor-icons/react";
-import { buildTrackedUrl, type PartnerLink, type PartnerKey } from "@/config/commerceLinks";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import {
+  buildTrackedUrl,
+  partnerKeys,
+  type PartnerKey,
+  type PartnerLink,
+} from "@/config/commerceLinks";
 import {
   constitutionalTerms,
   defaultProtocolId,
   protocols,
   type ProtocolId,
 } from "@/data/protocols";
+import { Reveal } from "@/components/protocol/Reveal";
 
-type Props = {
-  partners: Record<PartnerKey, PartnerLink>;
+const partnerLabels: Record<PartnerKey, string> = {
+  banyan: "Banyan Botanicals",
+  shilajit: "Pure Himalayan Shilajit",
+  maharishi: "Maharishi Ayurveda",
+  srisri: "Sri Sri Tattva",
 };
 
-export function ProtocolSelector({ partners }: Props) {
+export function ProtocolSelector({
+  partners,
+}: {
+  partners: Record<PartnerKey, PartnerLink>;
+}) {
   const [activeId, setActiveId] = useState<ProtocolId>(defaultProtocolId);
+  const listRef = useRef<HTMLDivElement>(null);
+  const indicatorRef = useRef<HTMLSpanElement>(null);
   const active = protocols.find((state) => state.id === activeId) ?? protocols[0];
+
+  useEffect(() => {
+    const list = listRef.current;
+    const indicator = indicatorRef.current;
+    if (!list || !indicator) return;
+
+    const measure = () => {
+      const button = list.querySelector<HTMLElement>('[aria-selected="true"]');
+      if (!button) return;
+      indicator.style.left = `${button.offsetLeft}px`;
+      indicator.style.width = `${button.offsetWidth}px`;
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    document.fonts?.ready.then(measure);
+    return () => observer.disconnect();
+  }, [activeId]);
 
   function move(from: ProtocolId, direction: 1 | -1 | "start" | "end") {
     const index = protocols.findIndex((state) => state.id === from);
@@ -32,209 +66,176 @@ export function ProtocolSelector({ partners }: Props) {
   }
 
   return (
-    <section className="mt-16" aria-labelledby="protocol-states-heading">
-      <div className="flex items-end justify-between gap-6">
-        <h2
-          id="protocol-states-heading"
-          className="font-display text-3xl tracking-[-0.03em] text-ivory md:text-4xl"
-        >
-          Six states
-        </h2>
-        <p className="hidden max-w-xs text-right text-[13px] leading-snug text-stone sm:block">
-          Choose the day you are actually in.
-        </p>
-      </div>
-
-      <div
-        role="tablist"
-        aria-label="Sharira-Sadhana states"
-        className="mt-6 flex gap-2 overflow-x-auto pb-1 md:grid md:grid-cols-6 md:overflow-visible"
-        onKeyDown={(event) => {
-          if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-            event.preventDefault();
-            move(activeId, 1);
-          } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-            event.preventDefault();
-            move(activeId, -1);
-          } else if (event.key === "Home") {
-            event.preventDefault();
-            move(activeId, "start");
-          } else if (event.key === "End") {
-            event.preventDefault();
-            move(activeId, "end");
-          }
-        }}
-      >
-        {protocols.map((state) => {
-          const selected = state.id === active.id;
-          return (
-            <button
-              key={state.id}
-              id={`protocol-tab-${state.id}`}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              aria-controls={`protocol-panel-${state.id}`}
-              tabIndex={selected ? 0 : -1}
-              onClick={() => setActiveId(state.id)}
-              className={`min-w-[9.25rem] shrink-0 rounded-2xl border px-3 py-3 text-left transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] md:min-w-0 ${
-                selected
-                  ? "border-gold/45 bg-gold/10 text-ivory"
-                  : "border-ivory/10 bg-ink/30 text-ivory-dim hover:border-ivory/20 hover:text-ivory"
-              }`}
-            >
-              <span
-                className={`block font-mono text-[10px] uppercase tracking-[0.16em] ${
-                  selected ? "text-gold" : "text-stone"
-                }`}
+    <>
+      <section id="states" className="scroll-mt-28 px-5 py-24 md:px-8 md:py-32">
+        <div className="mx-auto max-w-[1180px]">
+          <Reveal>
+            <div className="overflow-x-auto pb-1">
+              <div
+                ref={listRef}
+                role="tablist"
+                aria-label="Sharira-Sadhana states"
+                className="relative flex w-max gap-7 md:w-full md:justify-between"
+                onKeyDown={(event) => {
+                  if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+                    event.preventDefault();
+                    move(activeId, 1);
+                  } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+                    event.preventDefault();
+                    move(activeId, -1);
+                  } else if (event.key === "Home") {
+                    event.preventDefault();
+                    move(activeId, "start");
+                  } else if (event.key === "End") {
+                    event.preventDefault();
+                    move(activeId, "end");
+                  }
+                }}
               >
-                {state.kicker}
-              </span>
-              <span className="mt-1 block font-display text-[15px] leading-tight tracking-tight md:text-base">
-                {state.title}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+                <span
+                  ref={indicatorRef}
+                  aria-hidden="true"
+                  className="absolute bottom-0 h-px bg-gold transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
+                />
+                {protocols.map((state) => {
+                  const selected = state.id === active.id;
+                  return (
+                    <button
+                      key={state.id}
+                      id={`protocol-tab-${state.id}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      aria-controls={`protocol-panel-${state.id}`}
+                      tabIndex={selected ? 0 : -1}
+                      onClick={() => setActiveId(state.id)}
+                      className={`shrink-0 pb-3 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors duration-500 ${
+                        selected ? "text-ivory" : "text-stone hover:text-ivory-dim"
+                      }`}
+                    >
+                      {state.kicker}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </Reveal>
 
-      <div
-        role="tabpanel"
-        id={`protocol-panel-${active.id}`}
-        aria-labelledby={`protocol-tab-${active.id}`}
-        className="mt-4 rounded-[1.75rem] border border-ivory/10 bg-surface px-5 py-7 md:px-8 md:py-9"
-      >
-        <p className="font-deva text-2xl text-gold">{active.sanskrit}</p>
-        <h3 className="mt-2 font-display text-3xl tracking-[-0.03em] text-ivory md:text-5xl">
-          {active.title}
-        </h3>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory-dim">
-          {active.summary}
-        </p>
-
-        <div className="mt-10 grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
-              Constitutional focus
-            </h4>
-            <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-              {active.focus.map((item) => (
-                <div
-                  key={item.term}
-                  className="rounded-2xl border border-ivory/8 bg-ink/40 px-4 py-4"
-                >
-                  <dt className="font-display text-xl text-ivory">
-                    {item.term}
-                    <span className="ml-2 font-deva text-base text-gold">
-                      {constitutionalTerms[item.term]}
-                    </span>
-                  </dt>
-                  <dd className="mt-2 text-[14px] leading-relaxed text-stone">
-                    {item.body}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <h4 className="mt-10 font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
-              Daily dinacharya
-            </h4>
-            <ol className="mt-4 space-y-3">
-              {active.dinacharya.map((cue, index) => (
-                <li key={cue} className="flex gap-4 text-[15px] leading-relaxed text-ivory-dim">
-                  <span className="mt-0.5 font-mono text-[11px] text-gold">
-                    0{index + 1}
-                  </span>
-                  <span>{cue}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="lg:col-span-5">
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
-              Classical rasayanas
-            </h4>
-            <ul className="mt-4 divide-y divide-ivory/10 border-y border-ivory/10">
-              {active.rasayanas.map((item) => (
-                <li key={item.name} className="py-4">
-                  <p className="font-display text-xl text-ivory">{item.name}</p>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-ivory-dim">
-                    {item.note}
-                  </p>
-                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
-                    Anupana
-                    <span className="mx-1.5 normal-case tracking-normal text-ivory/25">
-                      /
-                    </span>
-                    <span className="normal-case tracking-normal text-ivory-dim">
-                      {item.anupana}
-                    </span>
-                  </p>
-                  <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-stone">
-                    Timing
-                    <span className="mx-1.5 normal-case tracking-normal text-ivory/25">
-                      /
-                    </span>
-                    <span className="normal-case tracking-normal text-ivory-dim">
-                      {item.timing}
-                    </span>
-                  </p>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-[12px] leading-relaxed text-stone">
-              Traditional anupana and timing, as education in classical dinacharya.
-              Follow each partner&apos;s labeled serving.
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-10 border-t border-ivory/10 pt-8">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <h4 className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
-              Partners for this state
-            </h4>
-            <p className="max-w-md text-[12px] leading-relaxed text-stone">
-              Partner links. Eternal Order may earn a commission on a qualifying
-              purchase, at no additional cost.
-            </p>
-          </div>
-          <ul className="mt-4 grid gap-3 md:grid-cols-2">
-            {active.partners.map((item) => {
-              const partner = partners[item.partner];
-              const href = buildTrackedUrl(partner.href, active.id, item.lens);
-              return (
-                <li key={`${active.id}-${item.lens}`}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="group flex h-full items-start justify-between gap-4 rounded-2xl border border-ivory/10 bg-ink/35 px-4 py-4 transition-colors duration-500 hover:border-gold/40"
+          <Reveal className="mt-10">
+            <div
+              role="tabpanel"
+              id={`protocol-panel-${active.id}`}
+              aria-labelledby={`protocol-tab-${active.id}`}
+              className="border-t border-ivory/10 pt-10"
+            >
+              <p className="max-w-2xl font-display text-3xl leading-[1.2] tracking-[-0.03em] text-ivory md:text-5xl">
+                {active.line}
+              </p>
+              <ul className="mt-8 flex flex-wrap gap-2">
+                {active.focus.map((item) => (
+                  <li
+                    key={item.term}
+                    className="rounded-full border border-ivory/12 px-3.5 py-2"
                   >
-                    <span>
-                      <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
-                        {partner.name}
-                      </span>
-                      <span className="mt-1.5 block font-display text-lg leading-snug text-ivory">
-                        {item.offering}
-                      </span>
-                      <span className="mt-1.5 block text-[13px] leading-relaxed text-stone">
-                        {item.note}
-                      </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
+                      {item.term}
                     </span>
-                    <ArrowUpRight
-                      size={16}
-                      weight="light"
-                      className="mt-1 shrink-0 text-gold transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-px"
-                    />
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+                    <span className="sr-only">{constitutionalTerms[item.term]}</span>
+                    <span className="ml-2 text-[13px] text-ivory-dim">{item.cue}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <details key={active.id} className="group mt-8 max-w-2xl border-t border-ivory/10">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-mono text-[11px] uppercase tracking-[0.16em] text-gold [&::-webkit-details-marker]:hidden">
+                  Read daily rhythm &amp; rasayana protocol
+                  <span
+                    aria-hidden="true"
+                    className="text-ivory/40 transition-transform duration-500 group-open:rotate-45 motion-reduce:transition-none"
+                  >
+                    +
+                  </span>
+                </summary>
+                <div className="grid gap-8 pb-2 md:grid-cols-2">
+                  <ol className="space-y-3">
+                    {active.dinacharya.map((cue, index) => (
+                      <li
+                        key={cue}
+                        className="flex gap-3 text-[14px] leading-relaxed text-ivory-dim"
+                      >
+                        <span className="font-mono text-[10px] text-gold">0{index + 1}</span>
+                        <span>{cue}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <ul className="space-y-4">
+                    {active.rasayanas.map((item) => (
+                      <li key={item.name}>
+                        <p className="font-display text-lg text-ivory">{item.name}</p>
+                        <p className="mt-1 text-[13px] leading-relaxed text-stone">{item.note}</p>
+                        <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ivory-dim">
+                          Anupana
+                          <span className="mx-1.5 text-ivory/25">/</span>
+                          <span className="normal-case tracking-normal">{item.anupana}</span>
+                        </p>
+                        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ivory-dim">
+                          Timing
+                          <span className="mx-1.5 text-ivory/25">/</span>
+                          <span className="normal-case tracking-normal">{item.timing}</span>
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+            </div>
+          </Reveal>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section id="rasayana" className="scroll-mt-28">
+        <div className="relative min-h-[34rem] overflow-hidden md:min-h-[40rem]">
+          <Image
+            src="/protocol/rasayana-botanicals.webp"
+            alt="Shilajit resin in a brass dish, with roots, saffron threads, and a drop of oil on dark stone"
+            fill
+            sizes="100vw"
+            loading="lazy"
+            className="object-cover object-[70%_center]"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/15"
+            aria-hidden="true"
+          />
+          <div className="relative z-[1] mx-auto flex min-h-[34rem] max-w-[1180px] flex-col justify-end px-5 py-12 md:min-h-[40rem] md:px-8 md:py-16">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
+              Classical Rasayanas
+            </p>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+              {partnerKeys.map((key) => {
+                const partner = partners[key];
+                const href = buildTrackedUrl(partner.href, active.id, key);
+                return (
+                  <li key={key}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                      className="text-[15px] text-ivory transition-colors duration-500 hover:text-gold"
+                    >
+                      {partnerLabels[key]}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-5 max-w-md text-[12px] leading-relaxed text-stone">
+              Eternal Order may earn a commission from qualifying purchases made
+              through partner links, at no additional cost.
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
