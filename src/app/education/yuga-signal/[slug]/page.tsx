@@ -2,8 +2,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatDate } from "@/lib/content";
 import { getFrontierCard, getFrontierCards } from "@/lib/frontier";
+import { frontierArticleJsonLd } from "@/lib/article-jsonld";
 import { FrontierStill } from "@/components/content/YugaSignal";
 import { YugaSignalInvite } from "@/components/content/YugaSignalInvite";
+import { JsonLd } from "@/components/seo/JsonLd";
 import type { Metadata } from "next";
 
 export function generateStaticParams() {
@@ -37,6 +39,7 @@ export default async function FrontierCardPage({
 
   return (
     <article className="px-5 pb-24 pt-32 md:px-8 md:pt-36">
+      <JsonLd data={frontierArticleJsonLd(card)} />
       <div className="mx-auto max-w-[760px]">
         <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
           Yuga Signal

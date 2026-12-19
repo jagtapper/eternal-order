@@ -6,6 +6,8 @@ import { Nav } from "@/components/site/Nav";
 import { Analytics } from "@/components/site/Analytics";
 import { MotionRoot } from "@/components/motion/MotionRoot";
 import { ScrollWheel } from "@/components/motion/ScrollWheel";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { siteJsonLd } from "@/lib/article-jsonld";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -81,18 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ScrollWheel />
         <Nav />
         <MotionRoot />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: site.name,
-              url: site.url,
-              description: site.description,
-            }),
-          }}
-        />
+        <JsonLd data={siteJsonLd()} />
         <main className="relative z-[1] flex-1">{children}</main>
         <Footer />
         <YugaSignalOffer />
