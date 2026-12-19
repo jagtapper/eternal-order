@@ -6,6 +6,8 @@ import { Nav } from "@/components/site/Nav";
 import { Analytics } from "@/components/site/Analytics";
 import { MotionRoot } from "@/components/motion/MotionRoot";
 import { ScrollWheel } from "@/components/motion/ScrollWheel";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { siteJsonLd } from "@/lib/article-jsonld";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -61,6 +63,11 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    other: {
+      "bixgrow-verification": "BG-324886",
+    },
+  },
 };
 
 export const viewport: Viewport = {
@@ -74,6 +81,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${display.variable} ${sans.variable} ${deva.variable} ${mono.variable} h-full antialiased`}
     >
+      <head>
+        {/* Raw HTML keeps the AvantLink tag verbatim, including the unescaped & in src. */}
+        <script
+          type="text/javascript"
+          dangerouslySetInnerHTML={{
+            __html:
+              '</script><script type="text/javascript" src="http://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=40a7d608c88d92be77a857defea8dc64d15e978e">',
+          }}
+        />
+      </head>
       <body className="min-h-full bg-ink font-sans text-ivory">
         <Analytics />
         <div className="grain" aria-hidden="true" />
@@ -81,18 +98,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ScrollWheel />
         <Nav />
         <MotionRoot />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: site.name,
-              url: site.url,
-              description: site.description,
-            }),
-          }}
-        />
+        <JsonLd data={siteJsonLd()} />
         <main className="relative z-[1] flex-1">{children}</main>
         <Footer />
         <YugaSignalOffer />
