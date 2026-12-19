@@ -63,6 +63,11 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    other: {
+      "bixgrow-verification": "BG-324886",
+    },
+  },
 };
 
 export const viewport: Viewport = {
