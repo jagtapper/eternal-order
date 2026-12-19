@@ -1,26 +1,49 @@
 import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { buildTrackedUrl, commerceLinks } from "@/config/commerceLinks";
+import {
+  buildTrackedUrl,
+  codexPriceUsd,
+  commerceLinks,
+  formatCodexPrice,
+} from "@/config/commerceLinks";
+import { ProtocolCommerceLink } from "@/components/protocol/ProtocolCommerceLink";
 import { Reveal } from "@/components/protocol/Reveal";
 import { VedicText } from "@/components/VedicTerm";
 
-function TrackedAction({ href, children }: { href: string; children: string }) {
+const actionClass =
+  "group inline-flex items-center gap-3 rounded-full bg-gold px-5 py-2.5 text-[13px] tracking-[0.04em] text-ink transition-colors duration-500 hover:bg-[#e4a05a] motion-reduce:transition-none";
+
+function TrackedAction({
+  href,
+  children,
+  event,
+  params,
+}: {
+  href: string;
+  children: string;
+  event?: string;
+  params?: Record<string, string | number>;
+}) {
+  if (!event || !params) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={actionClass}>
+        <span>{children}</span>
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink/10">
+          <ArrowUpRight size={14} weight="light" />
+        </span>
+      </a>
+    );
+  }
   return (
-    <a
+    <ProtocolCommerceLink
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group inline-flex items-center gap-3 rounded-full bg-gold px-5 py-2.5 text-[13px] tracking-[0.04em] text-ink transition-colors duration-500 hover:bg-[#e4a05a] motion-reduce:transition-none"
+      event={event}
+      params={params}
+      className={actionClass}
+      showArrow
     >
       <span>{children}</span>
-      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-ink/10">
-        <ArrowUpRight
-          size={14}
-          weight="light"
-          className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-px motion-reduce:transition-none motion-reduce:group-hover:translate-none"
-        />
-      </span>
-    </a>
+    </ProtocolCommerceLink>
   );
 }
 
@@ -53,6 +76,7 @@ const plates = [
 export function ProtocolOfferings() {
   const codexHref = tracked(commerceLinks.codex, "satya-baseline", "codex");
   const simulatorHref = tracked(commerceLinks.simulator, "vessel", "simulator");
+  const codexPrice = codexPriceUsd();
 
   return (
     <>
@@ -83,10 +107,18 @@ export function ProtocolOfferings() {
               <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-stone">
                 The protocol as a PDF, with three lossless practice tracks.
               </p>
-              <p className="mt-10 font-display text-5xl tracking-[-0.04em] text-ivory">$27</p>
+              <p className="mt-10 font-display text-5xl tracking-[-0.04em] text-ivory">
+                {formatCodexPrice(codexPrice)}
+              </p>
               <div className="mt-6">
                 {codexHref ? (
-                  <TrackedAction href={codexHref}>Receive the Codex</TrackedAction>
+                  <TrackedAction
+                    href={codexHref}
+                    event="protocol_codex_click"
+                    params={{ price_usd: codexPrice, source_section: "codex" }}
+                  >
+                    Receive the Codex
+                  </TrackedAction>
                 ) : (
                   <Pending>Launching Soon</Pending>
                 )}
@@ -131,7 +163,13 @@ export function ProtocolOfferings() {
                 </p>
                 <div className="mt-8">
                   {plate.href ? (
-                    <TrackedAction href={plate.href}>{plate.action}</TrackedAction>
+                    <TrackedAction
+                      href={plate.href}
+                      event="protocol_artifact_click"
+                      params={{ artifact_name: plate.title }}
+                    >
+                      {plate.action}
+                    </TrackedAction>
                   ) : (
                     <Pending>Coming Soon</Pending>
                   )}

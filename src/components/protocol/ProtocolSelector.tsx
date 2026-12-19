@@ -11,6 +11,8 @@ import {
 import { defaultProtocolId, protocols, type ProtocolId } from "@/data/protocols";
 import { Reveal } from "@/components/protocol/Reveal";
 import { VedicTerm, VedicText } from "@/components/VedicTerm";
+import { ProtocolCommerceLink } from "@/components/protocol/ProtocolCommerceLink";
+import { trackProtocolEvent } from "@/lib/protocolAnalytics";
 
 const partnerLabels: Record<PartnerKey, string> = {
   banyan: "Banyan Botanicals",
@@ -92,7 +94,14 @@ export function ProtocolSelector({
                       aria-selected={selected}
                       aria-controls={`protocol-panel-${state.id}`}
                       tabIndex={selected ? 0 : -1}
-                      onClick={() => setActiveId(state.id)}
+                      onClick={() => {
+                        setActiveId(state.id);
+                        trackProtocolEvent("protocol_season_select", {
+                          season_id: state.id,
+                          season_label: state.situation,
+                          yuga_label: state.epoch,
+                        });
+                      }}
                       className={`min-w-[11.5rem] shrink-0 rounded-2xl border px-4 py-3 text-left transition-colors duration-500 md:min-w-0 ${
                         selected
                           ? "border-gold bg-gold/10 text-ivory"
@@ -227,14 +236,19 @@ export function ProtocolSelector({
                 const href = buildTrackedUrl(partner.href, active.id, key);
                 return (
                   <li key={key}>
-                    <a
+                    <ProtocolCommerceLink
                       href={href}
-                      target="_blank"
                       rel="noopener noreferrer sponsored"
+                      event="protocol_affiliate_click"
+                      params={{
+                        partner: partnerLabels[key],
+                        botanical: "Classical Rasayanas",
+                        season_id: active.id,
+                      }}
                       className="text-[15px] text-ivory transition-colors duration-500 hover:text-gold"
                     >
                       {partnerLabels[key]}
-                    </a>
+                    </ProtocolCommerceLink>
                   </li>
                 );
               })}

@@ -7,6 +7,7 @@
  * pending state instead of a dead checkout.
  *
  *   NEXT_PUBLIC_STRIPE_CODEX_URL
+ *   NEXT_PUBLIC_CODEX_PRICE_USD
  *   NEXT_PUBLIC_AFFILIATE_BANYAN_URL
  *   NEXT_PUBLIC_AFFILIATE_SHILAJIT_URL
  *   NEXT_PUBLIC_AFFILIATE_MAHARISHI_URL
@@ -47,6 +48,21 @@ function parseHttpUrl(value: string | undefined): string | null {
 
 function affiliateUrl(value: string | undefined, fallback: string): string {
   return parseHttpUrl(value) ?? fallback;
+}
+
+const DEFAULT_CODEX_PRICE_USD = 27;
+
+/** Codex price in USD. Falls back to 27 when the env var is missing or invalid. */
+export function codexPriceUsd(): number {
+  const raw = process.env.NEXT_PUBLIC_CODEX_PRICE_USD?.trim();
+  if (!raw) return DEFAULT_CODEX_PRICE_USD;
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value <= 0) return DEFAULT_CODEX_PRICE_USD;
+  return value;
+}
+
+export function formatCodexPrice(price = codexPriceUsd()): string {
+  return Number.isInteger(price) ? `$${price}` : `$${price.toFixed(2)}`;
 }
 
 export const commerceLinks = {
