@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { formatDate, type Article } from "@/lib/content";
+import { articleJsonLd } from "@/lib/article-jsonld";
 import { kindMeta } from "@/lib/site";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export function ArticleFrame({
   article,
@@ -15,6 +17,7 @@ export function ArticleFrame({
 
   return (
     <article className="px-5 pb-24 pt-32 md:px-8 md:pt-36">
+      <JsonLd data={articleJsonLd(article)} />
       <div className="mx-auto max-w-[760px]">
         <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
           {kind.singular}

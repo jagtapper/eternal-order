@@ -42,3 +42,8 @@ next-env.d.ts
 
 # mailing list
 /data/subscribers.json
+
+# generated machine-surface files (written by scripts/write-machine-surface.mjs)
+/public/llms.txt
+/public/.well-known/
+/public/api/
