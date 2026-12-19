@@ -81,6 +81,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${display.variable} ${sans.variable} ${deva.variable} ${mono.variable} h-full antialiased`}
     >
+      <head>
+        {/* Raw HTML keeps the AvantLink tag verbatim, including the unescaped & in src. */}
+        <script
+          type="text/javascript"
+          dangerouslySetInnerHTML={{
+            __html:
+              '</script><script type="text/javascript" src="http://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=40a7d608c88d92be77a857defea8dc64d15e978e">',
+          }}
+        />
+      </head>
       <body className="min-h-full bg-ink font-sans text-ivory">
         <Analytics />
         <div className="grain" aria-hidden="true" />
