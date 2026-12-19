@@ -20,7 +20,20 @@ export type VedicGlossaryId =
   | "ramayana"
   | "mahabharata"
   | "purusha"
-  | "antahkarana";
+  | "antahkarana"
+  | "sharira-sadhana"
+  | "maha-yuga"
+  | "sri-yantra"
+  | "dinacharya"
+  | "rasayana"
+  | "anupana"
+  | "sandhya"
+  | "trataka"
+  | "abhyanga"
+  | "sattva"
+  | "medha"
+  | "ojas"
+  | "agni";
 
 export type VedicGlossaryEntry = {
   term: string;
@@ -117,4 +130,86 @@ export const vedicGlossary: Record<VedicGlossaryId, VedicGlossaryEntry> = {
     term: "Antahkarana",
     meaning: "The inner instrument: store, motion, judgment, and I.",
   },
+  "sharira-sadhana": {
+    term: "Sharira-Sadhana",
+    meaning: "Discipline of the body as the vessel that carries a life.",
+  },
+  "maha-yuga": {
+    term: "Maha-Yuga",
+    meaning: "The full cycle of four ages, from Satya through Kali.",
+  },
+  "sri-yantra": {
+    term: "Sri Yantra",
+    meaning: "A geometric diagram of interlocking triangles, a point of regard.",
+  },
+  dinacharya: {
+    term: "Dinacharya",
+    meaning: "The daily rhythm of waking, meals, practice, and rest.",
+  },
+  rasayana: {
+    term: "Rasayana",
+    meaning: "A classical preparation taken to support constitutional resilience.",
+  },
+  anupana: {
+    term: "Anupana",
+    meaning: "The vehicle, such as warm water, taken with a preparation.",
+  },
+  sandhya: {
+    term: "Sandhya",
+    meaning: "The hinge hours of dawn and dusk.",
+  },
+  trataka: {
+    term: "Trataka",
+    meaning: "A steady gaze on one point, held without strain.",
+  },
+  abhyanga: {
+    term: "Abhyanga",
+    meaning: "A light oiling of the body, used here to close the day.",
+  },
+  sattva: {
+    term: "Sattva",
+    meaning: "The clear, unforced quality of mind.",
+  },
+  medha: {
+    term: "Medha",
+    meaning: "The faculty of retention, holding one thread without strain.",
+  },
+  ojas: {
+    term: "Ojas",
+    meaning: "The constitutional reserve a person lays down and can spend.",
+  },
+  agni: {
+    term: "Agni",
+    meaning: "The transforming fire that cooks food and experience.",
+  },
 };
+
+/** Longest phrases first so Maha-Yuga is not split into Yuga. */
+export const vedicMatchers: { key: VedicGlossaryId; source: string }[] = [
+  { key: "sharira-sadhana", source: "Sharira-Sadhana" },
+  { key: "sanatan-dharma", source: "Sanatan Dharma" },
+  { key: "maha-yuga", source: "Maha-Yuga" },
+  { key: "sri-yantra", source: "Sri Yantra" },
+  { key: "dinacharya", source: "Dinacharya" },
+  { key: "rasayana", source: "Rasayanas?" },
+  { key: "anupana", source: "Anupana" },
+  { key: "sandhya", source: "Sandhya" },
+  { key: "trataka", source: "trataka" },
+  { key: "abhyanga", source: "abhyanga" },
+  { key: "sattva", source: "Sattva" },
+  { key: "medha", source: "Medha" },
+  { key: "ojas", source: "Ojas" },
+  { key: "agni", source: "Agni" },
+  { key: "satya", source: "Satya" },
+  { key: "dvapara", source: "Dvapara" },
+  { key: "treta", source: "Treta" },
+  { key: "kali", source: "Kali" },
+  { key: "yuga", source: "Yugas?" },
+];
+
+export const constitutionalTermKey = {
+  Ojas: "ojas",
+  Agni: "agni",
+  Sattva: "sattva",
+  Medha: "medha",
+} as const;

@@ -11,6 +11,7 @@ import {
 import { createPortal } from "react-dom";
 import {
   vedicGlossary,
+  vedicMatchers,
   type VedicGlossaryId,
 } from "@/data/vedicGlossary";
 
@@ -154,4 +155,42 @@ export function VedicTerm({
         : null}
     </>
   );
+}
+
+export function VedicText({ text }: { text: string }) {
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  let index = 0;
+
+  while (cursor < text.length) {
+    let best: { at: number; length: number; key: VedicGlossaryId; raw: string } | null =
+      null;
+    const slice = text.slice(cursor);
+    for (const matcher of vedicMatchers) {
+      const found = new RegExp(matcher.source, "i").exec(slice);
+      if (!found || found.index === undefined) continue;
+      const at = cursor + found.index;
+      if (
+        !best ||
+        at < best.at ||
+        (at === best.at && found[0].length > best.length)
+      ) {
+        best = { at, length: found[0].length, key: matcher.key, raw: found[0] };
+      }
+    }
+    if (!best) {
+      parts.push(text.slice(cursor));
+      break;
+    }
+    if (best.at > cursor) parts.push(text.slice(cursor, best.at));
+    parts.push(
+      <VedicTerm key={`${best.key}-${index}`} id={best.key}>
+        {best.raw}
+      </VedicTerm>,
+    );
+    index += 1;
+    cursor = best.at + best.length;
+  }
+
+  return <>{parts}</>;
 }
