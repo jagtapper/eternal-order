@@ -60,8 +60,8 @@ export function ProtocolSelector() {
     <section id="states" className="scroll-mt-28 px-5 py-14 md:px-8 md:py-20">
       <div className="mx-auto max-w-[1180px]">
         <Reveal>
-          <h2 className="max-w-xl font-display text-3xl leading-[1.15] tracking-[-0.03em] text-ivory md:text-5xl">
-            Where are you starting?
+          <h2 className="max-w-3xl font-display text-3xl leading-[1.15] tracking-[-0.03em] text-ivory md:text-5xl">
+            What is most applicable to you right now?
           </h2>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ivory-dim">
             Pick the description that best matches your daily routine right now.
@@ -188,9 +188,9 @@ export function ProtocolSelector() {
                               botanical: preparation.name,
                               season_id: active.id,
                             }}
-                            className="mt-2 inline-flex text-[13px] text-gold transition-colors hover:text-ivory"
+                            className="mt-3 inline-flex items-center rounded-full bg-gold px-4 py-2 text-[13px] tracking-[0.04em] text-ink transition-colors duration-500 hover:bg-[#e4a05a]"
                           >
-                            Open {preparation.name} at {preparation.partnerName} ↗
+                            Get {preparation.name} at {preparation.partnerName} ↗
                           </ProtocolCommerceLink>
                         ) : null}
                         <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ivory-dim">
@@ -211,9 +211,9 @@ export function ProtocolSelector() {
               </div>
 
               <p className="mt-6 text-[15px] leading-relaxed text-ivory-dim">
-                This is your free starting plan.{" "}
-                <a href="#codex" className="text-gold transition-colors hover:text-ivory">
-                  The Codex turns it into the full printable system →
+                This is your tailored starting plan.{" "}
+                <a href="#rasayana" className="text-gold transition-colors hover:text-ivory">
+                  Open the matching partner products →
                 </a>
               </p>
             </div>

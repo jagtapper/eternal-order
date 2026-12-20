@@ -50,12 +50,14 @@ export function ProtocolRasayanaBand({
           aria-hidden="true"
         />
         <div className="relative z-[1] mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
-          <h2 className="max-w-xl font-display text-3xl leading-[1.12] tracking-[-0.03em] text-ivory md:text-4xl">
-            Tier 2 · Daily inputs: classical{" "}
-            <VedicTerm id="rasayana">Rasayanas</VedicTerm>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
+            Personalized Inputs
+          </p>
+          <h2 className="mt-3 max-w-xl font-display text-3xl leading-[1.12] tracking-[-0.03em] text-ivory md:text-4xl">
+            Classical botanicals and daily ritual tools
           </h2>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ivory-dim">
-            Curated partner preparations that support{" "}
+            Curated partner preparations and practice tools that support{" "}
             <VedicTerm id="ojas">Ojas</VedicTerm>,{" "}
             <VedicTerm id="agni">Agni</VedicTerm>, and constitutional reserve.
             Your starting plan above shows which ones fit.
@@ -86,8 +88,8 @@ export function ProtocolRasayanaBand({
                         {item.partnerName}
                       </span>
                     </span>
-                    <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] text-gold">
-                      Product link ↗
+                    <span className="shrink-0 rounded-full bg-gold px-3 py-1.5 text-[12px] tracking-[0.04em] text-ink">
+                      Get {item.name} ↗
                     </span>
                   </ProtocolCommerceLink>
                 </li>

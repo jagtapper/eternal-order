@@ -1,10 +1,7 @@
-import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import {
   buildTrackedUrl,
-  codexPriceUsd,
   commerceLinks,
-  formatCodexPrice,
   partners,
 } from "@/config/commerceLinks";
 import { ProtocolCommerceLink } from "@/components/protocol/ProtocolCommerceLink";
@@ -66,72 +63,11 @@ function tracked(url: string | null, protocolId: string, lens: string) {
   return buildTrackedUrl(url, protocolId, lens);
 }
 
-const codexBullets = [
-  "Full printable daily rhythm across all six starting points",
-  "Circadian timing, seasonal adjustments, and constitutional foundations",
-  "Three lossless practice audio tracks included with instant download",
-] as const;
-
 export function ProtocolOfferings() {
-  const codexHref = tracked(commerceLinks.codex, "satya-baseline", "codex");
   const simulatorHref = tracked(commerceLinks.simulator, "vessel", "simulator");
-  const codexPrice = codexPriceUsd();
 
   return (
     <>
-      <section id="codex" className="scroll-mt-28 border-t border-ivory/10">
-        <div className="grid md:grid-cols-2">
-          <div className="group relative min-h-[18rem] overflow-hidden border-gold/30 md:min-h-[500px] md:max-h-[560px] md:border-r">
-            <Image
-              src="/protocol/codex-edition.webp"
-              alt="A black clothbound codex with a gold orbital diagram, beside a brass tuning fork"
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              loading="lazy"
-              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.035] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-            />
-            <span
-              className="pointer-events-none absolute inset-3 border border-gold/25 md:inset-5"
-              aria-hidden="true"
-            />
-          </div>
-          <Reveal className="flex items-center">
-            <div className="w-full px-5 py-12 md:px-14 md:py-14 lg:px-20">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
-                Tier 1 · The Blueprint
-              </p>
-              <h2 className="mt-3 max-w-[14ch] font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-5xl">
-                <VedicText text="Satya Longevity & Circadian Codex" />
-              </h2>
-              <ul className="mt-5 max-w-md space-y-2.5 text-[15px] leading-relaxed text-stone">
-                {codexBullets.map((bullet) => (
-                  <li key={bullet} className="flex gap-3">
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" />
-                    <span>{bullet}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-8 font-display text-5xl tracking-[-0.04em] text-ivory">
-                {formatCodexPrice(codexPrice)}
-              </p>
-              <div className="mt-6">
-                {codexHref ? (
-                  <TrackedAction
-                    href={codexHref}
-                    event="protocol_codex_click"
-                    params={{ price_usd: codexPrice, source_section: "codex" }}
-                  >
-                    Receive the Codex
-                  </TrackedAction>
-                ) : (
-                  <Pending>Launching Soon</Pending>
-                )}
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       <ProtocolRasayanaBand partners={partners} />
 
       <section id="simulator" className="scroll-mt-28 border-t border-ivory/10">

@@ -317,7 +317,7 @@ function llmsTxtDocument() {
     mdLink(
       "Sharira-Sadhana protocol",
       eps.protocol,
-      "Match a daily routine to one of six longevity starting points and two tiers.",
+      "Match a daily routine to one of six longevity starting points and personalized classical botanical and ritual products.",
     ),
     mdLink(
       "Sharira-Sadhana protocol JSON",

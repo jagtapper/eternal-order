@@ -102,9 +102,10 @@ export function ProtocolHero() {
           <VedicTerm id="satya-yuga">Satya Yuga</VedicTerm>
         </h1>
         <p className="relative z-10 mt-5 max-w-xl text-base leading-relaxed text-ivory-dim md:text-lg">
-          <VedicTerm id="sharira-sadhana">Sharira-Sadhana</VedicTerm> is a
-          structured daily longevity system: a daily rhythm blueprint and
-          classical <VedicTerm id="rasayana">Rasayana</VedicTerm> support.
+          <VedicTerm id="sharira-sadhana">Sharira-Sadhana</VedicTerm> offers
+          personalized classical inputs for daily resilience, clarity, and
+          rhythm: pick what fits you right now, get a tailored botanical and
+          ritual protocol, and go straight to verified partner products.
         </p>
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
           <a
@@ -114,10 +115,10 @@ export function ProtocolHero() {
             Find your starting point ↓
           </a>
           <a
-            href="#tiers"
+            href="#rasayana"
             className="inline-flex items-center justify-center rounded-full border border-ivory/20 px-5 py-2.5 text-[13px] tracking-[0.04em] text-ivory transition-colors duration-500 hover:border-gold/50 hover:text-gold"
           >
-            See the two tiers ↓
+            See personalized inputs ↓
           </a>
         </div>
       </div>
