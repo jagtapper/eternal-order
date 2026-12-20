@@ -8,7 +8,7 @@ import { protocolIds } from "../data/protocols";
 import { protocolJsonDocument } from "./protocolJson";
 
 describe("protocolJsonDocument", () => {
-  it("returns the six starting points, three tiers, agent guidance, and verbatim disclosures", () => {
+  it("returns the six starting points, two active tiers, agent guidance, and verbatim disclosures", () => {
     const doc = protocolJsonDocument();
     const json = JSON.parse(JSON.stringify(doc)) as typeof doc;
 
@@ -23,9 +23,15 @@ describe("protocolJsonDocument", () => {
     );
     assert.ok(json.tiers.tier_1_blueprint);
     assert.ok(json.tiers.tier_2_daily_inputs);
-    assert.ok(json.tiers.tier_3_environment_anchors);
+    assert.equal(Object.keys(json.tiers).length, 2);
+    assert.equal("tier_3_environment_anchors" in json.tiers, false);
     assert.equal(json.tiers.tier_1_blueprint.price, "$27");
-    assert.equal(json.tiers.tier_3_environment_anchors.price, "$98");
+    assert.doesNotMatch(
+      JSON.stringify(json),
+      /tier_3|Yantra|Yuga Plate|metal plate|environment.anchor|\$98/i,
+    );
+    assert.match(json.agent_guidance, /two active tiers/);
+    assert.match(json.purpose, /daily rhythm blueprint and classical Rasayana support/);
     assert.equal(json.disclosures.dshea, DSHEA_DISCLAIMER);
     assert.equal(json.disclosures.ftc_affiliate, FTC_AFFILIATE_DISCLOSURE);
     assert.match(

@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "Sharira-Sadhana",
   description:
-    "Prolong your longevity as we enter the Satya Yuga. Sharira-Sadhana is a structured daily longevity system: a daily rhythm, classical Rasayana support, and anchors for the space you live in.",
+    "Prolong your longevity as we enter the Satya Yuga. Sharira-Sadhana is a structured daily longevity system: a daily rhythm blueprint and classical Rasayana support.",
   alternates: {
     types: {
       "application/json": PROTOCOL_JSON_URL,

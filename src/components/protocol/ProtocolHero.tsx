@@ -103,9 +103,8 @@ export function ProtocolHero() {
         </h1>
         <p className="relative z-10 mt-5 max-w-xl text-base leading-relaxed text-ivory-dim md:text-lg">
           <VedicTerm id="sharira-sadhana">Sharira-Sadhana</VedicTerm> is a
-          structured daily longevity system: a daily rhythm, classical{" "}
-          <VedicTerm id="rasayana">Rasayana</VedicTerm> support, and anchors for
-          the space you live in.
+          structured daily longevity system: a daily rhythm blueprint and
+          classical <VedicTerm id="rasayana">Rasayana</VedicTerm> support.
         </p>
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
           <a
@@ -118,7 +117,7 @@ export function ProtocolHero() {
             href="#tiers"
             className="inline-flex items-center justify-center rounded-full border border-ivory/20 px-5 py-2.5 text-[13px] tracking-[0.04em] text-ivory transition-colors duration-500 hover:border-gold/50 hover:text-gold"
           >
-            See the three tiers ↓
+            See the two tiers ↓
           </a>
         </div>
       </div>

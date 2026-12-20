@@ -25,17 +25,6 @@ const tiers = [
     price: null,
     action: "See the botanicals ↓",
   },
-  {
-    href: "#artifacts",
-    image: "/protocol/metal-artifacts-gallery.webp",
-    alt: "A square brushed-metal plate etched with gold circles, mounted on a dark wall",
-    crop: "object-[78%_center]",
-    eyebrow: "Tier 3 · Environment Anchors",
-    title: "Yantra & Yuga Plates",
-    role: "3mm brushed-aluminum Sri Yantra and Maha-Yuga Wheel (16×20 in) for the wall where you keep your practice.",
-    price: "$98",
-    action: "See the artifacts ↓",
-  },
 ] as const;
 
 export function ProtocolTiers() {
@@ -44,13 +33,13 @@ export function ProtocolTiers() {
       <div className="mx-auto max-w-[1180px]">
         <Reveal>
           <h2 className="font-display text-3xl leading-[1.15] tracking-[-0.03em] text-ivory md:text-4xl">
-            One system, three tiers
+            One system, two tiers
           </h2>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ivory-dim">
-            Start with the blueprint, add the daily inputs, anchor the space.
+            Start with the blueprint, add the daily inputs.
           </p>
         </Reveal>
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
           {tiers.map((tier) => (
             <Reveal key={tier.href}>
               <a
@@ -62,7 +51,7 @@ export function ProtocolTiers() {
                     src={tier.image}
                     alt={tier.alt}
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className={`object-cover ${tier.crop} transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
                   />
                 </div>

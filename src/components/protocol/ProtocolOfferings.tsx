@@ -8,10 +8,9 @@ import {
   partners,
 } from "@/config/commerceLinks";
 import { ProtocolCommerceLink } from "@/components/protocol/ProtocolCommerceLink";
-import { ProtocolPlateCard } from "@/components/protocol/ProtocolPlateCard";
 import { ProtocolRasayanaBand } from "@/components/protocol/ProtocolRasayanaBand";
 import { Reveal } from "@/components/protocol/Reveal";
-import { VedicTerm, VedicText } from "@/components/VedicTerm";
+import { VedicText } from "@/components/VedicTerm";
 import {
   DSHEA_DISCLAIMER,
   FTC_AFFILIATE_DISCLOSURE,
@@ -66,21 +65,6 @@ function tracked(url: string | null, protocolId: string, lens: string) {
   if (!url) return "";
   return buildTrackedUrl(url, protocolId, lens);
 }
-
-const plates = [
-  {
-    title: "Sri Yantra",
-    href: tracked(commerceLinks.sriYantra, "vessel", "sriyantra"),
-    orderLabel: "Order Sri Yantra Plate · $98",
-    image: "/protocol/plate-sri-yantra.webp",
-  },
-  {
-    title: "Maha-Yuga Wheel",
-    href: tracked(commerceLinks.yugaWheel, "vessel", "yugawheel"),
-    orderLabel: "Order Maha-Yuga Plate · $98",
-    image: "/protocol/plate-maha-yuga-wheel.webp",
-  },
-] as const;
 
 const codexBullets = [
   "Full printable daily rhythm across all six starting points",
@@ -149,46 +133,6 @@ export function ProtocolOfferings() {
       </section>
 
       <ProtocolRasayanaBand partners={partners} />
-
-      <section id="artifacts" className="scroll-mt-28">
-        <div className="relative h-[44vh] min-h-[20rem] overflow-hidden md:h-[48vh]">
-          <Image
-            src="/protocol/metal-artifacts-gallery.webp"
-            alt="A square brushed-metal plate etched with gold circles, mounted on a dark wall"
-            fill
-            sizes="100vw"
-            loading="lazy"
-            className="object-cover object-[78%_center]"
-          />
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-ink via-ink/55 to-transparent"
-            aria-hidden="true"
-          />
-          <div className="relative z-[1] mx-auto flex h-full max-w-[1180px] flex-col justify-end px-5 pb-10 md:px-8 md:pb-12">
-            <h2 className="max-w-[16ch] font-display text-3xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-5xl">
-              Tier 3 · Environment anchors:{" "}
-              <VedicText text="Yantra & Yuga Plates" />
-            </h2>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ivory-dim">
-              3mm brushed-aluminum <VedicTerm id="sri-yantra">Sri Yantra</VedicTerm>{" "}
-              and <VedicTerm id="maha-yuga">Maha-Yuga</VedicTerm> Wheel (16×20 in)
-              — a fixed point of regard in the room where you keep your practice.
-            </p>
-          </div>
-        </div>
-        <div className="mx-auto grid max-w-[1180px] gap-px bg-ivory/10 px-5 py-px md:grid-cols-2 md:px-8">
-          {plates.map((plate) => (
-            <Reveal key={plate.title}>
-              <ProtocolPlateCard
-                title={plate.title}
-                href={plate.href}
-                image={plate.image}
-                orderLabel={plate.orderLabel}
-              />
-            </Reveal>
-          ))}
-        </div>
-      </section>
 
       <section id="simulator" className="scroll-mt-28 border-t border-ivory/10">
         <Reveal>
