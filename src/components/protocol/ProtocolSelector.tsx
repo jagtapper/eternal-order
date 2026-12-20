@@ -1,6 +1,11 @@
 "use client";
 
 import { protocols, type ProtocolId } from "@/data/protocols";
+import {
+  preparationForName,
+  trackedPreparationUrl,
+} from "@/data/preparations";
+import { ProtocolCommerceLink } from "@/components/protocol/ProtocolCommerceLink";
 import { vedicGlossary, type VedicGlossaryId } from "@/data/vedicGlossary";
 import { Reveal } from "@/components/protocol/Reveal";
 import { VedicTerm, VedicText } from "@/components/VedicTerm";
@@ -164,13 +169,30 @@ export function ProtocolSelector() {
                     <VedicTerm id="rasayana">Rasayana</VedicTerm>
                   </p>
                   <ul className="mt-5 space-y-4">
-                    {active.rasayanas.map((item) => (
+                    {active.rasayanas.map((item) => {
+                      const preparation = preparationForName(item.name);
+                      return (
                       <li key={`${active.id}-${item.name}`}>
                         <p className="text-[15px] leading-snug text-ivory">{item.role}</p>
                         <p className="mt-1 font-display text-lg text-ivory-dim">{item.name}</p>
                         <p className="mt-1 text-[13px] leading-relaxed text-stone">
                           <VedicText text={item.note} />
                         </p>
+                        {preparation ? (
+                          <ProtocolCommerceLink
+                            href={trackedPreparationUrl(preparation, active.id)}
+                            rel="sponsored noopener noreferrer"
+                            event="protocol_affiliate_click"
+                            params={{
+                              partner: preparation.partnerName,
+                              botanical: preparation.name,
+                              season_id: active.id,
+                            }}
+                            className="mt-2 inline-flex text-[13px] text-gold transition-colors hover:text-ivory"
+                          >
+                            Open {preparation.name} at {preparation.partnerName} ↗
+                          </ProtocolCommerceLink>
+                        ) : null}
                         <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ivory-dim">
                           With / <VedicTerm id="anupana">Anupana</VedicTerm>
                           <span className="mx-1.5 text-ivory/25">/</span>
@@ -182,7 +204,8 @@ export function ProtocolSelector() {
                           <span className="normal-case tracking-normal">{item.timing}</span>
                         </p>
                       </li>
-                    ))}
+                      );
+                    })}
                   </ul>
                 </article>
               </div>

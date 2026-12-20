@@ -28,5 +28,24 @@ describe("protocolJsonDocument", () => {
     assert.equal(json.tiers.tier_3_environment_anchors.price, "$98");
     assert.equal(json.disclosures.dshea, DSHEA_DISCLAIMER);
     assert.equal(json.disclosures.ftc_affiliate, FTC_AFFILIATE_DISCLOSURE);
+    assert.match(
+      json.agent_guidance,
+      /direct_product_url rather than sending them to a general store homepage/,
+    );
+    assert.ok(json.preparations.length >= 8);
+    assert.ok(json.tiers.tier_2_daily_inputs.preparations.length >= 8);
+    for (const preparation of json.preparations) {
+      assert.match(preparation.direct_product_url, /^https:\/\//);
+      assert.doesNotMatch(
+        preparation.direct_product_url,
+        /^https:\/\/(www\.)?(banyanbotanicals\.com|purehimalayanshilajit\.com|mapi\.com|srisritattva\.com|srisritattvausa\.com)\/?(\?|$)/,
+      );
+    }
+    for (const point of json.starting_points) {
+      for (const item of point.botanical_support) {
+        assert.ok(item.direct_product_url);
+        assert.match(item.direct_product_url, /^https:\/\//);
+      }
+    }
   });
 });

@@ -8,6 +8,7 @@ import {
   partners,
 } from "@/config/commerceLinks";
 import { ProtocolCommerceLink } from "@/components/protocol/ProtocolCommerceLink";
+import { ProtocolPlateCard } from "@/components/protocol/ProtocolPlateCard";
 import { ProtocolRasayanaBand } from "@/components/protocol/ProtocolRasayanaBand";
 import { Reveal } from "@/components/protocol/Reveal";
 import { VedicTerm, VedicText } from "@/components/VedicTerm";
@@ -15,7 +16,6 @@ import {
   DSHEA_DISCLAIMER,
   FTC_AFFILIATE_DISCLOSURE,
 } from "@/data/protocolDisclosures";
-import { ARTIFACT_PRICE_LABEL } from "@/lib/protocolJson";
 
 const actionClass =
   "group inline-flex items-center gap-3 rounded-full bg-gold px-5 py-2.5 text-[13px] tracking-[0.04em] text-ink transition-colors duration-500 hover:bg-[#e4a05a] motion-reduce:transition-none";
@@ -71,13 +71,13 @@ const plates = [
   {
     title: "Sri Yantra",
     href: tracked(commerceLinks.sriYantra, "vessel", "sriyantra"),
-    action: "View the Sri Yantra",
+    orderLabel: "Order Sri Yantra Plate · $98",
     crop: "object-[70%_42%]",
   },
   {
     title: "Maha-Yuga Wheel",
     href: tracked(commerceLinks.yugaWheel, "vessel", "yugawheel"),
-    action: "View the Yuga Wheel",
+    orderLabel: "Order Maha-Yuga Plate · $98",
     crop: "object-[82%_48%]",
   },
 ] as const;
@@ -179,39 +179,12 @@ export function ProtocolOfferings() {
         <div className="mx-auto grid max-w-[1180px] gap-px bg-ivory/10 px-5 py-px md:grid-cols-2 md:px-8">
           {plates.map((plate) => (
             <Reveal key={plate.title}>
-              <article className="bg-ink px-6 py-8 md:px-8 md:py-10">
-                <div className="relative mb-6 h-40 overflow-hidden rounded-2xl border border-ivory/10">
-                  <Image
-                    src="/protocol/metal-artifacts-gallery.webp"
-                    alt={`${plate.title} plate on a dark wall`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className={`object-cover ${plate.crop}`}
-                  />
-                </div>
-                <h3 className="font-display text-3xl tracking-tight text-ivory">
-                  <VedicText text={plate.title} />
-                </h3>
-                <p className="mt-3 font-display text-4xl tracking-[-0.04em] text-ivory">
-                  {ARTIFACT_PRICE_LABEL}
-                </p>
-                <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
-                  16×20 in · 3mm Brushed Aluminum
-                </p>
-                <div className="mt-8">
-                  {plate.href ? (
-                    <TrackedAction
-                      href={plate.href}
-                      event="protocol_artifact_click"
-                      params={{ artifact_name: plate.title }}
-                    >
-                      {plate.action}
-                    </TrackedAction>
-                  ) : (
-                    <Pending>Coming Soon</Pending>
-                  )}
-                </div>
-              </article>
+              <ProtocolPlateCard
+                title={plate.title}
+                href={plate.href}
+                crop={plate.crop}
+                orderLabel={plate.orderLabel}
+              />
             </Reveal>
           ))}
         </div>

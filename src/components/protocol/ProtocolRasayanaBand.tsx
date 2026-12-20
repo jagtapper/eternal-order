@@ -7,9 +7,18 @@ import {
   type PartnerKey,
   type PartnerLink,
 } from "@/config/commerceLinks";
+import {
+  preparations,
+  trackedPreparationUrl,
+} from "@/data/preparations";
 import { ProtocolCommerceLink } from "@/components/protocol/ProtocolCommerceLink";
+import { ProtocolRasayanaMatcher } from "@/components/protocol/ProtocolRasayanaMatcher";
 import { VedicTerm } from "@/components/VedicTerm";
 import { useProtocolSelection } from "@/components/protocol/ProtocolSelection";
+import {
+  DSHEA_DISCLAIMER,
+  FTC_AFFILIATE_DISCLOSURE,
+} from "@/data/protocolDisclosures";
 
 const partnerLabels: Record<PartnerKey, string> = {
   banyan: "Banyan Botanicals",
@@ -27,7 +36,7 @@ export function ProtocolRasayanaBand({
 
   return (
     <section id="rasayana" className="scroll-mt-28">
-      <div className="relative min-h-[26rem] overflow-hidden md:min-h-[30rem]">
+      <div className="relative overflow-hidden">
         <Image
           src="/protocol/rasayana-botanicals.webp"
           alt="Shilajit resin in a brass dish, with roots, saffron threads, and a drop of oil on dark stone"
@@ -37,10 +46,10 @@ export function ProtocolRasayanaBand({
           className="object-cover object-[70%_center]"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/15"
+          className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/25"
           aria-hidden="true"
         />
-        <div className="relative z-[1] mx-auto flex min-h-[26rem] max-w-[1180px] flex-col justify-end px-5 py-10 md:min-h-[30rem] md:px-8 md:py-12">
+        <div className="relative z-[1] mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
           <h2 className="max-w-xl font-display text-3xl leading-[1.12] tracking-[-0.03em] text-ivory md:text-4xl">
             Tier 2 · Daily inputs: classical{" "}
             <VedicTerm id="rasayana">Rasayanas</VedicTerm>
@@ -51,35 +60,75 @@ export function ProtocolRasayanaBand({
             <VedicTerm id="agni">Agni</VedicTerm>, and constitutional reserve.
             Your starting plan above shows which ones fit.
           </p>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {partnerKeys.map((key) => {
-              const partner = partners[key];
-              const href = buildTrackedUrl(partner.href, seasonId, key);
-              return (
-                <li key={key}>
+          <ProtocolRasayanaMatcher />
+
+          <div className="mt-8">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
+              Direct links by preparation
+            </p>
+            <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              {preparations.map((item) => (
+                <li key={item.id}>
                   <ProtocolCommerceLink
-                    href={href}
+                    href={trackedPreparationUrl(item, seasonId)}
                     rel="sponsored noopener noreferrer"
                     event="protocol_affiliate_click"
                     params={{
-                      partner: partnerLabels[key],
-                      botanical: "Classical Rasayanas",
+                      partner: item.partnerName,
+                      botanical: item.name,
                       season_id: seasonId,
                     }}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-ivory/12 bg-ink/45 px-4 py-3.5 text-[15px] text-ivory backdrop-blur-sm transition-colors duration-500 hover:border-gold/45 hover:text-gold"
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-ivory/12 bg-ink/45 px-4 py-3 text-[14px] text-ivory backdrop-blur-sm transition-colors duration-500 hover:border-gold/45 hover:text-gold"
                   >
-                    <span>{partnerLabels[key]}</span>
+                    <span>
+                      {item.name}
+                      <span className="mt-0.5 block text-[12px] text-stone">
+                        {item.partnerName}
+                      </span>
+                    </span>
                     <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.12em] text-gold">
-                      Partner link ↗
+                      Product link ↗
                     </span>
                   </ProtocolCommerceLink>
                 </li>
-              );
-            })}
-          </ul>
-          <p className="mt-5 max-w-md text-[12px] leading-relaxed text-stone">
-            Eternal Order may earn a commission from qualifying purchases made
-            through partner links, at no additional cost.
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-8">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
+              Vetted partner apothecaries
+            </p>
+            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+              {partnerKeys.map((key) => {
+                const partner = partners[key];
+                const href = buildTrackedUrl(partner.href, seasonId, key);
+                return (
+                  <li key={key}>
+                    <ProtocolCommerceLink
+                      href={href}
+                      rel="sponsored noopener noreferrer"
+                      event="protocol_affiliate_click"
+                      params={{
+                        partner: partnerLabels[key],
+                        botanical: "Classical Rasayanas",
+                        season_id: seasonId,
+                      }}
+                      className="text-[13px] text-ivory-dim transition-colors duration-500 hover:text-gold"
+                    >
+                      {partnerLabels[key]} ↗
+                    </ProtocolCommerceLink>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <p className="mt-5 max-w-2xl text-[12px] leading-relaxed text-stone">
+            {FTC_AFFILIATE_DISCLOSURE}
+          </p>
+          <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-stone">
+            {DSHEA_DISCLAIMER}
           </p>
         </div>
       </div>
