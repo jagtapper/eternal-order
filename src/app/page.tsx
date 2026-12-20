@@ -1,4 +1,5 @@
 import { Closing } from "@/components/home/Closing";
+import { VesselCue } from "@/components/home/VesselCue";
 import { DharmaAspects } from "@/components/home/DharmaAspects";
 import { DigitalElements } from "@/components/home/DigitalElements";
 import { Epics } from "@/components/home/Epics";
@@ -30,6 +31,7 @@ export default function Home() {
         spotlights={spotlights}
         frontier={frontier}
       />
+      <VesselCue />
       <FourVarnas />
       <DharmaAspects />
       <Yugas />

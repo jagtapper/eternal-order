@@ -81,7 +81,7 @@ export function Nav() {
         }`}
       >
         <nav
-          className="flex min-h-[100dvh] flex-col justify-end px-6 pb-16 pt-28"
+          className="flex min-h-[100dvh] flex-col justify-end overflow-y-auto px-6 pb-16 pt-28"
           aria-label="Mobile"
         >
           {nav.map((item, index) => (

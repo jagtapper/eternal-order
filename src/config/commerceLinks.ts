@@ -1,0 +1,137 @@
+/**
+ * Public commerce destinations for the Vessel & Signal Protocol page.
+ *
+ * Affiliate slots fall back to official brand homepages so the page can
+ * ship before partner IDs are set. Stripe, Gelato, and the simulator stay
+ * unset until their env vars are real URLs; the page then shows a quiet
+ * pending state instead of a dead checkout.
+ *
+ *   NEXT_PUBLIC_STRIPE_CODEX_URL
+ *   NEXT_PUBLIC_CODEX_PRICE_USD
+ *   NEXT_PUBLIC_AFFILIATE_BANYAN_URL
+ *   NEXT_PUBLIC_AFFILIATE_SHILAJIT_URL
+ *   NEXT_PUBLIC_AFFILIATE_MAHARISHI_URL
+ *   NEXT_PUBLIC_AFFILIATE_SRISRI_URL
+ *   NEXT_PUBLIC_POD_SRIYANTRA_URL
+ *   NEXT_PUBLIC_POD_YUGAWHEEL_URL
+ *   NEXT_PUBLIC_YUGA_SIMULATOR_URL
+ */
+
+export const partnerKeys = ["banyan", "shilajit", "maharishi", "srisri"] as const;
+
+export type PartnerKey = (typeof partnerKeys)[number];
+
+export type PartnerLink = {
+  key: PartnerKey;
+  name: string;
+  href: string;
+};
+
+const AFFILIATE_FALLBACKS = {
+  banyan: "https://www.banyanbotanicals.com/",
+  shilajit: "https://www.purehimalayanshilajit.com/",
+  maharishi: "https://mapi.com/",
+  srisri: "https://www.srisritattva.com/",
+} as const;
+
+function parseHttpUrl(value: string | undefined): string | null {
+  const trimmed = value?.trim();
+  if (!trimmed) return null;
+  try {
+    const url = new URL(trimmed);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+function affiliateUrl(value: string | undefined, fallback: string): string {
+  return parseHttpUrl(value) ?? fallback;
+}
+
+const DEFAULT_CODEX_PRICE_USD = 27;
+
+/** Codex price in USD. Falls back to 27 when the env var is missing or invalid. */
+export function codexPriceUsd(): number {
+  const raw = process.env.NEXT_PUBLIC_CODEX_PRICE_USD?.trim();
+  if (!raw) return DEFAULT_CODEX_PRICE_USD;
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value <= 0) return DEFAULT_CODEX_PRICE_USD;
+  return value;
+}
+
+export function formatCodexPrice(price = codexPriceUsd()): string {
+  return Number.isInteger(price) ? `$${price}` : `$${price.toFixed(2)}`;
+}
+
+export const commerceLinks = {
+  codex: parseHttpUrl(process.env.NEXT_PUBLIC_STRIPE_CODEX_URL),
+  sriYantra: parseHttpUrl(process.env.NEXT_PUBLIC_POD_SRIYANTRA_URL),
+  yugaWheel: parseHttpUrl(process.env.NEXT_PUBLIC_POD_YUGAWHEEL_URL),
+  simulator: parseHttpUrl(process.env.NEXT_PUBLIC_YUGA_SIMULATOR_URL),
+} as const;
+
+export const partners: Record<PartnerKey, PartnerLink> = {
+  banyan: {
+    key: "banyan",
+    name: "Banyan Botanicals",
+    href: affiliateUrl(
+      process.env.NEXT_PUBLIC_AFFILIATE_BANYAN_URL,
+      AFFILIATE_FALLBACKS.banyan,
+    ),
+  },
+  shilajit: {
+    key: "shilajit",
+    name: "Pure Himalayan Shilajit",
+    href: affiliateUrl(
+      process.env.NEXT_PUBLIC_AFFILIATE_SHILAJIT_URL,
+      AFFILIATE_FALLBACKS.shilajit,
+    ),
+  },
+  maharishi: {
+    key: "maharishi",
+    name: "Maharishi Ayurveda USA",
+    href: affiliateUrl(
+      process.env.NEXT_PUBLIC_AFFILIATE_MAHARISHI_URL,
+      AFFILIATE_FALLBACKS.maharishi,
+    ),
+  },
+  srisri: {
+    key: "srisri",
+    name: "Sri Sri Tattva USA",
+    href: affiliateUrl(
+      process.env.NEXT_PUBLIC_AFFILIATE_SRISRI_URL,
+      AFFILIATE_FALLBACKS.srisri,
+    ),
+  },
+};
+
+/**
+ * Append protocol-page campaign params without dropping an existing query.
+ * Returns an empty string when the base is missing or not an http(s) URL,
+ * so callers can render a pending state.
+ */
+export function buildTrackedUrl(
+  baseUrl: string,
+  protocolId: string,
+  lens: string,
+): string {
+  const trimmed = baseUrl.trim();
+  if (!trimmed) return "";
+
+  let url: URL;
+  try {
+    url = new URL(trimmed);
+  } catch {
+    return "";
+  }
+
+  if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+
+  url.searchParams.set("utm_source", "eternalorder");
+  url.searchParams.set("utm_medium", "protocol_page");
+  url.searchParams.set("utm_content", `${protocolId}_${lens}`);
+
+  return url.toString();
+}
