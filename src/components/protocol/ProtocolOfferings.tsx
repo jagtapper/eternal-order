@@ -72,13 +72,13 @@ const plates = [
     title: "Sri Yantra",
     href: tracked(commerceLinks.sriYantra, "vessel", "sriyantra"),
     orderLabel: "Order Sri Yantra Plate · $98",
-    crop: "object-[70%_42%]",
+    image: "/protocol/plate-sri-yantra.webp",
   },
   {
     title: "Maha-Yuga Wheel",
     href: tracked(commerceLinks.yugaWheel, "vessel", "yugawheel"),
     orderLabel: "Order Maha-Yuga Plate · $98",
-    crop: "object-[82%_48%]",
+    image: "/protocol/plate-maha-yuga-wheel.webp",
   },
 ] as const;
 
@@ -182,7 +182,7 @@ export function ProtocolOfferings() {
               <ProtocolPlateCard
                 title={plate.title}
                 href={plate.href}
-                crop={plate.crop}
+                image={plate.image}
                 orderLabel={plate.orderLabel}
               />
             </Reveal>

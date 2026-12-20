@@ -10,12 +10,12 @@ import { ARTIFACT_PRICE_LABEL } from "@/lib/protocolJson";
 export function ProtocolPlateCard({
   title,
   href,
-  crop,
+  image,
   orderLabel,
 }: {
   title: string;
   href: string;
-  crop: string;
+  image: string;
   orderLabel: string;
 }) {
   const [open, setOpen] = useState(false);
@@ -39,14 +39,14 @@ export function ProtocolPlateCard({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="relative mb-6 block h-72 w-full overflow-hidden rounded-2xl border border-ivory/10 text-left"
+        className="relative mb-6 block aspect-[4/5] w-full overflow-hidden rounded-2xl border border-ivory/10 bg-ink text-left"
       >
         <Image
-          src="/protocol/metal-artifacts-gallery.webp"
-          alt={`${title} plate on a dark wall`}
+          src={image}
+          alt={`${title} 16×20 brushed-aluminum plate`}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
-          className={`object-cover ${crop}`}
+          className="object-contain object-center"
         />
         <span className="absolute bottom-3 left-3 rounded-full border border-ivory/20 bg-ink/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ivory">
           Inspect the plate
@@ -99,14 +99,16 @@ export function ProtocolPlateCard({
                 className="relative w-full max-w-3xl overflow-hidden rounded-[1.5rem] border border-gold/30 bg-ink"
                 onClick={(event) => event.stopPropagation()}
               >
-                <div className="relative h-[70vh] min-h-[20rem]">
-                  <Image
-                    src="/protocol/metal-artifacts-gallery.webp"
-                    alt={`${title} plate preview`}
-                    fill
-                    sizes="90vw"
-                    className={`object-cover ${crop}`}
-                  />
+                <div className="flex justify-center bg-ink px-4 pt-4">
+                  <div className="relative aspect-[4/5] h-[min(70vh,36rem)] max-w-full">
+                    <Image
+                      src={image}
+                      alt={`${title} plate preview`}
+                      fill
+                      sizes="90vw"
+                      className="object-contain object-center"
+                    />
+                  </div>
                 </div>
                 <div className="flex items-center justify-between gap-4 px-5 py-4">
                   <div>
