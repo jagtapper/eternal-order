@@ -320,7 +320,11 @@ a {
 }
 
 .vedic-term {
+  display: inline-block;
+  max-width: 100%;
   cursor: help;
+  line-height: 1;
+  vertical-align: baseline;
   border-bottom: 1px dotted rgb(217 139 69 / 0.55);
   transition: border-color 300ms ease, color 300ms ease;
 }

@@ -5,10 +5,17 @@ import {
   codexPriceUsd,
   commerceLinks,
   formatCodexPrice,
+  partners,
 } from "@/config/commerceLinks";
 import { ProtocolCommerceLink } from "@/components/protocol/ProtocolCommerceLink";
+import { ProtocolRasayanaBand } from "@/components/protocol/ProtocolRasayanaBand";
 import { Reveal } from "@/components/protocol/Reveal";
-import { VedicText } from "@/components/VedicTerm";
+import { VedicTerm, VedicText } from "@/components/VedicTerm";
+import {
+  DSHEA_DISCLAIMER,
+  FTC_AFFILIATE_DISCLOSURE,
+} from "@/data/protocolDisclosures";
+import { ARTIFACT_PRICE_LABEL } from "@/lib/protocolJson";
 
 const actionClass =
   "group inline-flex items-center gap-3 rounded-full bg-gold px-5 py-2.5 text-[13px] tracking-[0.04em] text-ink transition-colors duration-500 hover:bg-[#e4a05a] motion-reduce:transition-none";
@@ -65,12 +72,20 @@ const plates = [
     title: "Sri Yantra",
     href: tracked(commerceLinks.sriYantra, "vessel", "sriyantra"),
     action: "View the Sri Yantra",
+    crop: "object-[70%_42%]",
   },
   {
     title: "Maha-Yuga Wheel",
     href: tracked(commerceLinks.yugaWheel, "vessel", "yugawheel"),
     action: "View the Yuga Wheel",
+    crop: "object-[82%_48%]",
   },
+] as const;
+
+const codexBullets = [
+  "Full printable daily rhythm across all six starting points",
+  "Circadian timing, seasonal adjustments, and constitutional foundations",
+  "Three lossless practice audio tracks included with instant download",
 ] as const;
 
 export function ProtocolOfferings() {
@@ -82,7 +97,7 @@ export function ProtocolOfferings() {
     <>
       <section id="codex" className="scroll-mt-28 border-t border-ivory/10">
         <div className="grid md:grid-cols-2">
-          <div className="group relative min-h-[22rem] overflow-hidden border-gold/30 md:min-h-[78vh] md:border-r">
+          <div className="group relative min-h-[18rem] overflow-hidden border-gold/30 md:min-h-[500px] md:max-h-[560px] md:border-r">
             <Image
               src="/protocol/codex-edition.webp"
               alt="A black clothbound codex with a gold orbital diagram, beside a brass tuning fork"
@@ -97,17 +112,22 @@ export function ProtocolOfferings() {
             />
           </div>
           <Reveal className="flex items-center">
-            <div className="w-full px-5 py-16 md:px-14 md:py-20 lg:px-20">
-              <h2 className="max-w-[12ch] font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-5xl">
+            <div className="w-full px-5 py-12 md:px-14 md:py-14 lg:px-20">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
+                Tier 1 · The Blueprint
+              </p>
+              <h2 className="mt-3 max-w-[14ch] font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-5xl">
                 <VedicText text="Satya Longevity & Circadian Codex" />
               </h2>
-              <p className="mt-4 font-display text-xl text-ivory-dim md:text-2xl">
-                + Lossless Acoustic Suite
-              </p>
-              <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-stone">
-                The protocol as a PDF, with three lossless practice tracks.
-              </p>
-              <p className="mt-10 font-display text-5xl tracking-[-0.04em] text-ivory">
+              <ul className="mt-5 max-w-md space-y-2.5 text-[15px] leading-relaxed text-stone">
+                {codexBullets.map((bullet) => (
+                  <li key={bullet} className="flex gap-3">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-8 font-display text-5xl tracking-[-0.04em] text-ivory">
                 {formatCodexPrice(codexPrice)}
               </p>
               <div className="mt-6">
@@ -128,8 +148,10 @@ export function ProtocolOfferings() {
         </div>
       </section>
 
+      <ProtocolRasayanaBand partners={partners} />
+
       <section id="artifacts" className="scroll-mt-28">
-        <div className="relative h-[62vh] min-h-[24rem] overflow-hidden">
+        <div className="relative h-[44vh] min-h-[20rem] overflow-hidden md:h-[48vh]">
           <Image
             src="/protocol/metal-artifacts-gallery.webp"
             alt="A square brushed-metal plate etched with gold circles, mounted on a dark wall"
@@ -142,24 +164,39 @@ export function ProtocolOfferings() {
             className="absolute inset-0 bg-gradient-to-r from-ink via-ink/55 to-transparent"
             aria-hidden="true"
           />
-          <div className="relative z-[1] mx-auto flex h-full max-w-[1180px] flex-col justify-end px-5 pb-12 md:px-8 md:pb-16">
-            <h2 className="max-w-[10ch] font-display text-4xl leading-[1.05] tracking-[-0.03em] text-ivory md:text-6xl">
-              Sacred Geometry Artifacts
+          <div className="relative z-[1] mx-auto flex h-full max-w-[1180px] flex-col justify-end px-5 pb-10 md:px-8 md:pb-12">
+            <h2 className="max-w-[16ch] font-display text-3xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-5xl">
+              Tier 3 · Environment anchors:{" "}
+              <VedicText text="Yantra & Yuga Plates" />
             </h2>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ivory-dim">
+              3mm brushed-aluminum <VedicTerm id="sri-yantra">Sri Yantra</VedicTerm>{" "}
+              and <VedicTerm id="maha-yuga">Maha-Yuga</VedicTerm> Wheel (16×20 in)
+              — a fixed point of regard in the room where you keep your practice.
+            </p>
           </div>
         </div>
         <div className="mx-auto grid max-w-[1180px] gap-px bg-ivory/10 px-5 py-px md:grid-cols-2 md:px-8">
           {plates.map((plate) => (
             <Reveal key={plate.title}>
               <article className="bg-ink px-6 py-8 md:px-8 md:py-10">
+                <div className="relative mb-6 h-40 overflow-hidden rounded-2xl border border-ivory/10">
+                  <Image
+                    src="/protocol/metal-artifacts-gallery.webp"
+                    alt={`${plate.title} plate on a dark wall`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className={`object-cover ${plate.crop}`}
+                  />
+                </div>
                 <h3 className="font-display text-3xl tracking-tight text-ivory">
                   <VedicText text={plate.title} />
                 </h3>
-                <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
-                  3mm Brushed Aluminum
+                <p className="mt-3 font-display text-4xl tracking-[-0.04em] text-ivory">
+                  {ARTIFACT_PRICE_LABEL}
                 </p>
-                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
-                  12×12 / 16×20
+                <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
+                  16×20 in · 3mm Brushed Aluminum
                 </p>
                 <div className="mt-8">
                   {plate.href ? (
@@ -210,15 +247,9 @@ export function ProtocolDisclosures() {
         <h2 id="protocol-disclosures" className="sr-only">
           Disclosures
         </h2>
+        <p className="text-[12px] leading-relaxed text-stone">{DSHEA_DISCLAIMER}</p>
         <p className="text-[12px] leading-relaxed text-stone">
-          These statements have not been evaluated by the Food and Drug
-          Administration. This page shares educational vitality and constitutional
-          structure/function information only. It is not intended to diagnose,
-          treat, cure, or prevent any disease.
-        </p>
-        <p className="text-[12px] leading-relaxed text-stone">
-          Eternal Order may earn a commission from qualifying purchases made
-          through partner links, at no additional cost to visitors.
+          {FTC_AFFILIATE_DISCLOSURE}
         </p>
       </div>
     </section>

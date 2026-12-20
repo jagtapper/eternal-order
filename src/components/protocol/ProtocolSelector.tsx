@@ -1,152 +1,143 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
-import {
-  buildTrackedUrl,
-  partnerKeys,
-  type PartnerKey,
-  type PartnerLink,
-} from "@/config/commerceLinks";
-import { defaultProtocolId, protocols, type ProtocolId } from "@/data/protocols";
+import { protocols, type ProtocolId } from "@/data/protocols";
+import { vedicGlossary, type VedicGlossaryId } from "@/data/vedicGlossary";
 import { Reveal } from "@/components/protocol/Reveal";
 import { VedicTerm, VedicText } from "@/components/VedicTerm";
-import { ProtocolCommerceLink } from "@/components/protocol/ProtocolCommerceLink";
+import { ProtocolAgentCue } from "@/components/protocol/ProtocolAgentCue";
+import { useProtocolSelection } from "@/components/protocol/ProtocolSelection";
 import { trackProtocolEvent } from "@/lib/protocolAnalytics";
 
-const partnerLabels: Record<PartnerKey, string> = {
-  banyan: "Banyan Botanicals",
-  shilajit: "Pure Himalayan Shilajit",
-  maharishi: "Maharishi Ayurveda",
-  srisri: "Sri Sri Tattva",
-};
+function EpochLabel({ epoch }: { epoch: string }) {
+  const [term, ...rest] = epoch.split(" · ");
+  const key = term.toLowerCase() as VedicGlossaryId;
+  const known = key in vedicGlossary;
+  return (
+    <>
+      {known ? <VedicTerm id={key}>{term}</VedicTerm> : term}
+      {rest.length ? ` · ${rest.join(" · ")}` : null}
+    </>
+  );
+}
 
-export function ProtocolSelector({
-  partners,
-}: {
-  partners: Record<PartnerKey, PartnerLink>;
-}) {
-  const [activeId, setActiveId] = useState<ProtocolId>(defaultProtocolId);
-  const active = protocols.find((state) => state.id === activeId) ?? protocols[0];
+export function ProtocolSelector() {
+  const selection = useProtocolSelection();
+  const activeId = selection?.activeId ?? null;
+  const active = protocols.find((state) => state.id === activeId) ?? null;
 
-  useEffect(() => {
-    const tab = document.getElementById(`protocol-tab-${activeId}`);
-    const scroller = tab?.parentElement?.parentElement;
-    if (!tab || !scroller) return;
-    const left = tab.offsetLeft - (scroller.clientWidth - tab.offsetWidth) / 2;
-    scroller.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-  }, [activeId]);
+  function select(id: ProtocolId, situation: string, epoch: string) {
+    selection?.setActiveId(id);
+    trackProtocolEvent("protocol_season_select", {
+      season_id: id,
+      season_label: situation,
+      yuga_label: epoch,
+    });
+  }
 
-  function move(from: ProtocolId, direction: 1 | -1 | "start" | "end") {
-    const index = protocols.findIndex((state) => state.id === from);
+  function move(from: ProtocolId | null, direction: 1 | -1 | "start" | "end") {
+    const index = from ? protocols.findIndex((state) => state.id === from) : -1;
     const next =
       direction === "start"
         ? 0
         : direction === "end"
           ? protocols.length - 1
-          : (index + direction + protocols.length) % protocols.length;
-    const id = protocols[next].id;
-    setActiveId(id);
-    document.getElementById(`protocol-tab-${id}`)?.focus();
+          : index < 0
+            ? direction === 1
+              ? 0
+              : protocols.length - 1
+            : (index + direction + protocols.length) % protocols.length;
+    const state = protocols[next];
+    select(state.id, state.situation, state.epoch);
+    document.getElementById(`protocol-tab-${state.id}`)?.focus();
   }
 
   return (
-    <>
-      <section id="states" className="scroll-mt-28 px-5 py-24 md:px-8 md:py-32">
-        <div className="mx-auto max-w-[1180px]">
-          <Reveal>
-            <h2 className="max-w-xl font-display text-3xl leading-[1.15] tracking-[-0.03em] text-ivory md:text-5xl">
-              Choose what best fits your current season
-            </h2>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ivory-dim">
-              Select the operating constraint most applicable to your daily routine
-              right now.
-            </p>
-            <div className="mt-8 overflow-x-auto pb-2 md:overflow-visible">
-              <div
-                role="tablist"
-                aria-label="Current season"
-                className="flex w-max gap-2 md:grid md:w-full md:grid-cols-3 md:gap-3 lg:grid-cols-6"
-                onKeyDown={(event) => {
-                  if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-                    event.preventDefault();
-                    move(activeId, 1);
-                  } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-                    event.preventDefault();
-                    move(activeId, -1);
-                  } else if (event.key === "Home") {
-                    event.preventDefault();
-                    move(activeId, "start");
-                  } else if (event.key === "End") {
-                    event.preventDefault();
-                    move(activeId, "end");
-                  }
-                }}
-              >
-                {protocols.map((state) => {
-                  const selected = state.id === active.id;
-                  return (
-                    <button
-                      key={state.id}
-                      id={`protocol-tab-${state.id}`}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      aria-controls={`protocol-panel-${state.id}`}
-                      tabIndex={selected ? 0 : -1}
-                      onClick={() => {
-                        setActiveId(state.id);
-                        trackProtocolEvent("protocol_season_select", {
-                          season_id: state.id,
-                          season_label: state.situation,
-                          yuga_label: state.epoch,
-                        });
-                      }}
-                      className={`min-w-[11.5rem] shrink-0 rounded-2xl border px-4 py-3 text-left transition-colors duration-500 md:min-w-0 ${
-                        selected
-                          ? "border-gold bg-gold/10 text-ivory"
-                          : "border-ivory/12 text-stone hover:border-ivory/25 hover:text-ivory-dim"
+    <section id="states" className="scroll-mt-28 px-5 py-14 md:px-8 md:py-20">
+      <div className="mx-auto max-w-[1180px]">
+        <Reveal>
+          <h2 className="max-w-xl font-display text-3xl leading-[1.15] tracking-[-0.03em] text-ivory md:text-5xl">
+            Where are you starting?
+          </h2>
+          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ivory-dim">
+            Pick the description that best matches your daily routine right now.
+          </p>
+          <div className="mt-8">
+            <div
+              role="tablist"
+              aria-label="Daily routine starting points"
+              className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6 lg:gap-3"
+              onKeyDown={(event) => {
+                if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+                  event.preventDefault();
+                  move(activeId, 1);
+                } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+                  event.preventDefault();
+                  move(activeId, -1);
+                } else if (event.key === "Home") {
+                  event.preventDefault();
+                  move(activeId, "start");
+                } else if (event.key === "End") {
+                  event.preventDefault();
+                  move(activeId, "end");
+                }
+              }}
+            >
+              {protocols.map((state, index) => {
+                const selected = state.id === activeId;
+                const tabbable = selected || (!activeId && index === 0);
+                return (
+                  <button
+                    key={state.id}
+                    id={`protocol-tab-${state.id}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    aria-controls={`protocol-panel-${state.id}`}
+                    tabIndex={tabbable ? 0 : -1}
+                    onClick={() => select(state.id, state.situation, state.epoch)}
+                    className={`rounded-2xl border px-3 py-3 text-left transition-colors duration-500 md:px-4 ${
+                      selected
+                        ? "border-gold bg-gold/10 text-ivory"
+                        : "border-ivory/12 text-stone hover:border-ivory/25 hover:text-ivory-dim"
+                    }`}
+                  >
+                    <span
+                      className={`block text-[14px] leading-snug md:text-[15px] ${
+                        selected ? "text-ivory" : "text-ivory-dim"
                       }`}
                     >
-                      <span
-                        className={`block text-[15px] leading-snug ${
-                          selected ? "text-ivory" : "text-ivory-dim"
-                        }`}
-                      >
-                        {state.situation}
-                      </span>
-                      <span className="mt-1.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-gold/80">
-                        {state.epoch}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                      {state.situation}
+                    </span>
+                    <span className="mt-1.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-gold/80">
+                      <EpochLabel epoch={state.epoch} />
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-          </Reveal>
+          </div>
+        </Reveal>
 
-          <Reveal className="mt-10">
+        <Reveal className="mt-8">
+          {active ? (
             <div
               role="tabpanel"
               id={`protocol-panel-${active.id}`}
               aria-labelledby={`protocol-tab-${active.id}`}
             >
-              <h3 className="max-w-3xl font-display text-3xl leading-[1.15] tracking-[-0.03em] text-ivory md:text-5xl">
-                <VedicText text={active.headline} />
-              </h3>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory-dim">
+              <p className="max-w-2xl text-base leading-relaxed text-ivory-dim">
                 <VedicText text={active.summary} />
               </p>
 
-              <div className="mt-10 grid gap-4 lg:grid-cols-2">
-                <article className="rounded-[1.5rem] border border-ivory/10 bg-surface px-5 py-6 md:px-7 md:py-7">
-                  <h4 className="font-display text-2xl tracking-tight text-ivory">
-                    Daily Rhythm (4 Steps)
-                  </h4>
+              <div className="mt-8 grid items-stretch gap-4 lg:grid-cols-2">
+                <article className="flex h-full flex-col rounded-[1.5rem] border border-ivory/10 bg-surface px-5 py-6 md:px-7 md:py-7">
+                  <h3 className="font-display text-2xl tracking-tight text-ivory">
+                    Daily Rhythm
+                  </h3>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
                     <VedicTerm id="dinacharya">Dinacharya</VedicTerm>
                   </p>
-                  <ol className="mt-6 space-y-5">
+                  <ol className="mt-5 space-y-4">
                     {active.dinacharya.map((step, index) => (
                       <li key={`${active.id}-${step.anchor}-${index}`} className="flex gap-4">
                         <span className="mt-0.5 font-mono text-[11px] text-gold">
@@ -165,14 +156,14 @@ export function ProtocolSelector({
                   </ol>
                 </article>
 
-                <article className="rounded-[1.5rem] border border-ivory/10 bg-surface px-5 py-6 md:px-7 md:py-7">
-                  <h4 className="font-display text-2xl tracking-tight text-ivory">
+                <article className="flex h-full flex-col rounded-[1.5rem] border border-ivory/10 bg-surface px-5 py-6 md:px-7 md:py-7">
+                  <h3 className="font-display text-2xl tracking-tight text-ivory">
                     Botanical Support
-                  </h4>
+                  </h3>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
                     <VedicTerm id="rasayana">Rasayana</VedicTerm>
                   </p>
-                  <ul className="mt-6 space-y-5">
+                  <ul className="mt-5 space-y-4">
                     {active.rasayanas.map((item) => (
                       <li key={`${active.id}-${item.name}`}>
                         <p className="text-[15px] leading-snug text-ivory">{item.role}</p>
@@ -185,7 +176,7 @@ export function ProtocolSelector({
                           <span className="mx-1.5 text-ivory/25">/</span>
                           <span className="normal-case tracking-normal">{item.anupana}</span>
                         </p>
-                        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ivory-dim">
+                        <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ivory-dim">
                           Timing
                           <span className="mx-1.5 text-ivory/25">/</span>
                           <span className="normal-case tracking-normal">{item.timing}</span>
@@ -196,70 +187,36 @@ export function ProtocolSelector({
                 </article>
               </div>
 
-              <p className="mt-6 text-[13px] leading-relaxed text-stone">
-                For the full printable guide, see the{" "}
+              <p className="mt-6 text-[15px] leading-relaxed text-ivory-dim">
+                This is your free starting plan.{" "}
                 <a href="#codex" className="text-gold transition-colors hover:text-ivory">
-                  Codex
+                  The Codex turns it into the full printable system →
                 </a>
-                . For sourcing, see the{" "}
-                <a href="#rasayana" className="text-gold transition-colors hover:text-ivory">
-                  vetted botanicals
-                </a>
-                .
               </p>
             </div>
-          </Reveal>
-        </div>
-      </section>
+          ) : (
+            <div className="rounded-[1.5rem] border border-ivory/10 bg-surface px-5 py-6 md:px-7">
+              <p className="max-w-2xl text-[15px] leading-relaxed text-ivory-dim">
+                Choose one of the six starting points above to see your daily
+                rhythm and matching botanical support.
+              </p>
+            </div>
+          )}
 
-      <section id="rasayana" className="scroll-mt-28">
-        <div className="relative min-h-[34rem] overflow-hidden md:min-h-[40rem]">
-          <Image
-            src="/protocol/rasayana-botanicals.webp"
-            alt="Shilajit resin in a brass dish, with roots, saffron threads, and a drop of oil on dark stone"
-            fill
-            sizes="100vw"
-            loading="lazy"
-            className="object-cover object-[70%_center]"
-          />
-          <div
-            className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/15"
-            aria-hidden="true"
-          />
-          <div className="relative z-[1] mx-auto flex min-h-[34rem] max-w-[1180px] flex-col justify-end px-5 py-12 md:min-h-[40rem] md:px-8 md:py-16">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
-              Classical <VedicTerm id="rasayana">Rasayanas</VedicTerm>
-            </p>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-              {partnerKeys.map((key) => {
-                const partner = partners[key];
-                const href = buildTrackedUrl(partner.href, active.id, key);
-                return (
-                  <li key={key}>
-                    <ProtocolCommerceLink
-                      href={href}
-                      rel="noopener noreferrer sponsored"
-                      event="protocol_affiliate_click"
-                      params={{
-                        partner: partnerLabels[key],
-                        botanical: "Classical Rasayanas",
-                        season_id: active.id,
-                      }}
-                      className="text-[15px] text-ivory transition-colors duration-500 hover:text-gold"
-                    >
-                      {partnerLabels[key]}
-                    </ProtocolCommerceLink>
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="mt-5 max-w-md text-[12px] leading-relaxed text-stone">
-              Eternal Order may earn a commission from qualifying purchases made
-              through partner links, at no additional cost.
-            </p>
+          <div className="sr-only">
+            {protocols.map((state) => (
+              <article key={state.id}>
+                <h3>
+                  {state.situation} ({state.epoch})
+                </h3>
+                <p>{state.summary}</p>
+              </article>
+            ))}
           </div>
-        </div>
-      </section>
-    </>
+        </Reveal>
+
+        <ProtocolAgentCue />
+      </div>
+    </section>
   );
 }

@@ -28,8 +28,9 @@ export function VesselCue() {
                 data-reveal
                 className="mt-4 max-w-xl text-[15px] leading-relaxed text-ivory-dim md:text-base"
               >
-                Circadian discipline and classical constitutional resilience for
-                longevity across the <VedicTerm id="yuga">Yuga</VedicTerm> cycle.
+                <VedicTerm id="sharira-sadhana">Sharira-Sadhana</VedicTerm> —
+                prolong your longevity as we enter the{" "}
+                <VedicTerm id="satya-yuga">Satya Yuga</VedicTerm>.
               </p>
             </div>
             <div data-reveal className="shrink-0">

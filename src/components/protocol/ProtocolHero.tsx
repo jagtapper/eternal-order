@@ -1,18 +1,11 @@
 "use client";
 
-import { ArrowDown } from "@phosphor-icons/react";
 import { useEffect, useRef } from "react";
 import { VedicTerm } from "@/components/VedicTerm";
 
 const DESKTOP_LOOP = "/protocol/hero-vessel-loop.mp4";
 const MOBILE_LOOP = "/protocol/hero-vessel-loop-720p.mp4";
 const POSTER = "/protocol/hero-vessel-loop-poster.webp";
-
-const jumps = [
-  { href: "#codex", label: "Codex" },
-  { href: "#rasayana", label: "Rasayana" },
-  { href: "#artifacts", label: "Artifacts" },
-] as const;
 
 export function ProtocolHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -56,7 +49,7 @@ export function ProtocolHero() {
   }, []);
 
   return (
-    <section className="relative h-[88vh] min-h-[36rem] overflow-hidden bg-ink">
+    <section className="relative min-h-[34rem] overflow-hidden bg-ink max-md:min-h-[36rem] md:min-h-[620px] md:h-[78vh] md:max-h-[820px]">
       <picture className="absolute inset-0">
         <source
           media="(max-width: 767px)"
@@ -86,53 +79,47 @@ export function ProtocolHero() {
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink/35 to-transparent md:hidden"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink to-transparent"
         aria-hidden="true"
       />
 
-      <div className="relative z-[1] mx-auto flex h-full max-w-[1180px] flex-col justify-end px-5 pb-10 md:px-8 md:pb-14">
-        <p className="relative z-10 font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
+      <div className="relative z-[1] mx-auto flex h-full max-w-[1180px] flex-col justify-end px-5 pb-[6.25rem] pt-28 max-md:min-h-[36rem] md:items-start md:justify-center md:px-8 md:pb-16 md:pt-24">
+        <p className="relative z-10 max-w-xl font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
           <VedicTerm id="sharira-sadhana">Sharira-Sadhana</VedicTerm>
           <span className="mx-2 text-ivory/35">·</span>
           <span className="font-deva text-[15px] normal-case tracking-normal">
             <VedicTerm id="sharira-sadhana">शरीर-साधना</VedicTerm>
           </span>
+          <span className="mx-2 text-ivory/35">·</span>
+          Vessel &amp; Signal Protocol
         </p>
-        <h1 className="relative z-0 mt-4 max-w-[11em] font-display text-4xl leading-[1.02] tracking-[-0.035em] text-ivory sm:text-6xl md:text-7xl">
-          The Vessel &amp; Signal Protocol
+        <h1 className="relative z-0 mt-4 max-w-[14em] font-display text-4xl leading-[1.05] tracking-[-0.035em] text-ivory sm:text-5xl md:text-6xl">
+          Prolong your longevity as we enter the{" "}
+          <VedicTerm id="satya-yuga">Satya Yuga</VedicTerm>
         </h1>
-        <p className="mt-5 max-w-md text-base leading-relaxed text-ivory-dim md:text-lg">
-          Circadian discipline for longevity across the{" "}
-          <VedicTerm id="yuga">Yuga</VedicTerm> cycle.
+        <p className="relative z-10 mt-5 max-w-xl text-base leading-relaxed text-ivory-dim md:text-lg">
+          <VedicTerm id="sharira-sadhana">Sharira-Sadhana</VedicTerm> is a
+          structured daily longevity system: a daily rhythm, classical{" "}
+          <VedicTerm id="rasayana">Rasayana</VedicTerm> support, and anchors for
+          the space you live in.
         </p>
-        <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
           <a
             href="#states"
-            className="inline-flex items-center gap-2 text-[13px] tracking-[0.06em] text-ivory transition-colors duration-500 hover:text-gold"
+            className="inline-flex items-center justify-center rounded-full bg-gold px-5 py-2.5 text-[13px] tracking-[0.04em] text-ink transition-colors duration-500 hover:bg-[#e4a05a]"
           >
-            Explore the protocol
-            <ArrowDown size={14} weight="light" />
+            Find your starting point ↓
           </a>
-          <nav aria-label="Protocol sections" className="flex flex-wrap gap-2">
-            {jumps.map((item) =>
-              item.label === "Rasayana" ? (
-                <span
-                  key={item.href}
-                  className="rounded-full border border-ivory/15 px-3.5 py-1.5 text-[12px] tracking-[0.08em] text-ivory-dim"
-                >
-                  <VedicTerm id="rasayana">Rasayana</VedicTerm>
-                </span>
-              ) : (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="rounded-full border border-ivory/15 px-3.5 py-1.5 text-[12px] tracking-[0.08em] text-ivory-dim transition-colors duration-500 hover:border-gold/50 hover:text-ivory"
-                >
-                  {item.label}
-                </a>
-              ),
-            )}
-          </nav>
+          <a
+            href="#tiers"
+            className="inline-flex items-center justify-center rounded-full border border-ivory/20 px-5 py-2.5 text-[13px] tracking-[0.04em] text-ivory transition-colors duration-500 hover:border-gold/50 hover:text-gold"
+          >
+            See the three tiers ↓
+          </a>
         </div>
       </div>
     </section>
