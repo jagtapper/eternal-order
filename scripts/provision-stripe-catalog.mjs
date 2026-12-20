@@ -6,7 +6,9 @@
  *
  * Required: STRIPE_SECRET_KEY, PUBLIC_SITE_URL
  * Required for the metal SKUs: GELATO_SRI_YANTRA_UID, GELATO_YUGA_WHEEL_UID,
- * SRI_YANTRA_PRINT_URL, YUGA_WHEEL_PRINT_URL
+ * and either a private R2 key (SRI_YANTRA_PRINT_KEY, YUGA_WHEEL_PRINT_KEY)
+ * or a public URL (SRI_YANTRA_PRINT_URL, YUGA_WHEEL_PRINT_URL).
+ * Prefer the keys so full-resolution print PNGs stay private.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import Stripe from "stripe";
@@ -27,6 +29,7 @@ const metal = [
     name: "Sri Yantra — 16×20 brushed aluminum",
     envName: "NEXT_PUBLIC_POD_SRIYANTRA_URL",
     gelatoUid: process.env.GELATO_SRI_YANTRA_UID?.trim() || "",
+    printKey: process.env.SRI_YANTRA_PRINT_KEY?.trim() || "",
     printUrl: process.env.SRI_YANTRA_PRINT_URL?.trim() || "",
   },
   {
@@ -34,17 +37,25 @@ const metal = [
     name: "Maha-Yuga Wheel — 16×20 brushed aluminum",
     envName: "NEXT_PUBLIC_POD_YUGAWHEEL_URL",
     gelatoUid: process.env.GELATO_YUGA_WHEEL_UID?.trim() || "",
+    printKey: process.env.YUGA_WHEEL_PRINT_KEY?.trim() || "",
     printUrl: process.env.YUGA_WHEEL_PRINT_URL?.trim() || "",
   },
 ];
 
 for (const item of metal) {
-  if (!item.gelatoUid || !item.printUrl) {
+  if (!item.gelatoUid || (!item.printKey && !item.printUrl)) {
     console.error(
-      `Set GELATO_SRI_YANTRA_UID, GELATO_YUGA_WHEEL_UID, SRI_YANTRA_PRINT_URL, and YUGA_WHEEL_PRINT_URL.`,
+      "Set GELATO_SRI_YANTRA_UID and GELATO_YUGA_WHEEL_UID, plus SRI_YANTRA_PRINT_KEY / YUGA_WHEEL_PRINT_KEY or the matching PRINT_URL fallbacks.",
     );
     process.exit(1);
   }
+}
+
+function printMetadata(item) {
+  return {
+    ...(item.printKey ? { print_asset_key: item.printKey } : {}),
+    ...(item.printUrl ? { print_asset_url: item.printUrl } : {}),
+  };
 }
 
 const stripe = new Stripe(secret);
@@ -88,7 +99,8 @@ async function upsertProduct({ sku, name, description, metadata, taxCode }) {
   } catch (error) {
     if (!taxCode) throw error;
     console.warn(`Tax code ${taxCode} was rejected. Creating ${sku} with the account default.`);
-    const { tax_code: _ignored, ...withoutTax } = payload;
+    const withoutTax = { ...payload };
+    delete withoutTax.tax_code;
     return stripe.products.create(withoutTax);
   }
 }
@@ -180,7 +192,7 @@ for (const item of metal) {
       eo_sku: item.sku,
       fulfillment_type: "gelato_pod",
       gelato_product_uid: item.gelatoUid,
-      print_asset_url: item.printUrl,
+      ...printMetadata(item),
     },
   });
   const price = await upsertPrice(product.id, 9800);
@@ -190,7 +202,7 @@ for (const item of metal) {
       fulfillment_type: "gelato_pod",
       eo_sku: item.sku,
       gelato_product_uid: item.gelatoUid,
-      print_asset_url: item.printUrl,
+      ...printMetadata(item),
     },
     shipping_address_collection: { allowed_countries: ["US", "CA"] },
     after_completion: {

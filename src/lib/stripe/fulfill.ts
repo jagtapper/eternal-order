@@ -1,6 +1,31 @@
 import type Stripe from "stripe";
+import { presignBucketObject } from "@/lib/stripe/downloadTarget";
 import { publicSiteUrl, serverEnv } from "@/lib/stripe/env";
 import { mintDownloadToken } from "@/lib/stripe/token";
+
+const GELATO_PRINT_URL_TTL_SECONDS = 24 * 60 * 60;
+
+/**
+ * Prefer a private R2 object key, then a public print URL.
+ * Gelato fetches the file asynchronously, so the presigned URL lasts 24 hours.
+ */
+export function resolvePrintAssetUrl(metadata: Stripe.Metadata): string {
+  const key = metadata.print_asset_key?.trim() ?? "";
+  if (key) {
+    const signed = presignBucketObject(key, GELATO_PRINT_URL_TTL_SECONDS);
+    if (signed) return signed;
+  }
+
+  const url = metadata.print_asset_url?.trim() ?? "";
+  if (url) return url;
+
+  if (key) {
+    throw new Error(
+      "Gelato print_asset_key could not be presigned. Set CODEX_S3_BUCKET and R2 credentials, or provide print_asset_url.",
+    );
+  }
+  throw new Error("Gelato order is missing print_asset_key and print_asset_url.");
+}
 
 function splitName(name: string): { firstName: string; lastName: string } {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -107,10 +132,10 @@ export async function dispatchGelatoOrder(
   }
 
   const productUid = metadata.gelato_product_uid?.trim() ?? "";
-  const printAsset = metadata.print_asset_url?.trim() ?? "";
-  if (!productUid || !printAsset) {
-    throw new Error("Gelato order is missing gelato_product_uid or print_asset_url.");
+  if (!productUid) {
+    throw new Error("Gelato order is missing gelato_product_uid.");
   }
+  const printAsset = resolvePrintAssetUrl(metadata);
 
   const { firstName, lastName } = splitName(shipping.name || "");
   const response = await fetch("https://order.gelatoapis.com/v4/orders", {

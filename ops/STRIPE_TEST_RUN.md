@@ -19,12 +19,14 @@ Server secrets, never `NEXT_PUBLIC_`:
 | `DOWNLOAD_SIGNING_SECRET` | yes | HMAC for 7-day download tokens |
 | `PUBLIC_SITE_URL` | yes | `https://eternalorder.org` in production |
 | `CODEX_DOWNLOAD_URL` | yes, unless S3/R2 is configured | Object URL for the ZIP |
-| `CODEX_S3_BUCKET` | optional | Enables a presigned redirect |
+| `CODEX_S3_BUCKET` | optional | Enables a presigned Codex redirect and private print files |
 | `CODEX_S3_KEY` | optional | Defaults to `satya-longevity-codex-v1.zip` |
-| `CODEX_S3_REGION` | optional | Or `AWS_REGION` |
+| `CODEX_S3_REGION` | optional | Or `AWS_REGION`. R2 commonly uses `auto` |
 | `CODEX_S3_ENDPOINT` | optional | R2 or other S3-compatible endpoint |
 | `AWS_ACCESS_KEY_ID` | optional | Or `CODEX_S3_ACCESS_KEY_ID` |
 | `AWS_SECRET_ACCESS_KEY` | optional | Or `CODEX_S3_SECRET_ACCESS_KEY` |
+| `CODEX_S3_ACCESS_KEY_ID` | optional | R2 access key, if not using the AWS names |
+| `CODEX_S3_SECRET_ACCESS_KEY` | optional | R2 secret, if not using the AWS names |
 | `GELATO_API_KEY` | optional | Skips Gelato orders when unset |
 | `RESEND_API_KEY` | optional | Skips receipt email when unset |
 | `RESEND_FROM_EMAIL` | optional | Defaults to `Eternal Order <codex@eternalorder.org>` |
@@ -42,8 +44,12 @@ Provisioner-only, not read by the site:
 
 - `GELATO_SRI_YANTRA_UID`
 - `GELATO_YUGA_WHEEL_UID`
-- `SRI_YANTRA_PRINT_URL`
-- `YUGA_WHEEL_PRINT_URL`
+- `SRI_YANTRA_PRINT_KEY` — private R2 object, for example `pod-prints/sri-yantra-16x20.png`
+- `YUGA_WHEEL_PRINT_KEY` — private R2 object, for example `pod-prints/maha-yuga-wheel-16x20.png`
+- `SRI_YANTRA_PRINT_URL` — public fallback when a print key is unset
+- `YUGA_WHEEL_PRINT_URL` — public fallback when a print key is unset
+
+Gelato fulfillment reads Stripe metadata in this order: `print_asset_key`, then `print_asset_url`. A key is turned into a 24-hour presigned GET against `CODEX_S3_BUCKET`, so the full-resolution PNG can stay private. Codex downloads still use a 300-second presigned URL. If the key cannot be signed, the webhook falls back to `print_asset_url`. If neither resolves, the order fails.
 
 Webhook retries are remembered in Netlify Blobs (`stripe-webhook-events`). If Blobs is unavailable, the function falls back to an in-memory set for that instance only.
 

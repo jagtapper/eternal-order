@@ -15,23 +15,33 @@ function encodeRfc3986(value: string): string {
   );
 }
 
-/** Short-lived S3/R2 GET URL. Returns null when bucket credentials are incomplete. */
-export function presignCodexObject(expiresSeconds = 300): string | null {
+function safeObjectKey(key: string): string | null {
+  const trimmed = key.trim().replace(/^\/+/, "");
+  if (!trimmed || trimmed.includes("..") || trimmed.includes("\\")) return null;
+  return trimmed;
+}
+
+/**
+ * Presigned S3/R2 GET URL for one object in `CODEX_S3_BUCKET`.
+ * Returns null when the key is unsafe or bucket credentials are incomplete.
+ */
+export function presignBucketObject(key: string, expiresSeconds = 300): string | null {
+  const objectKey = safeObjectKey(key);
   const bucket = serverEnv("CODEX_S3_BUCKET");
   const accessKey = serverEnv("AWS_ACCESS_KEY_ID") || serverEnv("CODEX_S3_ACCESS_KEY_ID");
   const secretKey =
     serverEnv("AWS_SECRET_ACCESS_KEY") || serverEnv("CODEX_S3_SECRET_ACCESS_KEY");
-  if (!bucket || !accessKey || !secretKey) return null;
+  if (!objectKey || !bucket || !accessKey || !secretKey) return null;
 
   const region = serverEnv("CODEX_S3_REGION") || serverEnv("AWS_REGION") || "auto";
-  const key = serverEnv("CODEX_S3_KEY") || "satya-longevity-codex-v1.zip";
   const endpoint = serverEnv("CODEX_S3_ENDPOINT").replace(/\/$/, "");
   const host = endpoint
     ? new URL(endpoint).host
     : `${bucket}.s3.${region}.amazonaws.com`;
+  const encodedKey = objectKey.split("/").map(encodeRfc3986).join("/");
   const base = endpoint
-    ? `${endpoint}/${bucket}/${key.split("/").map(encodeRfc3986).join("/")}`
-    : `https://${host}/${key.split("/").map(encodeRfc3986).join("/")}`;
+    ? `${endpoint}/${bucket}/${encodedKey}`
+    : `https://${host}/${encodedKey}`;
 
   const now = new Date();
   const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, "");
@@ -48,9 +58,7 @@ export function presignCodexObject(expiresSeconds = 300): string | null {
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([name, value]) => `${encodeRfc3986(name)}=${encodeRfc3986(value)}`)
     .join("&");
-  const canonicalPath = endpoint
-    ? `/${bucket}/${key.split("/").map(encodeRfc3986).join("/")}`
-    : `/${key.split("/").map(encodeRfc3986).join("/")}`;
+  const canonicalPath = endpoint ? `/${bucket}/${encodedKey}` : `/${encodedKey}`;
   const canonicalRequest = [
     "GET",
     canonicalPath,
@@ -72,6 +80,12 @@ export function presignCodexObject(expiresSeconds = 300): string | null {
   );
   const signature = createHmac("sha256", signingKey).update(stringToSign).digest("hex");
   return `${base}?${canonicalQuery}&X-Amz-Signature=${signature}`;
+}
+
+/** Short-lived S3/R2 GET URL for the Codex ZIP. Returns null when credentials are incomplete. */
+export function presignCodexObject(expiresSeconds = 300): string | null {
+  const key = serverEnv("CODEX_S3_KEY") || "satya-longevity-codex-v1.zip";
+  return presignBucketObject(key, expiresSeconds);
 }
 
 export function codexDownloadTarget(): string | null {
