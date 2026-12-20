@@ -22,6 +22,8 @@ export type Preparation = {
   partnerName: string;
   productUrl: string;
   whoItFits: string;
+  image: string;
+  imageAlt: string;
 };
 
 /** Product-level URLs verified live on the vetted partner storefronts. */
@@ -34,6 +36,8 @@ export const preparations: readonly Preparation[] = [
     partnerName: "Banyan Botanicals",
     productUrl: "https://www.banyanbotanicals.com/products/tulsi-tablets",
     whoItFits: "A morning or afternoon reset when the day needs a calm opening.",
+    image: "/images/protocol/cards/product-tulsi.webp",
+    imageAlt: "Fresh Tulsi holy basil sprigs on dark stone",
   },
   {
     id: "brahmi-gotu-kola",
@@ -43,6 +47,8 @@ export const preparations: readonly Preparation[] = [
     partnerName: "Banyan Botanicals",
     productUrl: "https://www.banyanbotanicals.com/products/brahmi-gotu-kola-tablets",
     whoItFits: "A split or turning day that needs one clear thread of attention.",
+    image: "/images/protocol/cards/product-brahmi.webp",
+    imageAlt: "Fresh Brahmi gotu kola leaves on dark stone",
   },
   {
     id: "ashwagandha",
@@ -52,6 +58,8 @@ export const preparations: readonly Preparation[] = [
     partnerName: "Banyan Botanicals",
     productUrl: "https://www.banyanbotanicals.com/products/ashwagandha-tablets-10",
     whoItFits: "A high-output or long work day that needs an earlier, steadier close.",
+    image: "/images/protocol/cards/product-ashwagandha.webp",
+    imageAlt: "Dried ashwagandha roots beside a bowl of pale powder on dark stone",
   },
   {
     id: "shilajit",
@@ -61,6 +69,8 @@ export const preparations: readonly Preparation[] = [
     partnerName: "Pure Himalayan Shilajit",
     productUrl: "https://www.purehimalayanshilajit.com/shilajit-resin/",
     whoItFits: "A demanding or baseline routine that needs morning constitutional reserve.",
+    image: "/images/protocol/cards/product-shilajit.webp",
+    imageAlt: "Dark shilajit resin in a brass spoon beside a rough mineral stone",
   },
   {
     id: "chyawanprash",
@@ -70,6 +80,8 @@ export const preparations: readonly Preparation[] = [
     partnerName: "Banyan Botanicals",
     productUrl: "https://www.banyanbotanicals.com/products/chyavanprash-7",
     whoItFits: "A morning rasayana for constitutional reserve across a steady or building week.",
+    image: "/images/protocol/cards/product-chyawanprash.webp",
+    imageAlt: "Fresh amalaki fruit beside a clay jar and a wooden spoon of chyawanprash",
   },
   {
     id: "triphala",
@@ -79,6 +91,8 @@ export const preparations: readonly Preparation[] = [
     partnerName: "Banyan Botanicals",
     productUrl: "https://www.banyanbotanicals.com/products/triphala-tablets-11",
     whoItFits: "An evening close when the day needs a settled finish.",
+    image: "/images/protocol/cards/product-triphala.webp",
+    imageAlt: "Triphala fruits and a small pile of powder on dark stone",
   },
   {
     id: "tongue-cleaner",
@@ -88,6 +102,8 @@ export const preparations: readonly Preparation[] = [
     partnerName: "Banyan Botanicals",
     productUrl: "https://www.banyanbotanicals.com/products/tongue-cleaner",
     whoItFits: "A waking instrument for a clean start before water or food.",
+    image: "/images/protocol/cards/product-copper-tongue-scraper.webp",
+    imageAlt: "A copper tongue scraper resting on dark stone",
   },
   {
     id: "kansa-wand",
@@ -97,6 +113,8 @@ export const preparations: readonly Preparation[] = [
     partnerName: "Sri Sri Tattva",
     productUrl: "https://www.srisritattva.com/products/kansa-massage-wand-by-shankara",
     whoItFits: "A night settling pass when the day has been noisy or unanchored.",
+    image: "/images/protocol/cards/product-kansa-wand.webp",
+    imageAlt: "A kansa massage wand with a wooden handle on dark stone",
   },
 ];
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { protocols, type ProtocolId } from "@/data/protocols";
 import {
   preparationForName,
@@ -70,7 +71,7 @@ export function ProtocolSelector() {
             <div
               role="tablist"
               aria-label="Daily routine starting points"
-              className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6 lg:gap-3"
+              className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4"
               onKeyDown={(event) => {
                 if (event.key === "ArrowRight" || event.key === "ArrowDown") {
                   event.preventDefault();
@@ -100,21 +101,36 @@ export function ProtocolSelector() {
                     aria-controls={`protocol-panel-${state.id}`}
                     tabIndex={tabbable ? 0 : -1}
                     onClick={() => select(state.id, state.situation, state.epoch)}
-                    className={`rounded-2xl border px-3 py-3 text-left transition-colors duration-500 md:px-4 ${
+                    className={`group overflow-hidden rounded-2xl border bg-surface text-left transition-colors duration-500 ${
                       selected
                         ? "border-gold bg-gold/10 text-ivory"
-                        : "border-ivory/12 text-stone hover:border-ivory/25 hover:text-ivory-dim"
+                        : "border-ivory/12 text-stone hover:border-gold/55 hover:text-ivory-dim"
                     }`}
                   >
-                    <span
-                      className={`block text-[14px] leading-snug md:text-[15px] ${
-                        selected ? "text-ivory" : "text-ivory-dim"
-                      }`}
-                    >
-                      {state.situation}
+                    <span className="relative block aspect-[16/10] overflow-hidden">
+                      <Image
+                        src={state.cardImage}
+                        alt={state.cardAlt}
+                        fill
+                        sizes="(max-width: 767px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      />
+                      <span
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-surface to-transparent"
+                        aria-hidden="true"
+                      />
                     </span>
-                    <span className="mt-1.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-gold/80">
-                      <EpochLabel epoch={state.epoch} />
+                    <span className="block px-3 py-3 md:px-4">
+                      <span
+                        className={`block text-[14px] leading-snug md:text-[16px] ${
+                          selected ? "text-ivory" : "text-ivory-dim"
+                        }`}
+                      >
+                        {state.situation}
+                      </span>
+                      <span className="mt-1.5 block font-mono text-[10px] uppercase tracking-[0.14em] text-gold/80">
+                        <EpochLabel epoch={state.epoch} />
+                      </span>
                     </span>
                   </button>
                 );
@@ -174,7 +190,20 @@ export function ProtocolSelector() {
                       return (
                       <li key={`${active.id}-${item.name}`}>
                         <p className="text-[15px] leading-snug text-ivory">{item.role}</p>
-                        <p className="mt-1 font-display text-lg text-ivory-dim">{item.name}</p>
+                        <div className="mt-2 flex items-center gap-3">
+                          {preparation ? (
+                            <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-gold/25 bg-ink">
+                              <Image
+                                src={preparation.image}
+                                alt={preparation.imageAlt}
+                                fill
+                                sizes="112px"
+                                className="object-cover"
+                              />
+                            </span>
+                          ) : null}
+                          <p className="font-display text-lg text-ivory-dim">{item.name}</p>
+                        </div>
                         <p className="mt-1 text-[13px] leading-relaxed text-stone">
                           <VedicText text={item.note} />
                         </p>

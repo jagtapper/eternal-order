@@ -80,15 +80,26 @@ export function ProtocolRasayanaBand({
                       botanical: item.name,
                       season_id: seasonId,
                     }}
-                    className="flex items-center justify-between gap-3 rounded-2xl border border-ivory/12 bg-ink/45 px-4 py-3 text-[14px] text-ivory backdrop-blur-sm transition-colors duration-500 hover:border-gold/45 hover:text-gold"
+                    className="flex flex-col gap-3 rounded-2xl border border-ivory/12 bg-ink/45 px-3 py-3 text-[14px] text-ivory backdrop-blur-sm transition-colors duration-500 hover:border-gold/45 hover:text-gold sm:flex-row sm:items-center sm:px-4"
                   >
-                    <span>
-                      {item.name}
-                      <span className="mt-0.5 block text-[12px] text-stone">
-                        {item.partnerName}
+                    <span className="flex min-w-0 items-center gap-3">
+                      <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-gold/25 bg-ink sm:h-16 sm:w-16">
+                        <Image
+                          src={item.image}
+                          alt={item.imageAlt}
+                          fill
+                          sizes="128px"
+                          className="object-cover"
+                        />
+                      </span>
+                      <span className="min-w-0">
+                        {item.name}
+                        <span className="mt-0.5 block text-[12px] text-stone">
+                          {item.partnerName}
+                        </span>
                       </span>
                     </span>
-                    <span className="shrink-0 rounded-full bg-gold px-3 py-1.5 text-[12px] tracking-[0.04em] text-ink">
+                    <span className="inline-flex w-fit shrink-0 rounded-full bg-gold px-3 py-1.5 text-[12px] tracking-[0.04em] text-ink sm:ml-auto">
                       Get {item.name} ↗
                     </span>
                   </ProtocolCommerceLink>

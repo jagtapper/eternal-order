@@ -30,6 +30,8 @@ export type ProtocolState = {
   whoItFits: string;
   headline: string;
   summary: string;
+  cardImage: string;
+  cardAlt: string;
   dinacharya: readonly ProtocolStep[];
   rasayanas: readonly ProtocolRasayana[];
 };
@@ -39,6 +41,8 @@ export const protocols: readonly ProtocolState[] = [
     id: "sandhya-surge",
     title: "Sandhya Surge",
     situation: "Transition & Reset",
+    cardImage: "/images/protocol/cards/selector-transition-reset.webp",
+    cardAlt: "A smooth dark stone resting in still water at dusk",
     epoch: "Sandhya · Junction",
     whoItFits:
       "Fits a routine whose day turns at dawn or dusk and needs a reset before the next block fills.",
@@ -91,6 +95,8 @@ export const protocols: readonly ProtocolState[] = [
     id: "kali-locked",
     title: "Kali Locked",
     situation: "High Output",
+    cardImage: "/images/protocol/cards/selector-high-output.webp",
+    cardAlt: "A brass armillary sphere on a dark stone plinth",
     epoch: "Kali · Held",
     whoItFits:
       "Fits a heavy workload with a tightly held day, where waking, meals, and lights-down still need a regular hour.",
@@ -143,6 +149,8 @@ export const protocols: readonly ProtocolState[] = [
     id: "kali-unanchored",
     title: "Kali Unanchored",
     situation: "Overloaded & Noisy",
+    cardImage: "/images/protocol/cards/selector-overloaded-noisy.webp",
+    cardAlt: "Dark water crossed by overlapping ripples and reflected light",
     epoch: "Kali · Unanchored",
     whoItFits:
       "Fits a routine where meals, sleep, and attention drift and the day needs three restored anchors.",
@@ -195,6 +203,8 @@ export const protocols: readonly ProtocolState[] = [
     id: "dvapara-refraction",
     title: "Dvapara Refraction",
     situation: "Split Attention",
+    cardImage: "/images/protocol/cards/selector-split-attention.webp",
+    cardAlt: "A glass prism splitting one beam of light into two paths",
     epoch: "Dvapara · Two legs",
     whoItFits:
       "Fits a day pulled across many tasks, where one written thread and a seated meal keep attention from dividing.",
@@ -247,6 +257,8 @@ export const protocols: readonly ProtocolState[] = [
     id: "treta-agni",
     title: "Treta Agni",
     situation: "Building Discipline",
+    cardImage: "/images/protocol/cards/selector-building-discipline.webp",
+    cardAlt: "A small brass oil lamp burning on dark stone",
     epoch: "Treta · Tended fire",
     whoItFits:
       "Fits a long work day that needs a light morning, one substantial midday meal, and a lighter evening close.",
@@ -299,6 +311,8 @@ export const protocols: readonly ProtocolState[] = [
     id: "satya-baseline",
     title: "Satya Baseline",
     situation: "Steady Maintenance",
+    cardImage: "/images/protocol/cards/selector-steady-maintenance.webp",
+    cardAlt: "A cairn of dark stones beside a hammered brass bowl of water",
     epoch: "Satya · Four legs",
     whoItFits:
       "Fits a week that is already steady, where the ordinary waking window, midday meal, and one lighter day keep the baseline intact.",
