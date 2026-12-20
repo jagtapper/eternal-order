@@ -136,6 +136,7 @@ function endpoints() {
     yuga_signal_feed: `${BASE}/yuga-signal/feed.json`,
     protocol: `${BASE}/protocol`,
     protocol_json: `${BASE}/protocol.json`,
+    protocol_api: `${BASE}/api/protocol`,
   };
 }
 
@@ -322,6 +323,11 @@ function llmsTxtDocument() {
       "Sharira-Sadhana protocol JSON",
       eps.protocol_json,
       "Machine-readable starting points, tiers, agent guidance, and disclosures.",
+    ),
+    mdLink(
+      "Sharira-Sadhana protocol API",
+      eps.protocol_api,
+      "Same protocol spec served from the App Router API fallback.",
     ),
     "",
     "## Editorial desks",

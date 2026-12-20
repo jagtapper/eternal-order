@@ -56,6 +56,7 @@ export function machineEndpoints() {
     yuga_signal_feed: `${base}/yuga-signal/feed.json`,
     protocol: `${base}/protocol`,
     protocol_json: `${base}/protocol.json`,
+    protocol_api: `${base}/api/protocol`,
   };
 }
 
@@ -270,6 +271,7 @@ export function llmsTxtDocument() {
     mdLink("Yuga Signal JSON Feed", endpoints.yuga_signal_feed, "JSON Feed 1.1 of published Yuga Signal cards."),
     mdLink("Sharira-Sadhana protocol", endpoints.protocol, "Match a daily routine to one of six longevity starting points and three tiers."),
     mdLink("Sharira-Sadhana protocol JSON", endpoints.protocol_json, "Machine-readable starting points, tiers, agent guidance, and disclosures."),
+    mdLink("Sharira-Sadhana protocol API", endpoints.protocol_api, "Same protocol spec served from the App Router API fallback."),
     "",
     "## Editorial desks",
     "",

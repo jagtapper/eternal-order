@@ -44,3 +44,17 @@
     Content-Type = "application/json; charset=utf-8"
     Access-Control-Allow-Origin = "*"
     Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/api/protocol"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=3600"
+
+# Serve the static machine spec when present; otherwise fall through to the API route.
+[[redirects]]
+  from = "/protocol.json"
+  to = "/api/protocol"
+  status = 200
+  force = false
