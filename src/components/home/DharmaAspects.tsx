@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { purusharthas } from "@/lib/site";
-import { VedicTerm } from "@/components/VedicTerm";
+import { VedicTerm, VedicText } from "@/components/VedicTerm";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -288,7 +288,7 @@ export function DharmaAspects() {
                           {aspect.sanskrit}
                         </p>
                         <h3 className="mt-1 font-display text-base leading-tight tracking-tight text-ivory md:text-xl">
-                          {aspect.title}
+                          <VedicTerm id={aspect.slug}>{aspect.title}</VedicTerm>
                         </h3>
                       </div>
                     </div>
@@ -305,11 +305,11 @@ export function DharmaAspects() {
                       {aspect.sanskrit}
                     </p>
                     <h3 className="mt-0.5 font-display text-2xl tracking-tight text-ivory md:text-3xl">
-                      {aspect.title}
+                      <VedicTerm id={aspect.slug}>{aspect.title}</VedicTerm>
                     </h3>
                     <p className="mt-1 text-ivory-dim">{aspect.kicker}</p>
                     <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-stone">
-                      {aspect.body}
+                      <VedicText text={aspect.body} />
                     </p>
                   </article>
                 ))}

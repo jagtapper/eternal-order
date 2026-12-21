@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { mahabhuta, panchamrita } from "@/lib/site";
+import { VedicTerm, VedicText } from "@/components/VedicTerm";
 
 function CompareCard({
   title,
@@ -27,10 +28,14 @@ function CompareCard({
           {meta}
         </p>
         <h3 className="mt-1 font-display text-2xl tracking-tight text-ivory">
-          {title}
+          <VedicText text={title} />
         </h3>
-        <p className="font-deva mt-0.5 text-lg text-ivory-dim">{sanskrit}</p>
-        <p className="mt-2 text-sm leading-relaxed text-stone">{body}</p>
+        <p className="font-deva mt-0.5 text-lg text-ivory-dim">
+          <VedicText text={sanskrit} />
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-stone">
+          <VedicText text={body} />
+        </p>
       </div>
     </article>
   );
@@ -47,9 +52,15 @@ export function DigitalElements() {
           Two Fives, held apart
         </h2>
         <p data-reveal className="mt-5 max-w-xl text-base leading-relaxed text-ivory-dim">
-          <em>Pancha mahabhuta</em> is the cosmology: how a world holds.
-          <em> Panchamrita</em> is the kitchen practice: five nectars mixed into
-          one taste. They rhyme. They are not the same list.
+          <em>
+            <VedicTerm id="pancha-mahabhuta">Pancha mahabhuta</VedicTerm>
+          </em>{" "}
+          is the cosmology: how a world holds.{" "}
+          <em>
+            <VedicTerm id="panchamrita">Panchamrita</VedicTerm>
+          </em>{" "}
+          is the kitchen practice: five nectars mixed into one taste. They rhyme.
+          They are not the same list.
         </p>
         <Link
           href="/education/pancha-mahabhuta-and-panchamrita"
@@ -60,7 +71,7 @@ export function DigitalElements() {
 
         <div className="mt-14" data-reveal>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
-            Pancha mahabhuta
+            <VedicTerm id="pancha-mahabhuta">Pancha mahabhuta</VedicTerm>
           </p>
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-stone">
             The five great elements, subtle to gross: space, air, fire, water,
@@ -86,7 +97,7 @@ export function DigitalElements() {
 
         <div className="mt-16" data-reveal>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
-            Panchamrita
+            <VedicTerm id="panchamrita">Panchamrita</VedicTerm>
           </p>
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-stone">
             Five nectars. A household rhyme lines them under the elements. That

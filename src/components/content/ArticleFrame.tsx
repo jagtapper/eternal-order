@@ -5,6 +5,7 @@ import { formatDate, type Article } from "@/lib/content";
 import { articleJsonLd } from "@/lib/article-jsonld";
 import { kindMeta } from "@/lib/site";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { VedicText } from "@/components/VedicTerm";
 
 export function ArticleFrame({
   article,
@@ -31,10 +32,10 @@ export function ArticleFrame({
           ) : null}
         </p>
         <h1 className="mt-5 font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-6xl">
-          {article.title}
+          <VedicText text={article.title} />
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ivory-dim">
-          {article.description}
+          <VedicText text={article.description} />
         </p>
       </div>
 

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { yugas } from "@/lib/site";
-import { VedicTerm } from "@/components/VedicTerm";
+import { VedicTerm, VedicText } from "@/components/VedicTerm";
 import type { VedicGlossaryId } from "@/data/vedicGlossary";
 
 const yugaTerm: Record<string, VedicGlossaryId> = {
@@ -124,10 +124,18 @@ export function Yugas() {
                   </h3>
                   <p className="mt-2 text-ivory-dim">
                     {yuga.kicker}
-                    <span className="text-stone"> · {yuga.also}</span>
+                    <span className="text-stone">
+                      {" "}
+                      ·{" "}
+                      {yuga.also === "Krita" ? (
+                        <VedicTerm id="krita">Krita</VedicTerm>
+                      ) : (
+                        yuga.also
+                      )}
+                    </span>
                   </p>
                   <p className="mt-4 max-w-md text-[15px] leading-relaxed text-stone">
-                    {yuga.body}
+                    <VedicText text={yuga.body} />
                   </p>
                 </div>
                 <div className="md:col-span-6">

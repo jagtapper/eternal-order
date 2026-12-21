@@ -230,7 +230,10 @@ a {
   inset: 0;
 }
 
-.aims-scene[data-scene="on"] .aim-track,
+.aims-scene[data-scene="on"] .aim-track {
+  height: 168vh;
+}
+
 .varna-scene[data-scene="on"] .varna-track {
   height: 240vh;
 }
@@ -252,6 +255,12 @@ a {
   background: #0d0b0a;
 }
 
+.aims-scene[data-scene="on"] .aim-stage {
+  background:
+    radial-gradient(ellipse 72% 58% at 50% 42%, rgb(217 139 69 / 0.16), transparent 62%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, rgb(20 16 12 / 0.9), #0d0b0a 70%);
+}
+
 .aim-mandala-slot {
   display: flex;
   flex: 1 1 auto;
@@ -266,15 +275,18 @@ a {
 .aim-mandala {
   position: relative;
   flex-shrink: 0;
-  width: 86%;
-  max-width: 22.5rem;
+  width: 94%;
+  max-width: 26.5rem;
   aspect-ratio: 1 / 1;
   height: auto;
   overflow: hidden;
 }
 
 @media (min-width: 768px) {
-  .aims-scene[data-scene="on"] .aim-track,
+  .aims-scene[data-scene="on"] .aim-track {
+    height: 210vh;
+  }
+
   .varna-scene[data-scene="on"] .varna-track {
     height: 360vh;
   }
@@ -356,6 +368,14 @@ a {
   font-size: 0.86rem;
   line-height: 1.45;
   color: #f5ece0;
+}
+
+a .vedic-term,
+button .vedic-term {
+  position: relative;
+  z-index: 1;
+  padding-block: 0.18em;
+  margin-block: -0.18em;
 }
 
 .enter-order__arrow {

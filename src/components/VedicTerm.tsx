@@ -114,6 +114,9 @@ export function VedicTerm({
           openedByFocus.current = false;
           hide();
         }}
+        onPointerDown={(event) => {
+          event.stopPropagation();
+        }}
         onClick={(event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -167,7 +170,10 @@ export function VedicText({ text }: { text: string }) {
       null;
     const slice = text.slice(cursor);
     for (const matcher of vedicMatchers) {
-      const found = new RegExp(matcher.source, "i").exec(slice);
+      const found = new RegExp(
+        `(?<![\\p{L}\\p{M}])(?:${matcher.source})(?![\\p{L}\\p{M}])`,
+        "iu",
+      ).exec(slice);
       if (!found || found.index === undefined) continue;
       const at = cursor + found.index;
       if (
