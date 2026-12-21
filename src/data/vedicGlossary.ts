@@ -48,7 +48,10 @@ export type VedicGlossaryId =
   | "swarajya"
   | "gita"
   | "pushpaka"
-  | "krita";
+  | "krita"
+  | "rgveda"
+  | "chandogya"
+  | "trivrtkarana";
 
 export type VedicGlossaryEntry = {
   term: string;
@@ -257,6 +260,18 @@ export const vedicGlossary: Record<VedicGlossaryId, VedicGlossaryEntry> = {
     term: "Krita",
     meaning: "The complete age, another name for Satya: what is done is finished.",
   },
+  rgveda: {
+    term: "Ṛgveda",
+    meaning: "The oldest Vedic hymn collection, cited here as a textual parallel.",
+  },
+  chandogya: {
+    term: "Chāndogya",
+    meaning: "An Upaniṣad of teaching dialogues, cited here as a textual parallel.",
+  },
+  trivrtkarana: {
+    term: "trivṛtkaraṇa",
+    meaning: "The compounding of the first simple elements into mixed forms.",
+  },
 };
 
 /** Longest phrases first so Maha-Yuga is not split into Yuga. */
@@ -307,6 +322,9 @@ export const vedicMatchers: { key: VedicGlossaryId; source: string }[] = [
   { key: "prana", source: "Prana" },
   { key: "gita", source: "G[iī]t[aā]" },
   { key: "krita", source: "Krita" },
+  { key: "trivrtkarana", source: "trivṛtkaraṇa|trivrtkarana" },
+  { key: "chandogya", source: "Ch[aā]ndogya" },
+  { key: "rgveda", source: "Ṛgveda|Rgveda|Rigveda" },
   { key: "seva", source: "Seva|Sewa" },
   { key: "rakhi", source: "Rakhi" },
   { key: "rita", source: "Rita" },
