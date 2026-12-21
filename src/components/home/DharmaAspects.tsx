@@ -24,7 +24,7 @@ function sizeMandala(root: HTMLElement) {
   const mandala = root.querySelector<HTMLElement>("[data-aim-mandala]");
   if (!slot || !mandala) return;
 
-  const gutter = window.matchMedia("(min-width: 768px)").matches ? 0 : 28;
+  const gutter = window.matchMedia("(min-width: 768px)").matches ? 0 : 12;
   const side = Math.min(slot.clientWidth, slot.clientHeight) - gutter * 2;
   const size = Math.max(96, Math.floor(side));
   mandala.style.width = `${size}px`;
@@ -154,7 +154,7 @@ export function DharmaAspects() {
   }, []);
 
   return (
-    <section ref={rootRef} className="aims-scene py-12 md:py-20">
+    <section ref={rootRef} className="aims-scene py-10 md:py-14">
       <div className="mx-auto max-w-[1280px] px-5 md:px-8">
         <h2 className="scroll-mt-28 max-w-4xl font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-5xl">
           <VedicTerm id="dharma">Dharma</VedicTerm>,{" "}
@@ -265,7 +265,7 @@ export function DharmaAspects() {
                 {purusharthas.map((aspect, index) => (
                   <article
                     key={aspect.slug}
-                    className={`absolute z-10 w-[20%] -translate-x-1/2 -translate-y-1/2 md:w-[22%] ${NODE_ANCHORS[index]}`}
+                    className={`absolute z-10 w-[24%] -translate-x-1/2 -translate-y-1/2 md:w-[22%] ${NODE_ANCHORS[index]}`}
                   >
                     <span
                       data-aim-ring
@@ -287,7 +287,7 @@ export function DharmaAspects() {
                         <p className="font-deva text-sm leading-none text-gold md:text-base">
                           {aspect.sanskrit}
                         </p>
-                        <h3 className="mt-1 font-display text-base leading-tight tracking-tight text-ivory md:text-xl">
+                        <h3 className="mt-1 font-display text-[13px] leading-tight tracking-tight text-ivory md:text-xl">
                           <VedicTerm id={aspect.slug}>{aspect.title}</VedicTerm>
                         </h3>
                       </div>
@@ -316,7 +316,7 @@ export function DharmaAspects() {
               </div>
               <Link
                 href="/education/dharma-artha-kama-moksha"
-                className="mt-3 inline-block text-[13px] tracking-[0.04em] text-gold"
+                className="relative z-10 mt-3 inline-block text-[13px] tracking-[0.04em] text-gold"
               >
                 Read the four aims
               </Link>
