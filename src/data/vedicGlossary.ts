@@ -51,7 +51,9 @@ export type VedicGlossaryId =
   | "krita"
   | "rgveda"
   | "chandogya"
-  | "trivrtkarana";
+  | "trivrtkarana"
+  | "katha"
+  | "upanishad";
 
 export type VedicGlossaryEntry = {
   term: string;
@@ -272,6 +274,14 @@ export const vedicGlossary: Record<VedicGlossaryId, VedicGlossaryEntry> = {
     term: "trivṛtkaraṇa",
     meaning: "The compounding of the first simple elements into mixed forms.",
   },
+  katha: {
+    term: "Kaṭha",
+    meaning: "An Upaniṣad of the chariot teaching: senses, mind, intellect, and the Self.",
+  },
+  upanishad: {
+    term: "Upaniṣad",
+    meaning: "A teaching text cited here as a textual parallel, not as a scientific claim.",
+  },
 };
 
 /** Longest phrases first so Maha-Yuga is not split into Yuga. */
@@ -325,6 +335,8 @@ export const vedicMatchers: { key: VedicGlossaryId; source: string }[] = [
   { key: "trivrtkarana", source: "trivṛtkaraṇa|trivrtkarana" },
   { key: "chandogya", source: "Ch[aā]ndogya" },
   { key: "rgveda", source: "Ṛgveda|Rgveda|Rigveda" },
+  { key: "katha", source: "Ka[ṭt]ha" },
+  { key: "upanishad", source: "Upani[sṣ]ads?" },
   { key: "seva", source: "Seva|Sewa" },
   { key: "rakhi", source: "Rakhi" },
   { key: "rita", source: "Rita" },
