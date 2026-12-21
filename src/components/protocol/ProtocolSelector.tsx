@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   buildTrackedUrl,
+  partnerAccessPaused,
   partnerKeys,
   type PartnerKey,
   type PartnerLink,
@@ -233,29 +234,40 @@ export function ProtocolSelector({
             <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
               {partnerKeys.map((key) => {
                 const partner = partners[key];
-                const href = buildTrackedUrl(partner.href, active.id, key);
+                const href = partnerAccessPaused
+                  ? ""
+                  : buildTrackedUrl(partner.href, active.id, key);
                 return (
-                  <li key={key}>
-                    <ProtocolCommerceLink
-                      href={href}
-                      rel="noopener noreferrer sponsored"
-                      event="protocol_affiliate_click"
-                      params={{
-                        partner: partnerLabels[key],
-                        botanical: "Classical Rasayanas",
-                        season_id: active.id,
-                      }}
-                      className="text-[15px] text-ivory transition-colors duration-500 hover:text-gold"
-                    >
+                  <li key={key} className="flex flex-col gap-1">
+                    <span className="text-[15px] text-ivory-dim">
                       {partnerLabels[key]}
-                    </ProtocolCommerceLink>
+                    </span>
+                    {href ? (
+                      <ProtocolCommerceLink
+                        href={href}
+                        rel="noopener noreferrer sponsored"
+                        event="protocol_affiliate_click"
+                        params={{
+                          partner: partnerLabels[key],
+                          botanical: "Classical Rasayanas",
+                          season_id: active.id,
+                        }}
+                        className="text-[15px] text-ivory transition-colors duration-500 hover:text-gold"
+                      >
+                        {partnerLabels[key]}
+                      </ProtocolCommerceLink>
+                    ) : (
+                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-stone">
+                        Partner access opening soon
+                      </span>
+                    )}
                   </li>
                 );
               })}
             </ul>
             <p className="mt-5 max-w-md text-[12px] leading-relaxed text-stone">
-              Eternal Order may earn a commission from qualifying purchases made
-              through partner links, at no additional cost.
+              Partner access is opening soon. No vendor links are live on this
+              page while affiliate approvals are under review.
             </p>
           </div>
         </div>
