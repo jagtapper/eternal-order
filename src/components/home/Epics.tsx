@@ -24,8 +24,9 @@ export function Epics() {
           </h2>
           <p data-reveal className="mt-6 max-w-lg text-base leading-relaxed text-ivory-dim">
             One is about keeping a vow when you have been sent away from the
-            house. The other is about dharma after every clean option is gone.
-            Working books for a way of life, not scripture to join.
+            house. The other is about <VedicTerm id="dharma">dharma</VedicTerm>{" "}
+            after every clean option is gone. Working books for a way of life, not
+            scripture to join.
           </p>
           <Link
             href="/education/ramayana-and-mahabharata"

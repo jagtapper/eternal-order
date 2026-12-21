@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatDate, type Article } from "@/lib/content";
 import { kindMeta } from "@/lib/site";
+import { VedicText } from "@/components/VedicTerm";
 
 export function PieceCard({
   piece,
@@ -34,10 +35,10 @@ export function PieceCard({
           {formatDate(piece.date)}
         </p>
         <h3 className="mt-2 font-display text-2xl leading-[1.15] tracking-tight text-ivory md:text-[1.7rem]">
-          {piece.title}
+          <VedicText text={piece.title} />
         </h3>
         <p className="mt-2 max-w-md text-sm leading-relaxed text-ivory-dim">
-          {piece.description}
+          <VedicText text={piece.description} />
         </p>
       </Link>
     </article>

@@ -5,7 +5,7 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import type { NowNote, Spotlight } from "@/lib/now";
 import type { FrontierCard } from "@/lib/frontier";
 import { FrontierThumb } from "@/components/content/FrontierThumb";
-import { VedicTerm } from "@/components/VedicTerm";
+import { VedicTerm, VedicText } from "@/components/VedicTerm";
 
 function Feed({
   label,
@@ -62,10 +62,10 @@ function NowCard({ note }: { note: NowNote }) {
         </div>
         <div className="px-4 py-3">
           <h3 className="font-display text-lg leading-tight tracking-tight text-ivory">
-            {note.title}
+            <VedicText text={note.title} />
           </h3>
           <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-ivory-dim">
-            {note.description}
+            <VedicText text={note.description} />
           </p>
         </div>
       </article>
@@ -95,7 +95,7 @@ function SpotlightCard({ item }: { item: Spotlight }) {
         <div className="flex items-start justify-between gap-3 px-4 py-3">
           <div className="min-w-0">
             <h3 className="font-display text-lg leading-tight tracking-tight text-ivory">
-              {item.title}
+              <VedicText text={item.title} />
             </h3>
             <p className="mt-1 text-[12px] text-stone">{item.source}</p>
           </div>
@@ -125,10 +125,10 @@ function FrontierTile({ card }: { card: FrontierCard }) {
               </p>
             ) : null}
             <h3 className="font-display text-lg leading-tight tracking-tight text-ivory">
-              {card.title}
+              <VedicText text={card.title} />
             </h3>
             <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-ivory-dim">
-              {card.description}
+              <VedicText text={card.description} />
             </p>
             <p className="mt-1 text-[12px] text-stone">
               {card.source} · {card.citation}

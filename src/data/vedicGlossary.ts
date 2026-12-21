@@ -33,7 +33,22 @@ export type VedicGlossaryId =
   | "sattva"
   | "medha"
   | "ojas"
-  | "agni";
+  | "agni"
+  | "rita"
+  | "rta"
+  | "chhath"
+  | "advaita"
+  | "seva"
+  | "rakhi"
+  | "karmabhumi"
+  | "vasudhaiva-kutumbakam"
+  | "panchamrita"
+  | "pancha-mahabhuta"
+  | "prana"
+  | "swarajya"
+  | "gita"
+  | "pushpaka"
+  | "krita";
 
 export type VedicGlossaryEntry = {
   term: string;
@@ -182,6 +197,66 @@ export const vedicGlossary: Record<VedicGlossaryId, VedicGlossaryEntry> = {
     term: "Agni",
     meaning: "The transforming fire that cooks food and experience.",
   },
+  rita: {
+    term: "Rita",
+    meaning: "The grain of things: the order a life can align with or fight.",
+  },
+  rta: {
+    term: "Rta",
+    meaning: "The grain of things: the order a life can align with or fight.",
+  },
+  chhath: {
+    term: "Chhath",
+    meaning: "A solar vow of gratitude, kept at the water's edge at dawn and dusk.",
+  },
+  advaita: {
+    term: "Advaita",
+    meaning: "Non-dual seeing: the self and the field are not two separate things.",
+  },
+  seva: {
+    term: "Seva",
+    meaning: "Service offered as duty, without turning the gift into a bargain.",
+  },
+  rakhi: {
+    term: "Rakhi",
+    meaning: "A thread of protection tied as a public bond of care.",
+  },
+  karmabhumi: {
+    term: "Karmabhumi",
+    meaning: "The land of work: where duty is done, not only remembered.",
+  },
+  "vasudhaiva-kutumbakam": {
+    term: "Vasudhaiva Kutumbakam",
+    meaning: "The world as one family: difference held inside a shared household.",
+  },
+  panchamrita: {
+    term: "Panchamrita",
+    meaning: "Five nectars mixed into one taste: a kitchen practice, not a cosmology.",
+  },
+  "pancha-mahabhuta": {
+    term: "Pancha Mahabhuta",
+    meaning: "The five great elements: space, air, fire, water, and earth.",
+  },
+  prana: {
+    term: "Prana",
+    meaning: "The life-force attention can point, spend, or leak.",
+  },
+  swarajya: {
+    term: "Swarajya",
+    meaning: "Self-rule: a people governing by shared duty rather than a distant court.",
+  },
+  gita: {
+    term: "Gita",
+    meaning: "The song of right action when every clean option is gone.",
+  },
+  pushpaka: {
+    term: "Pushpaka",
+    meaning: "The aerial chariot that returns when called: a story of ordered return.",
+  },
+  krita: {
+    term: "Krita",
+    meaning: "The complete age, another name for Satya: what is done is finished.",
+  },
 };
 
 /** Longest phrases first so Maha-Yuga is not split into Yuga. */
@@ -205,6 +280,38 @@ export const vedicMatchers: { key: VedicGlossaryId; source: string }[] = [
   { key: "treta", source: "Treta" },
   { key: "kali", source: "Kali" },
   { key: "yuga", source: "Yugas?" },
+  { key: "vasudhaiva-kutumbakam", source: "Vasudhaiva Kutumbakam" },
+  { key: "pancha-mahabhuta", source: "Pancha [Mm]ahabhuta" },
+  { key: "panchamrita", source: "Panchamrita" },
+  { key: "sanatan-dharma", source: "Sanatana Dharma" },
+  { key: "sanatan", source: "Sanatan(?:a|is)?" },
+  { key: "karmabhumi", source: "Karma[- ]?[Bb]humi" },
+  { key: "mahabharata", source: "Mahabharata" },
+  { key: "ramayana", source: "Ramayana" },
+  { key: "antahkarana", source: "Antahkarana" },
+  { key: "ahamkara", source: "Ahamkara" },
+  { key: "swarajya", source: "Swarajya" },
+  { key: "pushpaka", source: "Pushpaka" },
+  { key: "advaita", source: "Advaita" },
+  { key: "chhath", source: "Chhath" },
+  { key: "dharma", source: "Dharma" },
+  { key: "moksha", source: "Moksha" },
+  { key: "artha", source: "Artha" },
+  { key: "kama", source: "Kama" },
+  { key: "varna", source: "Varnas?" },
+  { key: "jati", source: "Jati" },
+  { key: "manas", source: "Manas" },
+  { key: "buddhi", source: "Buddhi" },
+  { key: "chitta", source: "Chitta" },
+  { key: "citta", source: "Citta" },
+  { key: "prana", source: "Prana" },
+  { key: "gita", source: "G[iī]t[aā]" },
+  { key: "krita", source: "Krita" },
+  { key: "seva", source: "Seva|Sewa" },
+  { key: "rakhi", source: "Rakhi" },
+  { key: "rita", source: "Rita" },
+  { key: "rta", source: "Rta|Ṛta" },
+  { key: "purusha", source: "Purusha" },
 ];
 
 export const constitutionalTermKey = {

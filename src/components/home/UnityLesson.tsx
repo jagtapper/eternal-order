@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { VedicTerm } from "@/components/VedicTerm";
 
 export function UnityLesson() {
   return (
@@ -15,11 +16,13 @@ export function UnityLesson() {
             data-reveal
             className="mt-8 font-display text-2xl leading-[1.25] text-ivory md:text-[2rem]"
           >
-            Village, jati, language, and court were all real. They were also how
-            a people was kept from acting as a people.
+            Village, <VedicTerm id="jati">jati</VedicTerm>, language, and court
+            were all real. They were also how a people was kept from acting as a
+            people.
           </blockquote>
           <p data-reveal className="mt-6 max-w-md text-[15px] leading-relaxed text-ivory-dim">
-            Shivaji&apos;s swarajya was less a throne than a proof: Hindus could
+            Shivaji&apos;s <VedicTerm id="swarajya">swarajya</VedicTerm> was less a
+            throne than a proof: Hindus could
             govern themselves by a shared memory of duty, instead of waiting for
             a distant court to remember them.
           </p>

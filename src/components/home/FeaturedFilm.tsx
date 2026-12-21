@@ -3,6 +3,7 @@ import Link from "next/link";
 import { kindMeta } from "@/lib/site";
 import type { Article } from "@/lib/content";
 import { homepageStill } from "@/lib/homepage-stills";
+import { VedicText } from "@/components/VedicTerm";
 
 export function FeaturedFilm({ piece }: { piece?: Article }) {
   if (!piece) return null;
@@ -17,13 +18,13 @@ export function FeaturedFilm({ piece }: { piece?: Article }) {
           data-split-reveal
           className="mt-6 max-w-3xl font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-6xl"
         >
-          {piece.title}
+          <VedicText text={piece.title} />
         </h2>
         <p
           data-reveal
           className="mt-5 max-w-xl text-[15px] leading-relaxed text-ivory-dim"
         >
-          {piece.description}
+          <VedicText text={piece.description} />
         </p>
 
         <Link

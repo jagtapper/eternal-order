@@ -5,6 +5,7 @@ import {
   codexPriceUsd,
   commerceLinks,
   formatCodexPrice,
+  partnerAccessPaused,
 } from "@/config/commerceLinks";
 import { ProtocolCommerceLink } from "@/components/protocol/ProtocolCommerceLink";
 import { Reveal } from "@/components/protocol/Reveal";
@@ -56,7 +57,7 @@ function Pending({ children }: { children: string }) {
 }
 
 function tracked(url: string | null, protocolId: string, lens: string) {
-  if (!url) return "";
+  if (!url || partnerAccessPaused) return "";
   return buildTrackedUrl(url, protocolId, lens);
 }
 
@@ -217,8 +218,8 @@ export function ProtocolDisclosures() {
           treat, cure, or prevent any disease.
         </p>
         <p className="text-[12px] leading-relaxed text-stone">
-          Eternal Order may earn a commission from qualifying purchases made
-          through partner links, at no additional cost to visitors.
+          Partner access is opening soon. No vendor links are live on this page
+          while affiliate approvals are under review.
         </p>
       </div>
     </section>

@@ -4,6 +4,7 @@ import { formatDate } from "@/lib/content";
 import type { FrontierCard } from "@/lib/frontier";
 import { FrontierThumb } from "@/components/content/FrontierThumb";
 import { YugaSignalInvite } from "@/components/content/YugaSignalInvite";
+import { VedicTerm, VedicText } from "@/components/VedicTerm";
 
 export function PreviewBanner({ className = "" }: { className?: string }) {
   return (
@@ -75,10 +76,10 @@ function FrontierTile({ card }: { card: FrontierCard }) {
           {card.status}
         </p>
         <h3 className="mt-2 font-display text-xl leading-[1.2] tracking-tight text-ivory transition-colors duration-500 group-hover:text-gold md:text-[1.4rem]">
-          {card.title}
+          <VedicText text={card.title} />
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-ivory-dim">
-          {card.description}
+          <VedicText text={card.description} />
         </p>
         <p className="mt-3 border-t border-ivory/8 pt-3 text-[13px] leading-snug text-stone">
           <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold">
@@ -112,7 +113,7 @@ export function YugaSignalBlock({ cards }: { cards: FrontierCard[] }) {
               id="yuga-signal-title"
               className="mt-3 font-display text-4xl leading-[1.05] tracking-[-0.03em] text-ivory md:text-5xl"
             >
-              Yuga Signal
+              <VedicTerm id="yuga">Yuga</VedicTerm> Signal
             </h2>
             <p className="mt-4 text-base leading-relaxed text-ivory-dim">
               New results from the frontier, each read beside a verified line

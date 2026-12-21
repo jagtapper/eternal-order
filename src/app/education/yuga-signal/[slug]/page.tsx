@@ -6,6 +6,7 @@ import { frontierArticleJsonLd } from "@/lib/article-jsonld";
 import { FrontierStill } from "@/components/content/YugaSignal";
 import { YugaSignalInvite } from "@/components/content/YugaSignalInvite";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { VedicTerm, VedicText } from "@/components/VedicTerm";
 import type { Metadata } from "next";
 
 export function generateStaticParams() {
@@ -42,17 +43,17 @@ export default async function FrontierCardPage({
       <JsonLd data={frontierArticleJsonLd(card)} />
       <div className="mx-auto max-w-[760px]">
         <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-gold">
-          Yuga Signal
+          <VedicTerm id="yuga">Yuga</VedicTerm> Signal
           <span className="mx-2 text-ivory/20">/</span>
           {formatDate(card.date)}
           <span className="mx-2 text-ivory/20">/</span>
           {card.reading}
         </p>
         <h1 className="mt-5 font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-6xl">
-          {card.title}
+          <VedicText text={card.title} />
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ivory-dim">
-          {card.description}
+          <VedicText text={card.description} />
         </p>
       </div>
 
