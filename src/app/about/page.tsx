@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { VedicTerm } from "@/components/VedicTerm";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export default function AboutPage() {
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
             Eternal Order
             <span className="mx-2 text-ivory/30">|</span>
-            Sanatan Dharma
+            <VedicTerm id="sanatan-dharma">Sanatan Dharma</VedicTerm>
           </p>
           <h1 className="mt-4 font-display text-5xl leading-[1.05] tracking-[-0.035em] text-ivory md:text-7xl">
             A philosophy you walk
@@ -41,28 +42,38 @@ export default function AboutPage() {
       <div className="px-5 md:px-8">
         <div className="prose-scout mx-auto mt-14 max-w-[680px]">
           <p>
-            Eternal Order is a place to read. Sanatan Dharma here is a Way of
-            Life, not a Religion: not a church you join, a creed you sign, or a
-            conversion you collect. It is the inherited way of ordering a
-            people and a person. Labor. Aims. Time. Stories. Memory.
+            Eternal Order is a place to read.{" "}
+            <VedicTerm id="sanatan-dharma">Sanatan Dharma</VedicTerm> here is a Way
+            of Life, not a Religion: not a church you join, a creed you sign, or a
+            conversion you collect. It is the inherited way of ordering a people
+            and a person. Labor. Aims. Time. Stories. Memory.
           </p>
           <p>
             Too many Hindus meet their own words only as someone else&apos;s
-            summary. Dharma becomes a party adjective. Caste becomes only a
-            courtroom. The epics become costume. The pieces here put the older
-            map back on the table so you can walk it.
+            summary. <VedicTerm id="dharma">Dharma</VedicTerm> becomes a party
+            adjective. Caste becomes only a courtroom. The epics become costume.
+            The pieces here put the older map back on the table so you can walk
+            it.
           </p>
           <p>
-            The front of the house is a pulse: Michigan Now, a Sanatan
-            Spotlight, lessons, and a box if you want to stay updated. Then the
-            map, in the order it is useful. First the Caste System as division
-            of labor, four functions that held a society, none a leftover. Then
-            Dharma, Artha, Kama, Moksha, the four aims of one life. Then the
-            Four Yugas, a clock for how memory thins. The Ramayana and the
-            Mahabharata sit as working books, not worship. The Maratha lesson
-            is unity without erasure. Two Fives are held apart: pancha
-            mahabhuta and panchamrita. Late on the page, memory as
-            infrastructure, and how memory is built in the inner instrument.
+            The front of the house is a pulse: Michigan Now, a{" "}
+            <VedicTerm id="sanatan">Sanatan</VedicTerm> Spotlight, lessons, and a
+            box if you want to stay updated. Then the map, in the order it is
+            useful. First the Caste System as division of labor, four functions
+            that held a society, none a leftover. Then{" "}
+            <VedicTerm id="dharma">Dharma</VedicTerm>,{" "}
+            <VedicTerm id="artha">Artha</VedicTerm>,{" "}
+            <VedicTerm id="kama">Kama</VedicTerm>,{" "}
+            <VedicTerm id="moksha">Moksha</VedicTerm>, the four aims of one life.
+            Then the Four <VedicTerm id="yuga">Yugas</VedicTerm>, a clock for how
+            memory thins. The <VedicTerm id="ramayana">Ramayana</VedicTerm> and
+            the <VedicTerm id="mahabharata">Mahabharata</VedicTerm> sit as working
+            books, not worship. The Maratha lesson is unity without erasure. Two
+            Fives are held apart:{" "}
+            <VedicTerm id="pancha-mahabhuta">pancha mahabhuta</VedicTerm> and{" "}
+            <VedicTerm id="panchamrita">panchamrita</VedicTerm>. Late on the page,
+            memory as infrastructure, and how memory is built in the inner
+            instrument.
           </p>
           <p>
             There is no membership, no chapter, no donation page, and no party

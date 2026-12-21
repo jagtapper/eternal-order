@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { antahkarana } from "@/lib/site";
-import { VedicTerm } from "@/components/VedicTerm";
+import { VedicTerm, VedicText } from "@/components/VedicTerm";
 
 export function InnerInstrument() {
   return (
@@ -47,11 +47,11 @@ export function InnerInstrument() {
               <div className="p-6 md:p-8">
                 <p className="font-deva text-xl text-gold">{item.sanskrit}</p>
                 <h3 className="mt-2 font-display text-3xl tracking-tight text-ivory">
-                  {item.title}
+                  <VedicTerm id={item.slug}>{item.title}</VedicTerm>
                 </h3>
                 <p className="mt-2 text-ivory-dim">{item.kicker}</p>
                 <p className="mt-4 max-w-md text-[15px] leading-relaxed text-stone">
-                  {item.body}
+                  <VedicText text={item.body} />
                 </p>
               </div>
             </article>

@@ -1,5 +1,6 @@
 import {
   buildTrackedUrl,
+  partnerAccessPaused,
   partners,
   type PartnerKey,
 } from "@/config/commerceLinks";
@@ -131,6 +132,7 @@ export function trackedPreparationUrl(
   preparation: Preparation,
   protocolId: string,
 ) {
+  if (partnerAccessPaused) return "";
   const product = new URL(preparation.productUrl);
   const affiliate = new URL(partners[preparation.partner].href);
   affiliate.searchParams.forEach((value, key) => {

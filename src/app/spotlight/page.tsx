@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { formatDate } from "@/lib/content";
 import { getSpotlights } from "@/lib/now";
+import { VedicText } from "@/components/VedicTerm";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default function SpotlightPage() {
           Desk
         </p>
         <h1 className="mt-3 max-w-3xl font-display text-5xl leading-[1.05] tracking-[-0.035em] text-ivory md:text-7xl">
-          Sanatan Spotlight
+          <VedicText text="Sanatan Spotlight" />
         </h1>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-ivory-dim">
           The wider desk. Each note leaves the site and names where it came from.
@@ -52,7 +53,7 @@ export default function SpotlightPage() {
                     {formatDate(item.date)}
                   </p>
                   <h2 className="mt-2 font-display text-2xl leading-tight tracking-tight text-ivory transition-colors duration-500 group-hover:text-gold">
-                    {item.title}
+                    <VedicText text={item.title} />
                   </h2>
                 </a>
               </li>

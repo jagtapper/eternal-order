@@ -17,6 +17,9 @@
  *   NEXT_PUBLIC_YUGA_SIMULATOR_URL
  */
 
+/** Public vendor/distributor clicks stay paused until affiliate approvals land. */
+export const partnerAccessPaused = true;
+
 export const partnerKeys = ["banyan", "shilajit", "maharishi", "srisri"] as const;
 
 export type PartnerKey = (typeof partnerKeys)[number];

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import {
   buildTrackedUrl,
+  partnerAccessPaused,
   partnerKeys,
   type PartnerKey,
   type PartnerLink,
@@ -69,19 +70,12 @@ export function ProtocolRasayanaBand({
               Direct links by preparation
             </p>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-              {preparations.map((item) => (
-                <li key={item.id}>
-                  <ProtocolCommerceLink
-                    href={trackedPreparationUrl(item, seasonId)}
-                    rel="sponsored noopener noreferrer"
-                    event="protocol_affiliate_click"
-                    params={{
-                      partner: item.partnerName,
-                      botanical: item.name,
-                      season_id: seasonId,
-                    }}
-                    className="flex flex-col gap-3 rounded-2xl border border-ivory/12 bg-ink/45 px-3 py-3 text-[14px] text-ivory backdrop-blur-sm transition-colors duration-500 hover:border-gold/45 hover:text-gold sm:flex-row sm:items-center sm:px-4"
-                  >
+              {preparations.map((item) => {
+                const href = trackedPreparationUrl(item, seasonId);
+                const rowClass =
+                  "flex flex-col gap-3 rounded-2xl border border-ivory/12 bg-ink/45 px-3 py-3 text-[14px] text-ivory backdrop-blur-sm sm:flex-row sm:items-center sm:px-4";
+                const body = (
+                  <>
                     <span className="flex min-w-0 items-center gap-3">
                       <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-gold/25 bg-ink sm:h-16 sm:w-16">
                         <Image
@@ -99,12 +93,39 @@ export function ProtocolRasayanaBand({
                         </span>
                       </span>
                     </span>
-                    <span className="inline-flex w-fit shrink-0 rounded-full bg-gold px-3 py-1.5 text-[12px] tracking-[0.04em] text-ink sm:ml-auto">
-                      Get {item.name} ↗
-                    </span>
-                  </ProtocolCommerceLink>
-                </li>
-              ))}
+                    {href ? (
+                      <span className="inline-flex w-fit shrink-0 rounded-full bg-gold px-3 py-1.5 text-[12px] tracking-[0.04em] text-ink sm:ml-auto">
+                        Get {item.name} ↗
+                      </span>
+                    ) : (
+                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-stone sm:ml-auto">
+                        Partner access opening soon
+                      </span>
+                    )}
+                  </>
+                );
+                return (
+                  <li key={item.id}>
+                    {href ? (
+                      <ProtocolCommerceLink
+                        href={href}
+                        rel="sponsored noopener noreferrer"
+                        event="protocol_affiliate_click"
+                        params={{
+                          partner: item.partnerName,
+                          botanical: item.name,
+                          season_id: seasonId,
+                        }}
+                        className={`${rowClass} transition-colors duration-500 hover:border-gold/45 hover:text-gold`}
+                      >
+                        {body}
+                      </ProtocolCommerceLink>
+                    ) : (
+                      <div className={rowClass}>{body}</div>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -115,22 +136,30 @@ export function ProtocolRasayanaBand({
             <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
               {partnerKeys.map((key) => {
                 const partner = partners[key];
-                const href = buildTrackedUrl(partner.href, seasonId, key);
+                const href = partnerAccessPaused
+                  ? ""
+                  : buildTrackedUrl(partner.href, seasonId, key);
                 return (
                   <li key={key}>
-                    <ProtocolCommerceLink
-                      href={href}
-                      rel="sponsored noopener noreferrer"
-                      event="protocol_affiliate_click"
-                      params={{
-                        partner: partnerLabels[key],
-                        botanical: "Classical Rasayanas",
-                        season_id: seasonId,
-                      }}
-                      className="text-[13px] text-ivory-dim transition-colors duration-500 hover:text-gold"
-                    >
-                      {partnerLabels[key]} ↗
-                    </ProtocolCommerceLink>
+                    {href ? (
+                      <ProtocolCommerceLink
+                        href={href}
+                        rel="sponsored noopener noreferrer"
+                        event="protocol_affiliate_click"
+                        params={{
+                          partner: partnerLabels[key],
+                          botanical: "Classical Rasayanas",
+                          season_id: seasonId,
+                        }}
+                        className="text-[13px] text-ivory-dim transition-colors duration-500 hover:text-gold"
+                      >
+                        {partnerLabels[key]} ↗
+                      </ProtocolCommerceLink>
+                    ) : (
+                      <span className="text-[13px] text-ivory-dim">
+                        {partnerLabels[key]}
+                      </span>
+                    )}
                   </li>
                 );
               })}
@@ -138,7 +167,9 @@ export function ProtocolRasayanaBand({
           </div>
 
           <p className="mt-5 max-w-2xl text-[12px] leading-relaxed text-stone">
-            {FTC_AFFILIATE_DISCLOSURE}
+            {partnerAccessPaused
+              ? "Partner access is opening soon. No vendor links are live on this page while affiliate approvals are under review."
+              : FTC_AFFILIATE_DISCLOSURE}
           </p>
           <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-stone">
             {DSHEA_DISCLAIMER}

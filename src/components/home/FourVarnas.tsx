@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { varnas } from "@/lib/site";
-import { VedicTerm } from "@/components/VedicTerm";
+import { VedicTerm, VedicText } from "@/components/VedicTerm";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -211,9 +211,11 @@ export function FourVarnas() {
               <div className="varna-well max-w-3xl">
                 {varnas.map((varna) => (
                   <article key={varna.slug} data-varna-copy className="varna-copy">
-                    <p className="text-ivory-dim">{varna.kicker}</p>
+                    <p className="text-ivory-dim">
+                      <VedicText text={varna.kicker} />
+                    </p>
                     <p className="mt-2 max-w-3xl text-[15px] leading-relaxed text-stone">
-                      {varna.body}
+                      <VedicText text={varna.body} />
                     </p>
                   </article>
                 ))}

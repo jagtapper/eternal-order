@@ -208,19 +208,25 @@ export function ProtocolSelector() {
                           <VedicText text={item.note} />
                         </p>
                         {preparation ? (
-                          <ProtocolCommerceLink
-                            href={trackedPreparationUrl(preparation, active.id)}
-                            rel="sponsored noopener noreferrer"
-                            event="protocol_affiliate_click"
-                            params={{
-                              partner: preparation.partnerName,
-                              botanical: preparation.name,
-                              season_id: active.id,
-                            }}
-                            className="mt-3 inline-flex items-center rounded-full bg-gold px-4 py-2 text-[13px] tracking-[0.04em] text-ink transition-colors duration-500 hover:bg-[#e4a05a]"
-                          >
-                            Get {preparation.name} at {preparation.partnerName} ↗
-                          </ProtocolCommerceLink>
+                          trackedPreparationUrl(preparation, active.id) ? (
+                            <ProtocolCommerceLink
+                              href={trackedPreparationUrl(preparation, active.id)}
+                              rel="sponsored noopener noreferrer"
+                              event="protocol_affiliate_click"
+                              params={{
+                                partner: preparation.partnerName,
+                                botanical: preparation.name,
+                                season_id: active.id,
+                              }}
+                              className="mt-3 inline-flex items-center rounded-full bg-gold px-4 py-2 text-[13px] tracking-[0.04em] text-ink transition-colors duration-500 hover:bg-[#e4a05a]"
+                            >
+                              Get {preparation.name} at {preparation.partnerName} ↗
+                            </ProtocolCommerceLink>
+                          ) : (
+                            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-stone">
+                              Partner access opening soon
+                            </p>
+                          )
                         ) : null}
                         <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ivory-dim">
                           With / <VedicTerm id="anupana">Anupana</VedicTerm>

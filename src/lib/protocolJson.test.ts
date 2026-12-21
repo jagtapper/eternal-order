@@ -43,16 +43,11 @@ describe("protocolJsonDocument", () => {
     assert.ok(json.preparations.length >= 8);
     assert.ok(json.tiers.tier_2_daily_inputs.preparations.length >= 8);
     for (const preparation of json.preparations) {
-      assert.match(preparation.direct_product_url, /^https:\/\//);
-      assert.doesNotMatch(
-        preparation.direct_product_url,
-        /^https:\/\/(www\.)?(banyanbotanicals\.com|purehimalayanshilajit\.com|mapi\.com|srisritattva\.com|srisritattvausa\.com)\/?(\?|$)/,
-      );
+      assert.equal(preparation.direct_product_url, null);
     }
     for (const point of json.starting_points) {
       for (const item of point.botanical_support) {
-        assert.ok(item.direct_product_url);
-        assert.match(item.direct_product_url, /^https:\/\//);
+        assert.equal(item.direct_product_url, null);
       }
     }
   });

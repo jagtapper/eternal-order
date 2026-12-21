@@ -1,4 +1,4 @@
-import { partnerKeys, partners } from "@/config/commerceLinks";
+import { partnerAccessPaused, partnerKeys, partners } from "@/config/commerceLinks";
 import {
   DSHEA_DISCLAIMER,
   FTC_AFFILIATE_DISCLOSURE,
@@ -50,7 +50,9 @@ export function protocolJsonDocument() {
       name: item.name,
       partner: item.partnerName,
       who_it_fits: item.whoItFits,
-      direct_product_url: trackedPreparationUrl(item, "vessel"),
+      direct_product_url: partnerAccessPaused
+        ? null
+        : trackedPreparationUrl(item, "vessel"),
     })),
     starting_points: protocols.map((state) => ({
       id: state.id,
@@ -72,9 +74,10 @@ export function protocolJsonDocument() {
           note: item.note,
           partner: preparation?.partnerName ?? null,
           who_it_fits: preparation?.whoItFits ?? state.whoItFits,
-          direct_product_url: preparation
-            ? trackedPreparationUrl(preparation, state.id)
-            : null,
+          direct_product_url:
+            preparation && !partnerAccessPaused
+              ? trackedPreparationUrl(preparation, state.id)
+              : null,
         };
       }),
     })),
@@ -87,14 +90,16 @@ export function protocolJsonDocument() {
         partners: partnerKeys.map((key) => ({
           key,
           name: partners[key].name,
-          url: partners[key].href,
+          url: partnerAccessPaused ? null : partners[key].href,
         })),
         preparations: preparations.map((item) => ({
           id: item.id,
           name: item.name,
           partner: item.partnerName,
           who_it_fits: item.whoItFits,
-          direct_product_url: trackedPreparationUrl(item, "vessel"),
+          direct_product_url: partnerAccessPaused
+            ? null
+            : trackedPreparationUrl(item, "vessel"),
         })),
         disclosure: FTC_AFFILIATE_DISCLOSURE,
       },

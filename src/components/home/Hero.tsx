@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HeroMedia } from "@/components/home/HeroMedia";
 import { Now } from "@/components/home/Now";
-import { VedicTerm } from "@/components/VedicTerm";
+import { VedicTerm, VedicText } from "@/components/VedicTerm";
 import { YugaSignalInviteBar } from "@/components/content/YugaSignalInvite";
 import { Subscribe } from "@/components/site/Subscribe";
 import { formatDate, type Article } from "@/lib/content";
@@ -133,7 +133,7 @@ export function Hero({
                       {formatDate(newest.date)}
                     </p>
                     <h3 className="mt-1.5 font-display text-xl leading-[1.15] tracking-tight text-ivory md:text-3xl">
-                      {newest.title}
+                      <VedicText text={newest.title} />
                     </h3>
                   </div>
                 </div>

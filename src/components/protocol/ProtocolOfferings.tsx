@@ -2,6 +2,7 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import {
   buildTrackedUrl,
   commerceLinks,
+  partnerAccessPaused,
   partners,
 } from "@/config/commerceLinks";
 import { ProtocolCommerceLink } from "@/components/protocol/ProtocolCommerceLink";
@@ -102,7 +103,9 @@ export function ProtocolDisclosures() {
         </h2>
         <p className="text-[12px] leading-relaxed text-stone">{DSHEA_DISCLAIMER}</p>
         <p className="text-[12px] leading-relaxed text-stone">
-          {FTC_AFFILIATE_DISCLOSURE}
+          {partnerAccessPaused
+            ? "Partner access is opening soon. No vendor links are live on this page while affiliate approvals are under review."
+            : FTC_AFFILIATE_DISCLOSURE}
         </p>
       </div>
     </section>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { formatDate, type Article } from "@/lib/content";
 import { kindMeta } from "@/lib/site";
 import { PieceCard } from "@/components/content/PieceCard";
+import { VedicText } from "@/components/VedicTerm";
 
 export function IndexFrame({
   title,
@@ -19,10 +20,10 @@ export function IndexFrame({
     <div className="px-5 pb-24 pt-32 md:px-8 md:pt-36">
       <div className="mx-auto max-w-[1180px]">
         <h1 className="max-w-3xl font-display text-5xl leading-[1.05] tracking-[-0.035em] text-ivory md:text-7xl">
-          {title}
+          <VedicText text={title} />
         </h1>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-ivory-dim">
-          {lede}
+          <VedicText text={lede} />
         </p>
 
         {!lead ? (
@@ -52,10 +53,10 @@ export function IndexFrame({
                         {formatDate(lead.date)}
                       </p>
                       <h2 className="mt-3 font-display text-3xl tracking-tight text-ivory md:text-5xl">
-                        {lead.title}
+                        <VedicText text={lead.title} />
                       </h2>
                       <p className="mt-3 max-w-lg text-sm leading-relaxed text-ivory-dim md:text-base">
-                        {lead.description}
+                        <VedicText text={lead.description} />
                       </p>
                     </div>
                   </div>

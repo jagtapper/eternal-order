@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Article } from "@/lib/content";
 import { kindMeta } from "@/lib/site";
+import { VedicText } from "@/components/VedicTerm";
 
 export function Related({ pieces }: { pieces: Article[] }) {
   if (pieces.length === 0) return null;
@@ -21,7 +22,7 @@ export function Related({ pieces }: { pieces: Article[] }) {
                 {kindMeta[piece.kind].singular}
               </p>
               <p className="mt-1 font-display text-2xl tracking-tight text-ivory transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:text-gold">
-                {piece.title}
+                <VedicText text={piece.title} />
               </p>
             </Link>
           </li>
