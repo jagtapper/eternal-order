@@ -83,6 +83,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${sans.variable} ${deva.variable} ${mono.variable} h-full antialiased`}
     >
       <head>
+        <meta
+          name="impact-site-verification"
+          {...{
+            value: "a53e864e-e587-47d7-816f-ac1841538d20",
+          }}
+        />
         {/* Raw HTML keeps the AvantLink tag verbatim, including the unescaped & in src. */}
         <script
           type="text/javascript"
