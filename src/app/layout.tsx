@@ -6,6 +6,7 @@ import { Nav } from "@/components/site/Nav";
 import { Analytics } from "@/components/site/Analytics";
 import { MotionRoot } from "@/components/motion/MotionRoot";
 import { ScrollWheel } from "@/components/motion/ScrollWheel";
+import { CodexClaimModal } from "@/components/protocol/CodexClaimModal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteJsonLd } from "@/lib/article-jsonld";
 import { site } from "@/lib/site";
@@ -82,6 +83,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${sans.variable} ${deva.variable} ${mono.variable} h-full antialiased`}
     >
       <head>
+        <meta
+          name="impact-site-verification"
+          {...{
+            value: "a53e864e-e587-47d7-816f-ac1841538d20",
+          }}
+        />
         {/* Raw HTML keeps the AvantLink tag verbatim, including the unescaped & in src. */}
         <script
           type="text/javascript"
@@ -102,6 +109,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="relative z-[1] flex-1">{children}</main>
         <Footer />
         <YugaSignalOffer />
+        <CodexClaimModal />
       </body>
     </html>
   );

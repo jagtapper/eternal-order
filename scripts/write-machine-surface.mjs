@@ -134,9 +134,6 @@ function endpoints() {
     spotlight_slate: `${BASE}/api/spotlight/slate.json`,
     dispatches_latest: `${BASE}/api/dispatches/latest.json`,
     yuga_signal_feed: `${BASE}/yuga-signal/feed.json`,
-    protocol: `${BASE}/protocol`,
-    protocol_json: `${BASE}/protocol.json`,
-    protocol_api: `${BASE}/api/protocol`,
   };
 }
 
@@ -313,21 +310,6 @@ function llmsTxtDocument() {
       "Yuga Signal JSON Feed",
       eps.yuga_signal_feed,
       "JSON Feed 1.1 of published Yuga Signal cards.",
-    ),
-    mdLink(
-      "Sharira-Sadhana protocol",
-      eps.protocol,
-      "Match a daily routine to one of six longevity starting points and personalized classical botanical and ritual products.",
-    ),
-    mdLink(
-      "Sharira-Sadhana protocol JSON",
-      eps.protocol_json,
-      "Machine-readable starting points, tiers, agent guidance, and disclosures.",
-    ),
-    mdLink(
-      "Sharira-Sadhana protocol API",
-      eps.protocol_api,
-      "Same protocol spec served from the App Router API fallback.",
     ),
     "",
     "## Editorial desks",

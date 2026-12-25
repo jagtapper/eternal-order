@@ -489,6 +489,7 @@ button .vedic-term {
   font-size: 1.35rem;
   font-style: italic;
   line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .prose-scout ul {

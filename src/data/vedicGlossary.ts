@@ -50,7 +50,15 @@ export type VedicGlossaryId =
   | "swarajya"
   | "gita"
   | "pushpaka"
-  | "krita";
+  | "krita"
+  | "rgveda"
+  | "chandogya"
+  | "trivrtkarana"
+  | "katha"
+  | "upanishad"
+  | "nyaya"
+  | "sutra"
+  | "samsaya";
 
 export type VedicGlossaryEntry = {
   term: string;
@@ -267,6 +275,38 @@ export const vedicGlossary: Record<VedicGlossaryId, VedicGlossaryEntry> = {
     term: "Krita",
     meaning: "The complete age, another name for Satya: what is done is finished.",
   },
+  rgveda: {
+    term: "Ṛgveda",
+    meaning: "The oldest Vedic hymn collection, cited here as a textual parallel.",
+  },
+  chandogya: {
+    term: "Chāndogya",
+    meaning: "An Upaniṣad of teaching dialogues, cited here as a textual parallel.",
+  },
+  trivrtkarana: {
+    term: "trivṛtkaraṇa",
+    meaning: "The compounding of the first simple elements into mixed forms.",
+  },
+  katha: {
+    term: "Kaṭha",
+    meaning: "An Upaniṣad of the chariot teaching: senses, mind, intellect, and the Self.",
+  },
+  upanishad: {
+    term: "Upaniṣad",
+    meaning: "A teaching text cited here as a textual parallel, not as a scientific claim.",
+  },
+  nyaya: {
+    term: "Nyāya",
+    meaning: "A school of inquiry that treats perception, inference, and doubt as structured ways of knowing.",
+  },
+  sutra: {
+    term: "Sūtra",
+    meaning: "A compact teaching line, cited here as a textual parallel.",
+  },
+  samsaya: {
+    term: "saṃśaya",
+    meaning: "Doubt: a wavering judgment when the specific character of a thing is not yet settled.",
+  },
 };
 
 /** Longest phrases first so Maha-Yuga is not split into Yuga. */
@@ -319,6 +359,14 @@ export const vedicMatchers: { key: VedicGlossaryId; source: string }[] = [
   { key: "prana", source: "Prana" },
   { key: "gita", source: "G[iī]t[aā]" },
   { key: "krita", source: "Krita" },
+  { key: "trivrtkarana", source: "trivṛtkaraṇa|trivrtkarana" },
+  { key: "chandogya", source: "Ch[aā]ndogya" },
+  { key: "rgveda", source: "Ṛgveda|Rgveda|Rigveda" },
+  { key: "katha", source: "Ka[ṭt]ha" },
+  { key: "upanishad", source: "Upani[sṣ]ads?" },
+  { key: "nyaya", source: "Ny[aā]ya" },
+  { key: "sutra", source: "S[uū]tras?" },
+  { key: "samsaya", source: "sa[ṃm]śaya|samsaya" },
   { key: "seva", source: "Seva|Sewa" },
   { key: "rakhi", source: "Rakhi" },
   { key: "rita", source: "Rita" },
