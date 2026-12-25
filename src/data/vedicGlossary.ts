@@ -7,6 +7,7 @@ export type VedicGlossaryId =
   | "moksha"
   | "yuga"
   | "satya"
+  | "satya-yuga"
   | "treta"
   | "dvapara"
   | "kali"
@@ -24,6 +25,7 @@ export type VedicGlossaryId =
   | "sharira-sadhana"
   | "maha-yuga"
   | "sri-yantra"
+  | "yantra"
   | "dinacharya"
   | "rasayana"
   | "anupana"
@@ -97,6 +99,10 @@ export const vedicGlossary: Record<VedicGlossaryId, VedicGlossaryEntry> = {
     term: "Satya",
     meaning: "The first age, when truth and conduct still match.",
   },
+  "satya-yuga": {
+    term: "Satya Yuga",
+    meaning: "The first age in the long cycle, when truth and conduct still match.",
+  },
   treta: {
     term: "Treta",
     meaning: "The second age, when ritual and duty carry the order.",
@@ -164,6 +170,10 @@ export const vedicGlossary: Record<VedicGlossaryId, VedicGlossaryEntry> = {
   "sri-yantra": {
     term: "Sri Yantra",
     meaning: "A geometric diagram of interlocking triangles, a point of regard.",
+  },
+  yantra: {
+    term: "Yantra",
+    meaning: "A geometric diagram used as a fixed point of regard.",
   },
   dinacharya: {
     term: "Dinacharya",
@@ -304,7 +314,9 @@ export const vedicMatchers: { key: VedicGlossaryId; source: string }[] = [
   { key: "sharira-sadhana", source: "Sharira-Sadhana" },
   { key: "sanatan-dharma", source: "Sanatan Dharma" },
   { key: "maha-yuga", source: "Maha-Yuga" },
+  { key: "satya-yuga", source: "Satya Yuga" },
   { key: "sri-yantra", source: "Sri Yantra" },
+  { key: "yantra", source: "Yantras?" },
   { key: "dinacharya", source: "Dinacharya" },
   { key: "rasayana", source: "Rasayanas?" },
   { key: "anupana", source: "Anupana" },

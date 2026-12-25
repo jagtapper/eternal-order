@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/write-machine-surface.mjs && next build",
+    "build": "node scripts/write-machine-surface.mjs && node --experimental-strip-types --import ./scripts/register-test-alias.mjs scripts/write-protocol-json.ts && next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --import ./scripts/register-test-alias.mjs --test src/lib/stripe/printAsset.test.ts"
+    "test": "node --experimental-strip-types --import ./scripts/register-test-alias.mjs --test src/lib/stripe/printAsset.test.ts src/lib/protocolJson.test.ts"
   },
   "dependencies": {
     "@netlify/blobs": "^11.1.15",

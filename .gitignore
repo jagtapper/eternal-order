@@ -48,3 +48,4 @@ next-env.d.ts
 /public/llms.txt
 /public/.well-known/
 /public/api/
+/public/protocol.json

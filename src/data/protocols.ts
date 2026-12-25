@@ -27,8 +27,11 @@ export type ProtocolState = {
   title: string;
   situation: string;
   epoch: string;
+  whoItFits: string;
   headline: string;
   summary: string;
+  cardImage: string;
+  cardAlt: string;
   dinacharya: readonly ProtocolStep[];
   rasayanas: readonly ProtocolRasayana[];
 };
@@ -38,7 +41,11 @@ export const protocols: readonly ProtocolState[] = [
     id: "sandhya-surge",
     title: "Sandhya Surge",
     situation: "Transition & Reset",
+    cardImage: "/images/protocol/cards/selector-transition-reset.webp",
+    cardAlt: "A smooth dark stone resting in still water at dusk",
     epoch: "Sandhya · Junction",
+    whoItFits:
+      "Fits a routine whose day turns at dawn or dusk and needs a reset before the next block fills.",
     headline: "When the day turns at dawn or dusk, reset the hour before it fills.",
     summary:
       "A quiet hinge, warm water, and a light evening meal keep the transition from scattering.",
@@ -88,7 +95,11 @@ export const protocols: readonly ProtocolState[] = [
     id: "kali-locked",
     title: "Kali Locked",
     situation: "High Output",
+    cardImage: "/images/protocol/cards/selector-high-output.webp",
+    cardAlt: "A brass armillary sphere on a dark stone plinth",
     epoch: "Kali · Held",
+    whoItFits:
+      "Fits a heavy workload with a tightly held day, where waking, meals, and lights-down still need a regular hour.",
     headline: "When the workload is heavy and the day is held tight, protect a regular hour.",
     summary:
       "Fixed waking and lights-down times, a midday meal, and an earlier close keep a demanding season from spending the reserve.",
@@ -138,7 +149,11 @@ export const protocols: readonly ProtocolState[] = [
     id: "kali-unanchored",
     title: "Kali Unanchored",
     situation: "Overloaded & Noisy",
+    cardImage: "/images/protocol/cards/selector-overloaded-noisy.webp",
+    cardAlt: "Dark water crossed by overlapping ripples and reflected light",
     epoch: "Kali · Unanchored",
+    whoItFits:
+      "Fits a routine where meals, sleep, and attention drift and the day needs three restored anchors.",
     headline: "When meals, sleep, and attention drift, put three anchors back in the day.",
     summary:
       "A morning scrape, three real meals, and the same short sit give a noisy day edges again.",
@@ -188,7 +203,11 @@ export const protocols: readonly ProtocolState[] = [
     id: "dvapara-refraction",
     title: "Dvapara Refraction",
     situation: "Split Attention",
+    cardImage: "/images/protocol/cards/selector-split-attention.webp",
+    cardAlt: "A glass prism splitting one beam of light into two paths",
     epoch: "Dvapara · Two legs",
+    whoItFits:
+      "Fits a day pulled across many tasks, where one written thread and a seated meal keep attention from dividing.",
     headline: "When your day is pulled in ten directions, anchor it to one clear thread.",
     summary:
       "One written task at dawn, a short steady gaze, and a seated meal keep medha from dividing.",
@@ -238,7 +257,11 @@ export const protocols: readonly ProtocolState[] = [
     id: "treta-agni",
     title: "Treta Agni",
     situation: "Building Discipline",
+    cardImage: "/images/protocol/cards/selector-building-discipline.webp",
+    cardAlt: "A small brass oil lamp burning on dark stone",
     epoch: "Treta · Tended fire",
+    whoItFits:
+      "Fits a long work day that needs a light morning, one substantial midday meal, and a lighter evening close.",
     headline: "When the work asks for a long day, feed the fire once and stop in time.",
     summary:
       "A light morning, one substantial midday meal, and a lighter evening practice keep agni steady.",
@@ -288,7 +311,11 @@ export const protocols: readonly ProtocolState[] = [
     id: "satya-baseline",
     title: "Satya Baseline",
     situation: "Steady Maintenance",
+    cardImage: "/images/protocol/cards/selector-steady-maintenance.webp",
+    cardAlt: "A cairn of dark stones beside a hammered brass bowl of water",
     epoch: "Satya · Four legs",
+    whoItFits:
+      "Fits a week that is already steady, where the ordinary waking window, midday meal, and one lighter day keep the baseline intact.",
     headline: "When the week is already steady, keep the ordinary day intact.",
     summary:
       "The same waking window, a midday meal, and one lighter day keep the baseline from drifting.",

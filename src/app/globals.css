@@ -338,7 +338,11 @@ a {
 }
 
 .vedic-term {
+  display: inline-block;
+  max-width: 100%;
   cursor: help;
+  line-height: 1;
+  vertical-align: baseline;
   text-decoration-line: underline;
   text-decoration-style: dotted;
   text-decoration-color: rgb(217 139 69 / 0.55);
