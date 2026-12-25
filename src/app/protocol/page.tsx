@@ -1,22 +1,8 @@
-import type { Metadata } from "next";
-import { ProtocolDisclosures, ProtocolOfferings } from "@/components/protocol/ProtocolOfferings";
-import { ProtocolHero } from "@/components/protocol/ProtocolHero";
-import { ProtocolSelector } from "@/components/protocol/ProtocolSelector";
-import { partners } from "@/config/commerceLinks";
+import { notFound } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Sharira-Sadhana",
-  description:
-    "The Vessel and Signal Protocol. Circadian discipline for longevity across the Yuga cycle.",
-};
-
+// Protocol stays unpublished until affiliate approvals land.
+// The v1 page components, protocol data, and Stripe/Gelato routes remain in
+// the repo so /protocol (including PR #6 v2) can be restored later.
 export default function ProtocolPage() {
-  return (
-    <>
-      <ProtocolHero />
-      <ProtocolSelector partners={partners} />
-      <ProtocolOfferings />
-      <ProtocolDisclosures />
-    </>
-  );
+  notFound();
 }
