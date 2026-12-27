@@ -28,7 +28,7 @@ export function Nav() {
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex justify-center px-4 pt-5 md:px-6">
         <div className="pointer-events-auto flex h-16 w-full max-w-[1180px] items-center justify-between rounded-full border border-ivory/10 bg-ink/55 px-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl md:px-5">
-          <Link href="/" aria-label={`${site.name} home`}>
+          <Link href="/" aria-label={`${site.name} home`} onClick={() => setOpen(false)}>
             <Wordmark />
           </Link>
 
@@ -40,6 +40,7 @@ export function Nav() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  onClick={() => setOpen(false)}
                   className={`text-[13px] tracking-[0.04em] transition-colors duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
                     active ? "text-gold" : "text-ivory-dim hover:text-ivory"
                   }`}
@@ -90,6 +91,7 @@ export function Nav() {
             <Link
               key={item.href}
               href={item.href}
+              onClick={() => setOpen(false)}
               className={`border-t border-ivory/10 py-5 font-display text-4xl tracking-tight text-ivory transition-all duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${
                 open ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
               }`}

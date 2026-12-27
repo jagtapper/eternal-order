@@ -21,7 +21,7 @@ function subscribeMobile(onStoreChange: () => void) {
   return () => media.removeEventListener("change", onStoreChange);
 }
 
-function readMobile() {
+function getMobileSnapshot() {
   return !!window.matchMedia?.("(hover: none)").matches;
 }
 
@@ -30,7 +30,7 @@ export function YugaSignalOffer() {
   const hideOnProtocol = pathname === "/protocol" || pathname.startsWith("/protocol/");
   const [open, setOpen] = useState(false);
   const [showButton, setShowButton] = useState(false);
-  const isMobile = useSyncExternalStore(subscribeMobile, readMobile, () => false);
+  const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, () => false);
   const cooldownUntil = useRef(0);
   const startedAt = useRef(0);
   const lastFocus = useRef<HTMLElement | null>(null);
@@ -83,7 +83,7 @@ export function YugaSignalOffer() {
     };
     document.addEventListener("mouseout", onLeave);
     return () => document.removeEventListener("mouseout", onLeave);
-  }, [isMobile, show]);
+  }, [show, isMobile]);
 
   useEffect(() => {
     if (!open) return;

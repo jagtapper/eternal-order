@@ -9,15 +9,17 @@ export function IndexFrame({
   title,
   lede,
   pieces,
+  flushTop = false,
 }: {
   title: string;
   lede: string;
   pieces: Article[];
+  flushTop?: boolean;
 }) {
   const [lead, ...rest] = pieces;
 
   return (
-    <div className="px-5 pb-24 pt-32 md:px-8 md:pt-36">
+    <div className={`px-5 pb-24 md:px-8 ${flushTop ? "pt-10 md:pt-12" : "pt-32 md:pt-36"}`}>
       <div className="mx-auto max-w-[1180px]">
         <h1 className="max-w-3xl font-display text-5xl leading-[1.05] tracking-[-0.035em] text-ivory md:text-7xl">
           <VedicText text={title} />

@@ -58,14 +58,39 @@ export type VedicGlossaryId =
   | "upanishad"
   | "nyaya"
   | "sutra"
-  | "samsaya";
+  | "samsaya"
+  | "diwali"
+  | "holi"
+  | "navratri"
+  | "maha-shivaratri"
+  | "janmashtami"
+  | "ganesh-chaturthi"
+  | "makar-sankranti"
+  | "pongal"
+  | "raksha-bandhan"
+  | "ugadi"
+  | "gudi-padwa"
+  | "puja"
+  | "murti"
+  | "aarti"
+  | "prasad"
+  | "mandir"
+  | "panchang"
+  | "tithi"
+  | "rangoli"
+  | "diya"
+  | "namaste"
+  | "samskara"
+  | "sindhu"
+  | "ahimsa"
+  | "sanatana";
 
 export type VedicGlossaryEntry = {
   term: string;
   meaning: string;
 };
 
-/** Brief plain-English glosses. Philosophical framing, never a religion. */
+/** Brief plain-English glosses. Philosophical framing, a lived way of life. */
 export const vedicGlossary: Record<VedicGlossaryId, VedicGlossaryEntry> = {
   sanatan: {
     term: "Sanatan",
@@ -257,7 +282,7 @@ export const vedicGlossary: Record<VedicGlossaryId, VedicGlossaryEntry> = {
   },
   prana: {
     term: "Prana",
-    meaning: "The life-force attention can point, spend, or leak.",
+    meaning: "The life-force Attention can point, spend, or leak.",
   },
   swarajya: {
     term: "Swarajya",
@@ -307,11 +332,136 @@ export const vedicGlossary: Record<VedicGlossaryId, VedicGlossaryEntry> = {
     term: "saṃśaya",
     meaning: "Doubt: a wavering judgment when the specific character of a thing is not yet settled.",
   },
+  diwali: {
+    term: "Diwali",
+    meaning: "The festival of lights: lamps, shared meals, and a household turning toward clarity.",
+  },
+  holi: {
+    term: "Holi",
+    meaning: "The spring festival of color, when old grudges are meant to loosen.",
+  },
+  navratri: {
+    term: "Navratri",
+    meaning: "Nine nights honoring the divine feminine through dance, fasting, or quiet practice.",
+  },
+  "maha-shivaratri": {
+    term: "Maha Shivaratri",
+    meaning: "The great night of Shiva: vigil, restraint, and inward stillness.",
+  },
+  janmashtami: {
+    term: "Janmashtami",
+    meaning: "The birth night of Krishna, kept with song, fasting, or a midnight gathering.",
+  },
+  "ganesh-chaturthi": {
+    term: "Ganesh Chaturthi",
+    meaning: "The festival of Ganesh, kept for beginnings, learning, and a clear mind.",
+  },
+  "makar-sankranti": {
+    term: "Makar Sankranti",
+    meaning: "The solar turn into Capricorn: harvest thanks, sesame sweets, and a new season.",
+  },
+  pongal: {
+    term: "Pongal",
+    meaning: "The Tamil harvest festival, named for the rice that boils over in gratitude.",
+  },
+  "raksha-bandhan": {
+    term: "Raksha Bandhan",
+    meaning: "The day siblings and chosen kin tie a thread of care and protection.",
+  },
+  ugadi: {
+    term: "Ugadi",
+    meaning: "The Telugu and Kannada new year, marked by a mixed taste of the year ahead.",
+  },
+  "gudi-padwa": {
+    term: "Gudi Padwa",
+    meaning: "The Marathi new year, marked by a raised gudi and a household beginning.",
+  },
+  puja: {
+    term: "Puja",
+    meaning: "A household or temple rite of offering, Attention, and respect.",
+  },
+  murti: {
+    term: "Murti",
+    meaning: "A sacred image used as a focus for practice, not as a mere statue.",
+  },
+  aarti: {
+    term: "Aarti",
+    meaning: "The circling of a lamp before a murti, closing a rite with light.",
+  },
+  prasad: {
+    term: "Prasad",
+    meaning: "Food offered and then shared, so the meal itself becomes part of the rite.",
+  },
+  mandir: {
+    term: "Mandir",
+    meaning: "A temple: a public house for gathering, learning, and practice.",
+  },
+  panchang: {
+    term: "Panchang",
+    meaning: "The Hindu calendar almanac used to place festivals on a given local day.",
+  },
+  tithi: {
+    term: "Tithi",
+    meaning: "A lunar day. Festival dates follow the tithi, so a US date can differ from India.",
+  },
+  rangoli: {
+    term: "Rangoli",
+    meaning: "A floor or table pattern drawn for welcome, festival days, and thresholds.",
+  },
+  diya: {
+    term: "Diya",
+    meaning: "A small oil lamp, often lit at dusk during Diwali and other festivals.",
+  },
+  namaste: {
+    term: "Namaste",
+    meaning: "A greeting of respect: I bow to the dignity in you.",
+  },
+  samskara: {
+    term: "Samskara",
+    meaning: "A life-cycle rite, or the impression a repeated act leaves on character.",
+  },
+  sindhu: {
+    term: "Sindhu",
+    meaning: "The Sanskrit name of the Indus River, later the root of the outsider word Hindu.",
+  },
+  ahimsa: {
+    term: "Ahimsa",
+    meaning: "Non-harm: the restraint that keeps force, speech, and appetite from injuring others.",
+  },
+  sanatana: {
+    term: "Sanatana",
+    meaning: "Eternal: that which holds across ages.",
+  },
 };
 
 /** Longest phrases first so Maha-Yuga is not split into Yuga. */
 export const vedicMatchers: { key: VedicGlossaryId; source: string }[] = [
   { key: "sharira-sadhana", source: "Sharira-Sadhana" },
+  { key: "maha-shivaratri", source: "Maha Shivaratri" },
+  { key: "ganesh-chaturthi", source: "Ganesh Chaturthi" },
+  { key: "makar-sankranti", source: "Makar Sankranti" },
+  { key: "raksha-bandhan", source: "Raksha Bandhan" },
+  { key: "gudi-padwa", source: "Gudi Padwa" },
+  { key: "janmashtami", source: "Janmashtami" },
+  { key: "navratri", source: "Navratri" },
+  { key: "diwali", source: "Diwali|Deepavali" },
+  { key: "holi", source: "Holi" },
+  { key: "pongal", source: "Pongal" },
+  { key: "ugadi", source: "Ugadi" },
+  { key: "panchang", source: "Panchang" },
+  { key: "tithi", source: "Tithi" },
+  { key: "rangoli", source: "Rangoli" },
+  { key: "namaste", source: "Namaste" },
+  { key: "samskara", source: "Samskaras?" },
+  { key: "prasad", source: "Prasad" },
+  { key: "mandir", source: "Mandirs?" },
+  { key: "murti", source: "Murtis?" },
+  { key: "aarti", source: "Aarti" },
+  { key: "puja", source: "Pujas?" },
+  { key: "diya", source: "Diyas?" },
+  { key: "sindhu", source: "Sindhu" },
+  { key: "ahimsa", source: "Ahimsa" },
+  { key: "sanatana", source: "Sanatana" },
   { key: "sanatan-dharma", source: "Sanatan Dharma" },
   { key: "maha-yuga", source: "Maha-Yuga" },
   { key: "satya-yuga", source: "Satya Yuga" },

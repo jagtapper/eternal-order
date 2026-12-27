@@ -530,3 +530,30 @@ button .vedic-term {
     backdrop-filter: none;
   }
 }
+
+@media print {
+  header,
+  footer,
+  .grain,
+  .sutra,
+  .scroll-wheel,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #1a120c !important;
+  }
+
+  .print-letter {
+    border: 0 !important;
+    background: #fff !important;
+    color: #1a120c !important;
+  }
+
+  .print-letter pre,
+  .print-letter p {
+    color: #1a120c !important;
+  }
+}
