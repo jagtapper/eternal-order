@@ -172,36 +172,23 @@ export default function AboutPage() {
             </ul>
           </section>
 
-          <section className="mt-16 grid gap-4 md:grid-cols-2">
-            <article className="rounded-[1.5rem] border border-ivory/10 bg-surface px-5 py-6 md:px-7 md:py-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
-                Practical guides
-              </p>
-              <h2 className="mt-3 font-display text-2xl tracking-tight text-ivory md:text-3xl">
-                <Link href="/education" className="hover:text-gold">
-                  Education
-                </Link>
-              </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-ivory-dim">
+          <section className="mt-16">
+            <article className="rounded-[1.5rem] border border-ivory/10 bg-surface px-5 py-6 md:grid md:grid-cols-[minmax(0,15rem)_1fr] md:items-center md:gap-10 md:px-8 md:py-8">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
+                  Practical guides
+                </p>
+                <h2 className="mt-3 font-display text-2xl tracking-tight text-ivory md:text-3xl">
+                  <Link href="/education" className="hover:text-gold">
+                    Education
+                  </Link>
+                </h2>
+              </div>
+              <p className="mt-3 text-[15px] leading-relaxed text-ivory-dim md:mt-0 md:text-base">
                 Raising children in America, sharing with schools, festival
                 time off work, interfaith families, and the Michigan community
                 directory, grounded in{" "}
                 <VedicTerm id="sanatan-dharma">Sanatan Dharma</VedicTerm>.
-              </p>
-            </article>
-            <article className="rounded-[1.5rem] border border-ivory/10 bg-surface px-5 py-6 md:px-7 md:py-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
-                Machine-readable feeds
-              </p>
-              <h2 className="mt-3 font-display text-2xl tracking-tight text-ivory md:text-3xl">
-                <Link href="/llms.txt" className="hover:text-gold">
-                  llms.txt
-                </Link>
-              </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-ivory-dim">
-                Clean llms.txt and structured JSON so readers&apos; AI
-                assistants and the Yuga Signal bot can read sourced dispatches
-                directly.
               </p>
             </article>
           </section>
