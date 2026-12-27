@@ -1,0 +1,386 @@
+{
+  "dataset": "Metro Detroit Longevity Dining",
+  "region": "Metro Detroit",
+  "updatedAt": "2026-12-26",
+  "publisher": "Eternal Order",
+  "canonicalUrl": "https://eternalorder.org/api/dining/metro-detroit.json",
+  "protocolStates": [
+    "satya-baseline",
+    "treta-agni",
+    "dvapara-refraction",
+    "kali-unanchored",
+    "kali-locked",
+    "sandhya-surge"
+  ],
+  "venueCount": 16,
+  "scoreFloor": 7.5,
+  "venues": [
+    {
+      "place_id": "andhra-cafe-troy",
+      "name": "Andhra Cafe Troy",
+      "slug": "andhra-cafe-troy",
+      "venueName": "Andhra Cafe Troy",
+      "neighborhood": "Troy",
+      "city": "Troy",
+      "address": "110 W Maple Rd, Troy, MI 48084",
+      "cuisine": "South Indian",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Andhra%20Cafe%20Troy%2C%20110%20W%20Maple%20Rd%2C%20Troy%2C%20MI%2048084",
+      "websiteUrl": "https://www.andhracafetroy.com/",
+      "menuSourceUrl": "https://www.andhracafetroy.com/menu",
+      "primaryState": "treta-agni",
+      "dish": {
+        "name": "Idli (2)",
+        "price": "$8.99",
+        "compositeScore": 8.42,
+        "vedicRationale": "Steamed rice-and-lentil idli with sambar: a fermented South Indian plate, light and warm, in the kitchen tradition of agni.",
+        "description": "Experience the authentic flavors of South India with our Chennai Idli Sambar. This classic dish features soft and fluffy idlis served with a flavorful and aromatic sambar."
+      }
+    },
+    {
+      "place_id": "neehees-troy",
+      "name": "Neehee's Indian Vegetarian Restaurant - Troy",
+      "slug": "neehees-troy",
+      "venueName": "Neehee's Indian Vegetarian Restaurant - Troy",
+      "neighborhood": "Troy",
+      "city": "Troy",
+      "address": "4924 Rochester Rd, Troy, MI 48085",
+      "cuisine": "Regional Indian (vegetarian street food, Gujarati/South Indian)",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Neehee%27s%20Indian%20Vegetarian%20Restaurant%20-%20Troy%2C%204924%20Rochester%20Rd%2C%20Troy%2C%20MI%2048085",
+      "websiteUrl": "https://www.neehees.com/locations/troy/",
+      "menuSourceUrl": "https://www.neehees.com/our-menu/",
+      "primaryState": "treta-agni",
+      "dish": {
+        "name": "Idly Sambar",
+        "price": null,
+        "compositeScore": 8.39,
+        "vedicRationale": "Soft steamed idly with warm lentil sambar and chutneys, a fermented South Indian preparation in the culinary line of steady digestive fire.",
+        "description": "Soft steamed rice-lentil cakes served with warm lentil stew and chutneys."
+      }
+    },
+    {
+      "place_id": "chutneys-indian-vegetarian-farmington-hills",
+      "name": "Chutneys Indian Vegetarian Cuisine",
+      "slug": "chutneys-indian-vegetarian-farmington-hills",
+      "venueName": "Chutneys Indian Vegetarian Cuisine",
+      "neighborhood": "Farmington Hills",
+      "city": "Farmington Hills",
+      "address": "38259 W 10 Mile Road, Farmington Hills, MI 48335",
+      "cuisine": "South Indian / Indian vegetarian",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Chutneys%20Indian%20Vegetarian%20Cuisine%2C%2038259%20W%2010%20Mile%20Road%2C%20Farmington%20Hills%2C%20MI%2048335",
+      "websiteUrl": "https://www.chutneysindianmi.com/",
+      "menuSourceUrl": "https://www.restaurantji.com/mi/farmington-hills/chutneys-/menu/",
+      "primaryState": "kali-unanchored",
+      "dish": {
+        "name": "Dal Tadka",
+        "price": "$14.99",
+        "compositeScore": 8.06,
+        "vedicRationale": "Yellow lentils tempered with spices and herbs, a grounding dal in the Vedic kitchen sense of warm, steady nourishment.",
+        "description": "Cooked yellow lentils tempered with oil or ghee fried spices and herbs."
+      }
+    },
+    {
+      "place_id": "saffron-dearborn",
+      "name": "Saffron MI",
+      "slug": "saffron-dearborn",
+      "venueName": "Saffron MI",
+      "neighborhood": "Dearborn",
+      "city": "Dearborn",
+      "address": "16351 Ford Rd. C - 108 Dearborn, MI 48126",
+      "cuisine": "Regional Indian (North and South)",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Saffron%20MI%2C%2016351%20Ford%20Rd.%20C%20-%20108%20Dearborn%2C%20MI%2048126",
+      "websiteUrl": "https://saffronmi.net/",
+      "menuSourceUrl": "https://saffronmi.net/menu/",
+      "primaryState": "kali-unanchored",
+      "dish": {
+        "name": "Dal Tadka",
+        "price": "$14.95",
+        "compositeScore": 7.95,
+        "vedicRationale": "Simmered yellow lentils with ginger, garlic, and cumin, a North Indian dal prepared as simple, warming everyday food.",
+        "description": "Simmered yellow lentils cooked with ginger, garlic & cumin seeds."
+      }
+    },
+    {
+      "place_id": "daawath-indian-cuisine-novi",
+      "name": "Daawath Indian Cuisine",
+      "slug": "daawath-indian-cuisine-novi",
+      "venueName": "Daawath Indian Cuisine",
+      "neighborhood": "Novi",
+      "city": "Novi",
+      "address": "25750 Novi Rd, Novi, MI",
+      "cuisine": "South Indian / regional Indian",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Daawath%20Indian%20Cuisine%2C%2025750%20Novi%20Rd%2C%20Novi%2C%20MI",
+      "websiteUrl": "https://www.clover.com/online-ordering/daawath-indian-cuisine-novi",
+      "menuSourceUrl": "https://www.clover.com/online-ordering/daawath-indian-cuisine-novi",
+      "primaryState": "kali-locked",
+      "dish": {
+        "name": "Sambar Rice",
+        "price": "$9.99",
+        "compositeScore": 8,
+        "vedicRationale": "Rice simmered in sambar with lentils, vegetables, and a dollop of ghee: a one-pot South Indian meal in the tradition of settled, complete plates.",
+        "description": "A comforting one-pot meal that combines the wholesome goodness of rice and lentils with the rich flavors of sambar. Our aromatic rice is cooked to perfection and then simmered in a hearty sambar gravy, infused with a medley of vegetables and traditional spices. Served hot with a dollop of ghee"
+      }
+    },
+    {
+      "place_id": "ima-izakaya-detroit",
+      "name": "Ima Izakaya",
+      "slug": "ima-izakaya-detroit",
+      "venueName": "Ima Izakaya",
+      "neighborhood": "Detroit",
+      "city": "Detroit",
+      "address": "2100 Michigan Ave, Detroit, MI 48216",
+      "cuisine": "Japanese / light broth",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ima%20Izakaya%2C%202100%20Michigan%20Ave%2C%20Detroit%2C%20MI%2048216",
+      "websiteUrl": "https://www.imaizakaya.com/",
+      "menuSourceUrl": "https://www.imaizakaya.com/menu",
+      "primaryState": "kali-locked",
+      "dish": {
+        "name": "Mushroom & vegetable dashi broth",
+        "price": null,
+        "compositeScore": 7.55,
+        "vedicRationale": "A clear mushroom and vegetable dashi broth with smoked trumpet mushroom, a quiet, light bowl in the culinary sense of simple broth.",
+        "description": "mushroom & vegetable dashi broth, smoked trumpet mushroom · not served with egg"
+      }
+    },
+    {
+      "place_id": "summertown-fresh-bar-detroit",
+      "name": "Summertown Fresh Bar",
+      "slug": "summertown-fresh-bar-detroit",
+      "venueName": "Summertown Fresh Bar",
+      "neighborhood": "Detroit",
+      "city": "Detroit",
+      "address": "2015 Michigan Ave Detroit, MI 48216",
+      "cuisine": "Whole-food / juice and broth cafe",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Summertown%20Fresh%20Bar%2C%202015%20Michigan%20Ave%20Detroit%2C%20MI%2048216",
+      "websiteUrl": "https://summertownfreshbar.com/",
+      "menuSourceUrl": "https://summertownfreshbar.com/menu",
+      "primaryState": "dvapara-refraction",
+      "dish": {
+        "name": "Herbal Tea: Turmeric Ginger",
+        "price": "$4 / 12oz",
+        "compositeScore": 8.18,
+        "vedicRationale": "Turmeric and ginger herbal tea, a warm spice infusion in the Ayurvedic kitchen tradition of aromatic, lightly prepared drinks.",
+        "description": "Herbal tea. Turmeric Ginger"
+      }
+    },
+    {
+      "place_id": "phoenicia-birmingham",
+      "name": "Phoenicia",
+      "slug": "phoenicia-birmingham",
+      "venueName": "Phoenicia",
+      "neighborhood": "Birmingham",
+      "city": "Birmingham",
+      "address": "588 S. Old Woodward Birmingham, MI 48009",
+      "cuisine": "Lebanese",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Phoenicia%2C%20588%20S.%20Old%20Woodward%20Birmingham%2C%20MI%2048009",
+      "websiteUrl": "https://www.phoeniciabirmingham.com/",
+      "menuSourceUrl": "https://www.phoeniciabirmingham.com/menu-lunch",
+      "primaryState": "dvapara-refraction",
+      "dish": {
+        "name": "TABBOULEH",
+        "price": null,
+        "compositeScore": 7.81,
+        "vedicRationale": "Parsley, tomato, bulgur, and mint: a fresh Lebanese herb salad, bright and lightly dressed, in the tradition of green, unheavy plates.",
+        "description": "Parsley / Tomato / Bulgar / Mint"
+      }
+    },
+    {
+      "place_id": "leila-detroit",
+      "name": "Leila Detroit",
+      "slug": "leila-detroit",
+      "venueName": "Leila Detroit",
+      "neighborhood": "Detroit",
+      "city": "Detroit",
+      "address": "Downtown Detroit near Capitol Park (street address not shown on menu page)",
+      "cuisine": "Lebanese / Mediterranean",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Leila%20Detroit%2C%20Downtown%20Detroit%20near%20Capitol%20Park%20%28street%20address%20not%20shown%20on%20menu%20page%29",
+      "websiteUrl": "https://www.leiladetroit.com/menu-food",
+      "menuSourceUrl": "https://www.leiladetroit.com/menu-food",
+      "primaryState": "sandhya-surge",
+      "dish": {
+        "name": "Labneh",
+        "price": "$12",
+        "compositeScore": 7.9,
+        "vedicRationale": "Strained yogurt with za'atar and olive oil, a Lebanese labneh plate in the culinary tradition of cultured dairy and evening-table simplicity.",
+        "description": "Yogurt, za'taar, olive oil"
+      }
+    },
+    {
+      "place_id": "sweetgreen-birmingham",
+      "name": "Sweetgreen Birmingham",
+      "slug": "sweetgreen-birmingham",
+      "venueName": "Sweetgreen Birmingham",
+      "neighborhood": "Birmingham",
+      "city": "Birmingham",
+      "address": "167 North Old Woodward Avenue, Birmingham, MI 48009",
+      "cuisine": "Whole-food salads and grain bowls",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Sweetgreen%20Birmingham%2C%20167%20North%20Old%20Woodward%20Avenue%2C%20Birmingham%2C%20MI%2048009",
+      "websiteUrl": "https://www.sweetgreen.com/locations/birmingham",
+      "menuSourceUrl": "https://www.sweetgreen.com/locations/birmingham",
+      "primaryState": "sandhya-surge",
+      "dish": {
+        "name": "Organic Hibiscus Berry Tea",
+        "price": null,
+        "compositeScore": 7.8,
+        "vedicRationale": "Hibiscus berry tea, crimson and tart, a lightly prepared herbal infusion in the tradition of cooling botanical drinks.",
+        "description": "Refreshing crimson clover tea brightened with tangy hibiscus"
+      }
+    },
+    {
+      "place_id": "la-shish-dearborn",
+      "name": "La Shish",
+      "slug": "la-shish-dearborn",
+      "venueName": "La Shish",
+      "neighborhood": "Dearborn",
+      "city": "Dearborn",
+      "address": "12918 Michigan Ave, Dearborn, MI",
+      "cuisine": "Lebanese",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=La%20Shish%2C%2012918%20Michigan%20Ave%2C%20Dearborn%2C%20MI",
+      "websiteUrl": "https://lashishdearborn.com/",
+      "menuSourceUrl": "https://lashishdearborn.com/menu",
+      "primaryState": "satya-baseline",
+      "dish": {
+        "name": "Hummus",
+        "price": null,
+        "compositeScore": 7.65,
+        "vedicRationale": "Chickpeas blended with tahini, lemon, and garlic: a plain Lebanese hummus, simple whole-food mezze in the sattvic kitchen sense.",
+        "description": "Pureed chickpeas blended with tahini, lemon juice, and fresh garlic.",
+        "recordedPrice": "$25.00+",
+        "priceNote": "Menu scrape lists catering-tray hummus at $25.00+ and appetizer hummus at $9.95+. Plate price is omitted so the tray figure is not treated as the dish price."
+      }
+    },
+    {
+      "place_id": "chopped-olive-novi",
+      "name": "Chopped Olive Modern Mediterranean",
+      "slug": "chopped-olive-novi",
+      "venueName": "Chopped Olive Modern Mediterranean",
+      "neighborhood": "Novi",
+      "city": "Novi",
+      "address": "47454 Grand River Ave, Novi, MI",
+      "cuisine": "Mediterranean",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Chopped%20Olive%20Modern%20Mediterranean%2C%2047454%20Grand%20River%20Ave%2C%20Novi%2C%20MI",
+      "websiteUrl": "https://choppedolive.com/menu",
+      "menuSourceUrl": "https://choppedolive.com/menu",
+      "primaryState": "satya-baseline",
+      "dish": {
+        "name": "Hummus",
+        "price": "$4.00+",
+        "compositeScore": 7.63,
+        "vedicRationale": "Homemade hummus of chickpeas, tahini, lemon, and garlic, served with pita: a simple Mediterranean baseline plate.",
+        "description": "Fresh and homemade. Indulge in our rich, velvety hummus, made from the finest chickpeas, blended to perfection with tahini, fresh lemon juice, and a hint of garlic. Served with warm, fluffy pita bread."
+      }
+    },
+    {
+      "place_id": "gurus-elevated-indian-dining-troy",
+      "name": "Gurus Elevated Indian Dining",
+      "slug": "gurus-elevated-indian-dining-troy",
+      "venueName": "Gurus Elevated Indian Dining",
+      "neighborhood": "Troy",
+      "city": "Troy",
+      "address": "2901 Crooks Rd, Troy, MI 48084",
+      "cuisine": "North Indian / modern Indian",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Gurus%20Elevated%20Indian%20Dining%2C%202901%20Crooks%20Rd%2C%20Troy%2C%20MI%2048084",
+      "websiteUrl": "https://guruselevatedindiandining.com/",
+      "menuSourceUrl": "https://guruselevatedindiandining.com/menu/",
+      "primaryState": "sandhya-surge",
+      "dish": {
+        "name": "Burani Raita",
+        "price": null,
+        "compositeScore": 7.64,
+        "vedicRationale": "Cooling yogurt with cucumber, fresh herbs, and mild spices: a cultured-dairy side in the Ayurvedic kitchen tradition of balancing a warm, rich meal.",
+        "description": "Cooling yogurt based side with cucumber, fresh herbs, and mild spices, served to balance the warmth and richness of other dishes"
+      }
+    },
+    {
+      "place_id": "nawabs-indian-hakka-farmington-hills",
+      "name": "Nawabs Indian and Hakka Restaurant",
+      "slug": "nawabs-indian-hakka-farmington-hills",
+      "venueName": "Nawabs Indian and Hakka Restaurant",
+      "neighborhood": "Farmington Hills",
+      "city": "Farmington Hills",
+      "address": "28990 Orchard Lake Rd, Farmington Hills, MI 48334",
+      "cuisine": "Indian / Hakka Chinese",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Nawabs%20Indian%20and%20Hakka%20Restaurant%2C%2028990%20Orchard%20Lake%20Rd%2C%20Farmington%20Hills%2C%20MI%2048334",
+      "websiteUrl": "https://www.nawabindiankitchen.com/",
+      "menuSourceUrl": "https://www.doordash.com/store/nawab-indian-and-hakka-restaurant-farmington-41691538/",
+      "primaryState": "kali-unanchored",
+      "dish": {
+        "name": "YELLOW DAL TADKA",
+        "price": "$16.00",
+        "compositeScore": 8.05,
+        "vedicRationale": "Creamy yellow lentils with aromatic spices, fresh cilantro, and tempered ghee: a warming dal in the Vedic kitchen tradition of tadka.",
+        "description": "Creamy lentils cooked with aromatic spices, garnished with fresh cilantro and a drizzle of tempered ghee."
+      }
+    },
+    {
+      "place_id": "punjab-indian-cuisine-livonia",
+      "name": "Punjab Indian Cuisine",
+      "slug": "punjab-indian-cuisine-livonia",
+      "venueName": "Punjab Indian Cuisine",
+      "neighborhood": "Livonia",
+      "city": "Livonia",
+      "address": "36071 Plymouth Road, Livonia, MI 48150",
+      "cuisine": "North Indian / Punjabi",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Punjab%20Indian%20Cuisine%2C%2036071%20Plymouth%20Road%2C%20Livonia%2C%20MI%2048150",
+      "websiteUrl": "https://punjabcuisinemi.com/",
+      "menuSourceUrl": "https://punjabcuisinemi.com/plymouth-livonia-punjab-indian-cuisine-food-menu",
+      "primaryState": "kali-unanchored",
+      "dish": {
+        "name": "Dal Tadka Palak",
+        "price": "$12.99",
+        "compositeScore": 7.56,
+        "vedicRationale": "A Punjabi combination of tempered dal and palak (spinach), in the Vedic kitchen tradition of warm lentils and leafy greens."
+      }
+    },
+    {
+      "place_id": "virasat-the-heritage-rochester-hills",
+      "name": "Virasat The Heritage - Indian Cuisine",
+      "slug": "virasat-the-heritage-rochester-hills",
+      "venueName": "Virasat The Heritage - Indian Cuisine",
+      "neighborhood": "Rochester Hills",
+      "city": "Rochester Hills",
+      "address": "2642 Crooks Rd, Rochester Hills, MI 48309",
+      "cuisine": "North Indian / South Indian",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Virasat%20The%20Heritage%20-%20Indian%20Cuisine%2C%202642%20Crooks%20Rd%2C%20Rochester%20Hills%2C%20MI%2048309",
+      "websiteUrl": "https://virasatindiancuisine.com/",
+      "menuSourceUrl": "https://virasatindiancuisine.com/menu/",
+      "primaryState": "treta-agni",
+      "dish": {
+        "name": "SAMBAR IDLI",
+        "price": "$7.99",
+        "compositeScore": 8.34,
+        "vedicRationale": "Steamed rice and urad dal idli served as sambar idli: a light, fermented South Indian preparation in the kitchen tradition of agni.",
+        "description": "Steamed balls of rice and urad daal."
+      }
+    }
+  ],
+  "byState": {
+    "satya-baseline": [
+      "la-shish-dearborn",
+      "chopped-olive-novi"
+    ],
+    "treta-agni": [
+      "andhra-cafe-troy",
+      "neehees-troy",
+      "virasat-the-heritage-rochester-hills"
+    ],
+    "dvapara-refraction": [
+      "summertown-fresh-bar-detroit",
+      "phoenicia-birmingham"
+    ],
+    "kali-unanchored": [
+      "chutneys-indian-vegetarian-farmington-hills",
+      "saffron-dearborn",
+      "nawabs-indian-hakka-farmington-hills",
+      "punjab-indian-cuisine-livonia"
+    ],
+    "kali-locked": [
+      "daawath-indian-cuisine-novi",
+      "ima-izakaya-detroit"
+    ],
+    "sandhya-surge": [
+      "leila-detroit",
+      "sweetgreen-birmingham",
+      "gurus-elevated-indian-dining-troy"
+    ]
+  }
+}

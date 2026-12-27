@@ -39,6 +39,12 @@
     Access-Control-Allow-Origin = "*"
 
 [[headers]]
+  for = "/api/dining/metro-detroit.json"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
   for = "/protocol.json"
   [headers.values]
     Content-Type = "application/json; charset=utf-8"
