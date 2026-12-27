@@ -351,21 +351,6 @@ function llmsTxtDocument() {
       eps.yuga_signal_feed,
       "JSON Feed 1.1 of published Yuga Signal cards.",
     ),
-    mdLink(
-      "Dining city registry",
-      eps.dining_index,
-      "Multi-city registry of indexed longevity dining metros.",
-    ),
-    mdLink(
-      "Dining scoring rubric",
-      eps.dining_rubric,
-      "Global scoring standard and pull-based city demand convention.",
-    ),
-    mdLink(
-      "Metro Detroit Longevity Dining",
-      eps.metro_detroit_dining,
-      "City #1: 16 verified Metro Detroit venues with trackable referralUrl links.",
-    ),
     "",
     "## Dining",
     "",

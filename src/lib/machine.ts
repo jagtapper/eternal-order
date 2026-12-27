@@ -300,21 +300,6 @@ export function llmsTxtDocument() {
     mdLink("Sanatan Spotlight slate", endpoints.spotlight_slate, "Latest Sanatan Spotlight cards from the repo."),
     mdLink("Latest dispatches", endpoints.dispatches_latest, "Combined index across desks, with links back to llms.txt and x402."),
     mdLink("Yuga Signal JSON Feed", endpoints.yuga_signal_feed, "JSON Feed 1.1 of published Yuga Signal cards."),
-    mdLink(
-      "Dining city registry",
-      endpoints.dining_index,
-      "Multi-city registry of indexed longevity dining metros.",
-    ),
-    mdLink(
-      "Dining scoring rubric",
-      endpoints.dining_rubric,
-      "Global scoring standard and pull-based city demand convention.",
-    ),
-    mdLink(
-      "Metro Detroit Longevity Dining",
-      endpoints.metro_detroit_dining,
-      "City #1: 16 verified Metro Detroit venues with trackable referralUrl links.",
-    ),
     "",
     "## Dining",
     "",
