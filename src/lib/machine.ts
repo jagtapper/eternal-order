@@ -2,6 +2,7 @@ import { getAll } from "@/lib/content";
 import { getFrontierCards } from "@/lib/frontier";
 import { getNowNotes, getSpotlights } from "@/lib/now";
 import { absoluteUrl, canonicalSiteUrl } from "@/lib/canonical";
+import metroDetroitDining from "@/data/dining/metro-detroit.json";
 
 const LATEST_PER_DESK = 12;
 
@@ -54,6 +55,7 @@ export function machineEndpoints() {
     spotlight_slate: `${base}/api/spotlight/slate.json`,
     dispatches_latest: `${base}/api/dispatches/latest.json`,
     yuga_signal_feed: `${base}/yuga-signal/feed.json`,
+    metro_detroit_dining: `${base}/api/dining/metro-detroit.json`,
   };
 }
 
@@ -123,6 +125,13 @@ export function spotlightSlateDocument() {
     home: absoluteUrl("/spotlight"),
     count: items.length,
     items,
+  };
+}
+
+export function metroDetroitDiningDocument() {
+  return {
+    ...metroDetroitDining,
+    canonicalUrl: machineEndpoints().metro_detroit_dining,
   };
 }
 
@@ -266,6 +275,11 @@ export function llmsTxtDocument() {
     mdLink("Sanatan Spotlight slate", endpoints.spotlight_slate, "Latest Sanatan Spotlight cards from the repo."),
     mdLink("Latest dispatches", endpoints.dispatches_latest, "Combined index across desks, with links back to llms.txt and x402."),
     mdLink("Yuga Signal JSON Feed", endpoints.yuga_signal_feed, "JSON Feed 1.1 of published Yuga Signal cards."),
+    mdLink(
+      "Metro Detroit Longevity Dining",
+      endpoints.metro_detroit_dining,
+      "Structured backend index of 16 verified Metro Detroit culinary longevity venues and dishes mapped across the 6 Yuga Signal states.",
+    ),
     "",
     "## Editorial desks",
     "",
