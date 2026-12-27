@@ -67,12 +67,14 @@ export default function AboutPage() {
         <div className="mx-auto mt-14 max-w-[1180px]">
           <div className="max-w-[760px]">
             <p className="font-display text-[1.65rem] leading-[1.28] tracking-[-0.03em] text-ivory md:text-[2.05rem]">
-              Eternal Order is a place to read.{" "}
-              <VedicTerm id="sanatan-dharma">Sanatan Dharma</VedicTerm>{" "}
+              Eternal Order is a place to read.
+            </p>
+            <p className="mt-5 font-display text-[1.65rem] leading-[1.28] tracking-[-0.03em] text-ivory md:text-[2.05rem]">
+              <VedicTerm id="sanatan-dharma">Sanatan Dharma</VedicTerm> here is
+              philosophy and a lived way of life:{" "}
               <em className="italic">
-                here is philosophy and a lived way of life: subjective inquiry
-                that converges with objective reality, not a religion, church,
-                or creed.
+                subjective inquiry that converges with objective reality, not a
+                religion, church, or creed.
               </em>
             </p>
             <ul className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[12px] uppercase tracking-[0.18em] text-gold">
