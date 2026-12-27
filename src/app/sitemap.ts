@@ -3,7 +3,21 @@ import { getFrontierCards } from "@/lib/frontier";
 import { kindMeta, site } from "@/lib/site";
 
 export default function sitemap() {
-  const staticRoutes = ["", "/education", "/videos", "/digests", "/ideas", "/now", "/spotlight", "/about"].map(
+  const staticRoutes = [
+    "",
+    "/education",
+    "/education/raising-hindu-children-in-america",
+    "/education/share-hinduism-with-your-childs-school",
+    "/education/hindu-festivals-time-off-work",
+    "/education/hindu-traditions-in-interfaith-families",
+    "/michigan-hindu-community",
+    "/videos",
+    "/digests",
+    "/ideas",
+    "/now",
+    "/spotlight",
+    "/about",
+  ].map(
     (path) => ({
       url: `${site.url}${path}`,
       lastModified: new Date(),
