@@ -5,7 +5,7 @@
 // cooldown after dismiss). Mobile: a floating button slides in once the
 // visitor has read a quarter of the page; tapping it opens the same card.
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, X } from "@phosphor-icons/react";
 import { GROKBOT_LINK, YUGA_TEMPLATE_LINK } from "@/lib/yuga-links";
 
@@ -14,10 +14,20 @@ const DESKTOP_COOLDOWN = 2500;
 const SCROLL_DEPTH = 0.25;
 const MOBILE_TIME_ON_PAGE = 3000;
 
+function subscribeMobile(onStoreChange: () => void) {
+  const media = window.matchMedia("(hover: none)");
+  media.addEventListener("change", onStoreChange);
+  return () => media.removeEventListener("change", onStoreChange);
+}
+
+function getMobileSnapshot() {
+  return window.matchMedia("(hover: none)").matches;
+}
+
 export function YugaSignalOffer() {
   const [open, setOpen] = useState(false);
   const [showButton, setShowButton] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, () => false);
   const cooldownUntil = useRef(0);
   const startedAt = useRef(0);
   const lastFocus = useRef<HTMLElement | null>(null);
@@ -40,7 +50,6 @@ export function YugaSignalOffer() {
   useEffect(() => {
     startedAt.current = Date.now();
     const mobile = !!window.matchMedia?.("(hover: none)").matches;
-    setIsMobile(mobile);
 
     if (mobile) {
       let maxY = window.scrollY;
@@ -71,7 +80,7 @@ export function YugaSignalOffer() {
     };
     document.addEventListener("mouseout", onLeave);
     return () => document.removeEventListener("mouseout", onLeave);
-  }, [show]);
+  }, [show, isMobile]);
 
   useEffect(() => {
     if (!open) return;
