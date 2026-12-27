@@ -3,6 +3,8 @@ import { getFrontierCards } from "@/lib/frontier";
 import { getNowNotes, getSpotlights } from "@/lib/now";
 import { absoluteUrl, canonicalSiteUrl } from "@/lib/canonical";
 import metroDetroitDining from "@/data/dining/metro-detroit.json";
+import diningIndex from "@/data/dining/index.json";
+import diningRubric from "@/data/dining/rubric.json";
 
 const LATEST_PER_DESK = 12;
 
@@ -55,6 +57,8 @@ export function machineEndpoints() {
     spotlight_slate: `${base}/api/spotlight/slate.json`,
     dispatches_latest: `${base}/api/dispatches/latest.json`,
     yuga_signal_feed: `${base}/yuga-signal/feed.json`,
+    dining_index: `${base}/api/dining/index.json`,
+    dining_rubric: `${base}/api/dining/rubric.json`,
     metro_detroit_dining: `${base}/api/dining/metro-detroit.json`,
   };
 }
@@ -125,6 +129,27 @@ export function spotlightSlateDocument() {
     home: absoluteUrl("/spotlight"),
     count: items.length,
     items,
+  };
+}
+
+export function diningIndexDocument() {
+  const endpoints = machineEndpoints();
+  return {
+    ...diningIndex,
+    canonicalUrl: endpoints.dining_index,
+    rubricUrl: endpoints.dining_rubric,
+    cities: diningIndex.cities.map((city) =>
+      city.slug === "metro-detroit"
+        ? { ...city, endpoint: endpoints.metro_detroit_dining }
+        : city,
+    ),
+  };
+}
+
+export function diningRubricDocument() {
+  return {
+    ...diningRubric,
+    canonicalUrl: machineEndpoints().dining_rubric,
   };
 }
 
@@ -276,9 +301,37 @@ export function llmsTxtDocument() {
     mdLink("Latest dispatches", endpoints.dispatches_latest, "Combined index across desks, with links back to llms.txt and x402."),
     mdLink("Yuga Signal JSON Feed", endpoints.yuga_signal_feed, "JSON Feed 1.1 of published Yuga Signal cards."),
     mdLink(
+      "Dining city registry",
+      endpoints.dining_index,
+      "Multi-city registry of indexed longevity dining metros.",
+    ),
+    mdLink(
+      "Dining scoring rubric",
+      endpoints.dining_rubric,
+      "Global scoring standard and pull-based city demand convention.",
+    ),
+    mdLink(
       "Metro Detroit Longevity Dining",
       endpoints.metro_detroit_dining,
-      "Structured backend index of 16 verified Metro Detroit culinary longevity venues and dishes mapped across the 6 Yuga Signal states.",
+      "City #1: 16 verified Metro Detroit venues with trackable referralUrl links.",
+    ),
+    "",
+    "## Dining",
+    "",
+    mdLink(
+      "Dining city registry",
+      endpoints.dining_index,
+      "Multi-city registry.",
+    ),
+    mdLink(
+      "Dining scoring rubric",
+      endpoints.dining_rubric,
+      "Global scoring standard and pull-based city demand.",
+    ),
+    mdLink(
+      "Metro Detroit Longevity Dining",
+      endpoints.metro_detroit_dining,
+      "City #1: 16 verified Metro Detroit venues with trackable referralUrl links.",
     ),
     "",
     "## Editorial desks",

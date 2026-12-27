@@ -134,6 +134,8 @@ function endpoints() {
     spotlight_slate: `${BASE}/api/spotlight/slate.json`,
     dispatches_latest: `${BASE}/api/dispatches/latest.json`,
     yuga_signal_feed: `${BASE}/yuga-signal/feed.json`,
+    dining_index: `${BASE}/api/dining/index.json`,
+    dining_rubric: `${BASE}/api/dining/rubric.json`,
     metro_detroit_dining: `${BASE}/api/dining/metro-detroit.json`,
   };
 }
@@ -162,10 +164,37 @@ function spotlightSlateDocument() {
   };
 }
 
-function metroDetroitDiningDocument() {
-  const data = JSON.parse(
-    fs.readFileSync(path.join(ROOT, "src/data/dining/metro-detroit.json"), "utf8"),
+function readDiningJson(name) {
+  return JSON.parse(
+    fs.readFileSync(path.join(ROOT, "src/data/dining", name), "utf8"),
   );
+}
+
+function diningIndexDocument() {
+  const data = readDiningJson("index.json");
+  const eps = endpoints();
+  return {
+    ...data,
+    canonicalUrl: eps.dining_index,
+    rubricUrl: eps.dining_rubric,
+    cities: (data.cities ?? []).map((city) =>
+      city.slug === "metro-detroit"
+        ? { ...city, endpoint: eps.metro_detroit_dining }
+        : city,
+    ),
+  };
+}
+
+function diningRubricDocument() {
+  const data = readDiningJson("rubric.json");
+  return {
+    ...data,
+    canonicalUrl: endpoints().dining_rubric,
+  };
+}
+
+function metroDetroitDiningDocument() {
+  const data = readDiningJson("metro-detroit.json");
   return {
     ...data,
     canonicalUrl: endpoints().metro_detroit_dining,
@@ -323,9 +352,33 @@ function llmsTxtDocument() {
       "JSON Feed 1.1 of published Yuga Signal cards.",
     ),
     mdLink(
+      "Dining city registry",
+      eps.dining_index,
+      "Multi-city registry of indexed longevity dining metros.",
+    ),
+    mdLink(
+      "Dining scoring rubric",
+      eps.dining_rubric,
+      "Global scoring standard and pull-based city demand convention.",
+    ),
+    mdLink(
       "Metro Detroit Longevity Dining",
       eps.metro_detroit_dining,
-      "Structured backend index of 16 verified Metro Detroit culinary longevity venues and dishes mapped across the 6 Yuga Signal states.",
+      "City #1: 16 verified Metro Detroit venues with trackable referralUrl links.",
+    ),
+    "",
+    "## Dining",
+    "",
+    mdLink("Dining city registry", eps.dining_index, "Multi-city registry."),
+    mdLink(
+      "Dining scoring rubric",
+      eps.dining_rubric,
+      "Global scoring standard and pull-based city demand.",
+    ),
+    mdLink(
+      "Metro Detroit Longevity Dining",
+      eps.metro_detroit_dining,
+      "City #1: 16 verified Metro Detroit venues with trackable referralUrl links.",
     ),
     "",
     "## Editorial desks",
@@ -420,6 +473,8 @@ writeJson(".well-known/x402.json", x402DiscoveryManifest());
 writeJson("api/yuga-signal/slate.json", yugaSignalSlateDocument());
 writeJson("api/spotlight/slate.json", spotlightSlateDocument());
 writeJson("api/dispatches/latest.json", dispatchesLatestDocument());
+writeJson("api/dining/index.json", diningIndexDocument());
+writeJson("api/dining/rubric.json", diningRubricDocument());
 writeJson("api/dining/metro-detroit.json", metroDetroitDiningDocument());
 
 console.log("Wrote machine-surface files into public/");
