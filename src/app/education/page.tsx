@@ -1,6 +1,7 @@
 import { IndexFrame } from "@/components/content/IndexFrame";
 import { YugaSignalBlock } from "@/components/content/YugaSignal";
 import { FamilyGuideCards } from "@/components/guides/RelatedGuides";
+import { WordsNote } from "@/components/guides/WordsNote";
 import { getAll } from "@/lib/content";
 import { getFrontierCards } from "@/lib/frontier";
 import type { Metadata } from "next";
@@ -21,6 +22,7 @@ export default function EducationPage() {
       />
       <div className="px-5 pb-8 md:px-8">
         <div className="mx-auto max-w-[1180px]">
+          <WordsNote variant="compact" />
           <FamilyGuideCards />
         </div>
       </div>

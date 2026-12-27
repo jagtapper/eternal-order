@@ -3,6 +3,7 @@ import { GuideFrame, GuideSection, FaqList } from "@/components/guides/GuideFram
 import { GuideSignup } from "@/components/guides/GuideSignup";
 import { ProductWaitlist } from "@/components/guides/ProductWaitlist";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
+import { WordsNote } from "@/components/guides/WordsNote";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { VedicTerm } from "@/components/VedicTerm";
 import { GUIDE_DATE, festivals2027 } from "@/data/familyGuides";
@@ -91,13 +92,20 @@ export default function FestivalsTimeOffPage() {
             listed below.
           </p>
           <p>
+            US employers and schools often place festival leave under workplace
+            or school accommodation policies. This guide keeps the request
+            focused on Sanatan Dharma festival observance. Check your handbook
+            or ask HR or the school office. This page is not legal advice.
+          </p>
+          <p>
             Festival dates follow a <VedicTerm id="tithi">tithi</VedicTerm>, so
             a US <VedicTerm id="panchang">Panchang</VedicTerm> can differ from
             an India calendar by a day. The 2027 dates on this page are a
             planning aid. Confirm with your temple before you send the letter.
-            This page is not legal advice.
           </p>
         </GuideSection>
+
+        <WordsNote variant="compact" />
 
         <AccommodationLetter />
 

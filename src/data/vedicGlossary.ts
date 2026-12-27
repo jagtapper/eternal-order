@@ -78,14 +78,17 @@ export type VedicGlossaryId =
   | "rangoli"
   | "diya"
   | "namaste"
-  | "samskara";
+  | "samskara"
+  | "sindhu"
+  | "ahimsa"
+  | "sanatana";
 
 export type VedicGlossaryEntry = {
   term: string;
   meaning: string;
 };
 
-/** Brief plain-English glosses. Philosophical framing, never a religion. */
+/** Brief plain-English glosses. Philosophical framing, a lived way of life. */
 export const vedicGlossary: Record<VedicGlossaryId, VedicGlossaryEntry> = {
   sanatan: {
     term: "Sanatan",
@@ -269,7 +272,7 @@ export const vedicGlossary: Record<VedicGlossaryId, VedicGlossaryEntry> = {
   },
   prana: {
     term: "Prana",
-    meaning: "The life-force attention can point, spend, or leak.",
+    meaning: "The life-force Attention can point, spend, or leak.",
   },
   swarajya: {
     term: "Swarajya",
@@ -407,6 +410,18 @@ export const vedicGlossary: Record<VedicGlossaryId, VedicGlossaryEntry> = {
     term: "Samskara",
     meaning: "A life-cycle rite, or the impression a repeated act leaves on character.",
   },
+  sindhu: {
+    term: "Sindhu",
+    meaning: "The Sanskrit name of the Indus River, later the root of the outsider word Hindu.",
+  },
+  ahimsa: {
+    term: "Ahimsa",
+    meaning: "Non-harm: the restraint that keeps force, speech, and appetite from injuring others.",
+  },
+  sanatana: {
+    term: "Sanatana",
+    meaning: "Eternal: that which holds across ages.",
+  },
 };
 
 /** Longest phrases first so Maha-Yuga is not split into Yuga. */
@@ -434,6 +449,9 @@ export const vedicMatchers: { key: VedicGlossaryId; source: string }[] = [
   { key: "aarti", source: "Aarti" },
   { key: "puja", source: "Pujas?" },
   { key: "diya", source: "Diyas?" },
+  { key: "sindhu", source: "Sindhu" },
+  { key: "ahimsa", source: "Ahimsa" },
+  { key: "sanatana", source: "Sanatana" },
   { key: "sanatan-dharma", source: "Sanatan Dharma" },
   { key: "maha-yuga", source: "Maha-Yuga" },
   { key: "sri-yantra", source: "Sri Yantra" },

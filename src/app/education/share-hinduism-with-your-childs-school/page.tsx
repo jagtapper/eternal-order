@@ -4,6 +4,7 @@ import { GuideSignup } from "@/components/guides/GuideSignup";
 import { ProductWaitlist } from "@/components/guides/ProductWaitlist";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
 import { TeacherLetter } from "@/components/guides/TeacherLetter";
+import { WordsNote } from "@/components/guides/WordsNote";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { VedicTerm } from "@/components/VedicTerm";
 import { GUIDE_DATE } from "@/data/familyGuides";
@@ -26,7 +27,7 @@ const faqs = [
   {
     question: "How do I explain Hinduism to my child's teacher?",
     answer:
-      "Send a short, positive note. Name the festival, say what the child may mention, and offer a one-page handout. Keep the tone practical and classroom-friendly.",
+      "Send a short, positive note. Name the festival, say that the family practices Sanatan Dharma, and offer a one-page handout. Keep the tone practical and classroom-friendly.",
   },
   {
     question: "Should I ask the class to celebrate the festival?",
@@ -99,6 +100,8 @@ export default function ShareHinduismSchoolPage() {
             .
           </p>
         </GuideSection>
+
+        <WordsNote />
 
         <TeacherLetter />
 

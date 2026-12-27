@@ -6,7 +6,7 @@ export const familyGuides = [
     kicker: "Home",
     title: "Raising Hindu children in America",
     description:
-      "An age-by-age home guide for teaching Hinduism at home: stories, festivals, and daily rhythms.",
+      "An age-by-age home guide for teaching Hinduism at home through Sanatan Dharma: stories, festivals, and daily rhythms.",
     image: "/images/cover-dharma-lived.jpg",
     alt: "A quiet household still used for the home guide",
   },
@@ -15,7 +15,7 @@ export const familyGuides = [
     kicker: "School",
     title: "Share Hinduism with your child's school",
     description:
-      "A ready-to-share parent-to-teacher letter and classroom handouts for Diwali, Holi, and Navratri.",
+      "A ready-to-share parent-to-teacher letter and classroom handouts for Diwali, Holi, and Navratri, centered on Sanatan Dharma.",
     image: "/images/now-troy-pl-diwali-lights-sparkles.jpg",
     alt: "Books and lamps on a library table, used for the school guide",
   },

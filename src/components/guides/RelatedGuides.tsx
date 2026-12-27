@@ -45,7 +45,8 @@ export function FamilyGuideCards() {
       </h2>
       <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ivory-dim">
         Home practice, school notes, workplace letters, interfaith calendars, and
-        the Michigan community map.
+        the Michigan community map. Search titles keep Hindu and Hinduism.
+        The pages themselves center Sanatan Dharma.
       </p>
       <ul className="mt-8 grid gap-4 md:grid-cols-2">
         {familyGuides.map((guide) => (

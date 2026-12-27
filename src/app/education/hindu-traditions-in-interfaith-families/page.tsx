@@ -3,6 +3,7 @@ import { GuideFrame, GuideSection, FaqList } from "@/components/guides/GuideFram
 import { GuideSignup } from "@/components/guides/GuideSignup";
 import { ProductWaitlist } from "@/components/guides/ProductWaitlist";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
+import { WordsNote } from "@/components/guides/WordsNote";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { VedicTerm } from "@/components/VedicTerm";
 import { GUIDE_DATE } from "@/data/familyGuides";
@@ -64,12 +65,14 @@ export default function InterfaithFamiliesPage() {
             difference held with care.
           </p>
           <p>
-            Hindu practice here is a way of life: a lamp, a story, a meal, a
-            festival. Christian practice in many homes is also a calendar of
-            meals, songs, and holy days. Children can learn both without being
+            Sanatan Dharma practice here is a way of life: a lamp, a story, a
+            meal, a festival. Christian practice in many homes is also a calendar
+            of meals, songs, and holy days. Children can learn both without being
             asked to rank them.
           </p>
         </GuideSection>
+
+        <WordsNote />
 
         <section className="mt-14 grid gap-4 md:grid-cols-3">
           {[

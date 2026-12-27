@@ -3,6 +3,7 @@ import { GuideFrame, GuideSection, FaqList } from "@/components/guides/GuideFram
 import { GuideSignup } from "@/components/guides/GuideSignup";
 import { MichiganInquiry } from "@/components/guides/MichiganInquiry";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
+import { WordsNote } from "@/components/guides/WordsNote";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { VedicTerm } from "@/components/VedicTerm";
 import { festivals2027 } from "@/data/familyGuides";
@@ -82,6 +83,8 @@ export default function MichiganHinduCommunityPage() {
             go.
           </p>
         </GuideSection>
+
+        <WordsNote variant="compact" />
 
         {groups.map((group) => (
           <section key={group.kind} className="mt-12">

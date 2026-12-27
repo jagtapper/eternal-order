@@ -43,9 +43,9 @@ function buildLetter({
   if (audience === "school") {
     return `Dear ${to},
 
-I am writing to request an excused absence for ${person} for ${festivalLine}. Our family keeps these days as Hindu festivals. The dates we are requesting are: ${dateLine}.
+I am writing to request an excused absence for ${person} for ${festivalLine}. Our family keeps these days as Sanatan Dharma festival observances. The dates we are requesting are: ${dateLine}.
 
-This is a religious and cultural observance for our household. ${cover} Thank you for considering this request and for supporting students who keep a festival calendar at home.
+This is a dharmic festival observance for our household. ${cover} Thank you for considering this request and for supporting students who keep a festival calendar at home.
 
 Sincerely,
 [Parent or guardian name]`;
@@ -53,7 +53,7 @@ Sincerely,
 
   return `Dear ${to},
 
-I am writing to request time off for ${festivalLine}. I keep these days as Hindu festivals. The dates I am requesting are: ${dateLine}.
+I am writing to request time off for ${festivalLine}. I keep these days as Sanatan Dharma festival observances. The dates I am requesting are: ${dateLine}.
 
 I am glad to plan coverage in advance. ${cover} Please let me know if you need any other detail for the schedule.
 

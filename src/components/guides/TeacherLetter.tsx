@@ -25,9 +25,11 @@ function letterText({
 
   return `Dear ${teacher},
 
-I am writing as the parent of ${child} in ${gradeLabel}. Our family keeps Hindu festivals at home as part of a lived way of life. I would be glad to share a short, classroom-friendly note if ${topic} comes up this year.
+I am writing as the parent of ${child} in ${gradeLabel}. Our family keeps Hindu festivals at home. While schools and forms often use the word Hinduism, our household practices Sanatan Dharma, a timeless philosophical way of life focused on universal principles such as truth (satya), non-harm (ahimsa), and harmony with nature.
 
-${child} may mention lamps, colors, sweets, or a family gathering. These are cultural practices, not a request for the class to adopt a faith. If it helps, I can send a one-page handout, suggest a book, or answer a question after school.
+${child} may mention lamps, colors, sweets, or a family gathering. These are festival and cultural observances, not a request for the class to take on our home practice. If ${topic} comes up this year, I would be glad to share a short, classroom-friendly note.
+
+If it helps, I can send a one-page handout, suggest a book, or answer a question after school.
 
 Thank you for making room for every child's home life with care.
 

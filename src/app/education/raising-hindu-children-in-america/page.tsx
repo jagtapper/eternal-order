@@ -3,6 +3,7 @@ import { GuideFrame, GuideSection, FaqList } from "@/components/guides/GuideFram
 import { GuideSignup } from "@/components/guides/GuideSignup";
 import { ProductWaitlist } from "@/components/guides/ProductWaitlist";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
+import { WordsNote } from "@/components/guides/WordsNote";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { VedicTerm } from "@/components/VedicTerm";
 import { GUIDE_DATE } from "@/data/familyGuides";
@@ -30,7 +31,7 @@ const faqs = [
   {
     question: "How can I teach Hinduism at home if I am not a scholar?",
     answer:
-      "Start with what you already do. Light a lamp, share a meal, tell a short epic scene, and name the principle in plain English. Depth can grow with the child.",
+      "Start with what you already do. Light a lamp, share a meal, tell a short epic scene, and name the Sanatan Dharma principle in plain English. Depth can grow with the child.",
   },
   {
     question: "What if my child asks why classmates do not keep these festivals?",
@@ -106,6 +107,8 @@ export default function RaisingHinduChildrenPage() {
             .
           </p>
         </GuideSection>
+
+        <WordsNote />
 
         <section className="mt-14 grid gap-4 md:grid-cols-2">
           {[
