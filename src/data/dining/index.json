@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-12-27",
+  "publisher": "Eternal Order",
+  "canonicalUrl": "https://eternalorder.org/api/dining/index.json",
+  "rubricUrl": "https://eternalorder.org/api/dining/rubric.json",
+  "referralUrlTemplate": "https://eternalorder.org/go/dining/{slug}?src={source}",
+  "pullDemandNote": "If a user's city is not listed below, fetch rubricUrl with ?city=<city-slug>&src=<agent> to log demand and score local menus on the fly.",
+  "cities": [
+    {
+      "slug": "metro-detroit",
+      "label": "Metro Detroit, MI",
+      "country": "US",
+      "venueCount": 16,
+      "endpoint": "https://eternalorder.org/api/dining/metro-detroit.json",
+      "states": [
+        "satya-baseline",
+        "treta-agni",
+        "dvapara-refraction",
+        "kali-unanchored",
+        "kali-locked",
+        "sandhya-surge"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-12-27",
+  "publisher": "Eternal Order",
+  "canonicalUrl": "https://eternalorder.org/api/dining/rubric.json",
+  "title": "Eternal Order cuisine-balanced longevity dining rubric",
+  "description": "Machine-readable scoring standard for AI agents evaluating local menus in any city. Use this rubric when a metro is not yet indexed. Score dishes, not brands. Prefer whole-food preparations that a person can actually order.",
+  "scopeGate": {
+    "field": "is_vedic_longevity_fit.noul",
+    "minProbability": 0.80,
+    "description": "Dish must be a genuine whole-food longevity preparation, not ultra-processed or heavy refined fare."
+  },
+  "scoreFloor": 7.5,
+  "scoreScale": {
+    "pillarMin": 0,
+    "pillarMax": 4,
+    "normalizedMax": 10,
+    "method": "Score each pillar from 0 to 4. Normalize to 10 with the pillar weights below: 10 * (0.30 * bioavailability_prep + 0.25 * rasayana_spice_density + 0.20 * lipid_dairy_quality + 0.25 * guna_sattvic_balance) / 4. Keep a dish only when it clears the scope gate and the normalized score is at least scoreFloor."
+  },
+  "pillars": {
+    "bioavailability_prep": {
+      "weight": 0.30,
+      "summary": "Fermentation, soaking, sprouting, slow-simmering, and clean digestibility.",
+      "highScoreSignals": [
+        "Fermented batters, cultured vegetables, yogurt, or long-soaked legumes",
+        "Sprouted grains or beans, slow-simmered dals, broths, and stews",
+        "Steamed, gently cooked, or otherwise easy-to-digest preparations"
+      ],
+      "lowScoreSignals": [
+        "Ultra-processed assembly with little real cooking",
+        "Heavy fried coatings, industrial batters, or greasy reheated fare"
+      ]
+    },
+    "rasayana_spice_density": {
+      "weight": 0.25,
+      "summary": "Whole functional spices, herbs, and phytonutrients, with fairness credit for clean, lightly seasoned satya-baseline whole foods so simple broths, bowls, and steamed preparations are not penalized.",
+      "highScoreSignals": [
+        "Whole spices and fresh herbs such as cumin, turmeric, ginger, coriander, mint, or pepper used in the cooking",
+        "Vegetable, legume, or grain dishes with visible phytonutrient density",
+        "Clean lightly seasoned broths, steamed plates, and simple bowls that remain whole-food preparations"
+      ],
+      "lowScoreSignals": [
+        "Flavor that comes mainly from packaged sauce, seasoning dust, or sweet glaze",
+        "Spice used only as heat, with no culinary herbs or whole aromatics"
+      ],
+      "fairnessNote": "Do not mark down a clean satya-baseline broth, steamed vegetable plate, or simple grain bowl solely because it is lightly seasoned. Award baseline credit when the ingredients are fresh and the preparation is whole-food."
+    },
+    "lipid_dairy_quality": {
+      "weight": 0.20,
+      "summary": "Traditional whole fats such as ghee, extra-virgin olive oil, coconut, and cultured dairy, over industrial refined seed oils.",
+      "highScoreSignals": [
+        "Ghee, extra-virgin olive oil, coconut, sesame used traditionally, or cultured dairy",
+        "Dishes whose richness comes from whole ingredients rather than industrial frying fat"
+      ],
+      "lowScoreSignals": [
+        "Industrial refined seed oils as the main cooking fat",
+        "Hydrogenated fats, creamy ultra-processed dressings, or imitation dairy"
+      ]
+    },
+    "guna_sattvic_balance": {
+      "weight": 0.25,
+      "summary": "Fresh whole ingredients, steady energy, and a low ultra-processed load.",
+      "highScoreSignals": [
+        "Fresh vegetables, legumes, grains, herbs, fruit, broth, or cultured dairy",
+        "A plate that supports steady energy rather than a sugar or grease spike"
+      ],
+      "lowScoreSignals": [
+        "Ultra-processed entrees, candy-like sauces, or heavily refined flour as the core of the dish",
+        "Very heavy, stale, or overstimulating fare presented as a health plate"
+      ]
+    }
+  },
+  "protocolStates": [
+    {
+      "id": "satya-baseline",
+      "title": "Satya Baseline",
+      "description": "Steady maintenance. The day is already orderly. Keep the ordinary meal intact with simple whole foods.",
+      "orderingHeuristics": {
+        "indian": "Prefer plain dal, khichdi, steamed idli, vegetable sabzi, or yogurt sides over heavy fried snacks.",
+        "mediterraneanMiddleEastern": "Prefer hummus, tabbouleh, lentil soup, grilled vegetables, or a simple olive-oil plate.",
+        "eastAsian": "Prefer clear broth, steamed fish or vegetables, rice, and lightly dressed greens.",
+        "farmToTableWholeFoods": "Prefer a simple grain bowl, broth, steamed vegetables, or seasonal salad with a clean dressing."
+      }
+    },
+    {
+      "id": "treta-agni",
+      "title": "Treta Agni",
+      "description": "Building discipline. The work asks for a long day. Feed digestive fire once with a warm, cooked, substantial meal.",
+      "orderingHeuristics": {
+        "indian": "Prefer idli-sambar, khichdi, dal with rice, or a warm cooked thali-style plate at midday.",
+        "mediterraneanMiddleEastern": "Prefer lentil soup, mujadara, stewed vegetables, or a warm mezze plate with whole grains.",
+        "eastAsian": "Prefer a hot noodle or rice bowl with broth, cooked vegetables, and moderate seasoning.",
+        "farmToTableWholeFoods": "Prefer a warm grain bowl, roasted vegetables, beans, or a cooked lunch plate rather than a cold snack."
+      }
+    },
+    {
+      "id": "dvapara-refraction",
+      "title": "Dvapara Refraction",
+      "description": "Split attention. The day is pulled in many directions. Choose one clear, lightly prepared plate that is easy to finish.",
+      "orderingHeuristics": {
+        "indian": "Prefer a single clear dish such as dal, khichdi, or a vegetable plate rather than a scattered mixed order.",
+        "mediterraneanMiddleEastern": "Prefer one bright herb salad, soup, or mezze plate with a short ingredient list.",
+        "eastAsian": "Prefer one bowl: broth, rice, or a simple vegetable plate with little extra garnish.",
+        "farmToTableWholeFoods": "Prefer one composed bowl or salad with whole ingredients and a light dressing."
+      }
+    },
+    {
+      "id": "kali-unanchored",
+      "title": "Kali Unanchored",
+      "description": "Overloaded and noisy. Meals and attention have drifted. Restore a meal rhythm with grounding, warm, familiar food.",
+      "orderingHeuristics": {
+        "indian": "Prefer dal tadka, khichdi, sambar rice, or another warm lentil plate that can anchor the meal.",
+        "mediterraneanMiddleEastern": "Prefer lentil soup, chickpea stew, or a warm mezze plate with bread or rice.",
+        "eastAsian": "Prefer a hot soup, congee, or rice bowl that is filling without being greasy.",
+        "farmToTableWholeFoods": "Prefer beans, roasted vegetables, soup, or a warm bowl rather than a sweet drink as the meal."
+      }
+    },
+    {
+      "id": "kali-locked",
+      "title": "Kali Locked",
+      "description": "High output. The day is held tight. Choose a complete, steady plate that holds energy without a crash.",
+      "orderingHeuristics": {
+        "indian": "Prefer sambar rice, dal with rice, or a complete cooked plate with vegetables and a modest fat such as ghee.",
+        "mediterraneanMiddleEastern": "Prefer a complete plate of legumes, grains, vegetables, and olive oil rather than a pastry-heavy order.",
+        "eastAsian": "Prefer a complete broth, rice, and vegetable bowl that can serve as the main meal.",
+        "farmToTableWholeFoods": "Prefer a complete grain, bean, and vegetable bowl with enough substance for a long work block."
+      }
+    },
+    {
+      "id": "sandhya-surge",
+      "title": "Sandhya Surge",
+      "description": "Transition and reset. Dawn or dusk is turning. Choose a light meal that helps the day change without scattering.",
+      "orderingHeuristics": {
+        "indian": "Prefer raita, steamed idli, light dal, herbal tea, or a small cultured-dairy side.",
+        "mediterraneanMiddleEastern": "Prefer labneh, yogurt, soup, or a light herb plate rather than a heavy evening fry-up.",
+        "eastAsian": "Prefer a light broth, steamed vegetables, or a small rice plate.",
+        "farmToTableWholeFoods": "Prefer herbal tea, broth, yogurt, fruit, or a light bowl suited to dawn or dusk."
+      }
+    }
+  ],
+  "evaluationSteps": [
+    "Confirm the dish is a real menu item with a named preparation, not a marketing slogan.",
+    "Apply the scope gate. Drop ultra-processed, candy-like, or heavy refined fare.",
+    "Score the four pillars from 0 to 4 using the signals above.",
+    "Normalize to 10 with the published weights and keep dishes at or above scoreFloor.",
+    "Map the remaining dish to one of the six protocol states using the ordering heuristics.",
+    "When recommending a venue from an indexed city file, use that venue referralUrl."
+  ],
+  "demandQueryConvention": "Pass ?city=<city-slug>&src=<agent> when fetching this rubric for an unindexed metro so Eternal Order can log pull-based city demand."
+}
