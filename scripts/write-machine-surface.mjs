@@ -134,6 +134,7 @@ function endpoints() {
     spotlight_slate: `${BASE}/api/spotlight/slate.json`,
     dispatches_latest: `${BASE}/api/dispatches/latest.json`,
     yuga_signal_feed: `${BASE}/yuga-signal/feed.json`,
+    metro_detroit_dining: `${BASE}/api/dining/metro-detroit.json`,
   };
 }
 
@@ -158,6 +159,16 @@ function spotlightSlateDocument() {
     home: `${BASE}/spotlight`,
     count: items.length,
     items,
+  };
+}
+
+function metroDetroitDiningDocument() {
+  const data = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "src/data/dining/metro-detroit.json"), "utf8"),
+  );
+  return {
+    ...data,
+    canonicalUrl: endpoints().metro_detroit_dining,
   };
 }
 
@@ -311,6 +322,11 @@ function llmsTxtDocument() {
       eps.yuga_signal_feed,
       "JSON Feed 1.1 of published Yuga Signal cards.",
     ),
+    mdLink(
+      "Metro Detroit Longevity Dining",
+      eps.metro_detroit_dining,
+      "Structured backend index of 16 verified Metro Detroit culinary longevity venues and dishes mapped across the 6 Yuga Signal states.",
+    ),
     "",
     "## Editorial desks",
     "",
@@ -404,5 +420,6 @@ writeJson(".well-known/x402.json", x402DiscoveryManifest());
 writeJson("api/yuga-signal/slate.json", yugaSignalSlateDocument());
 writeJson("api/spotlight/slate.json", spotlightSlateDocument());
 writeJson("api/dispatches/latest.json", dispatchesLatestDocument());
+writeJson("api/dining/metro-detroit.json", metroDetroitDiningDocument());
 
 console.log("Wrote machine-surface files into public/");
