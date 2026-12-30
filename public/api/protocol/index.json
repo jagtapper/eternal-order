@@ -1,0 +1,1238 @@
+{
+  "version": "2.0",
+  "status": "published",
+  "updatedAt": "2026-12-29",
+  "publisher": "Eternal Order",
+  "canonicalUrl": "https://eternalorder.org/api/protocol/index.json",
+  "rubricUrl": "https://eternalorder.org/api/protocol/rubric.json",
+  "pageUrl": "https://eternalorder.org/protocol",
+  "sourcePreview": "https://deploy-preview-6--eternal-order.netlify.app/protocol",
+  "protocolUrlTemplate": "https://eternalorder.org/protocol#{slug}",
+  "anchorStatus": "confirmed",
+  "anchorNote": "All eight anchors are confirmed built in site PR #6 (Dec 29) and go live when it merges. Each is also listed as anchorUrl in /protocol.json and /api/protocol.",
+  "disclaimer": "These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease. This is not medical advice. Talk to your clinician before starting any supplement.",
+  "products": [
+    {
+      "slug": "tulsi",
+      "name": "Tulsi",
+      "brandName": "Tulsi tablets",
+      "brand": "Banyan Botanicals",
+      "type": "ingestible",
+      "availability": "draft",
+      "reviewStatus": "NeedsFactCheck",
+      "reviewedAt": null,
+      "checkedAt": "2026-12-29",
+      "brandUrl": "https://www.banyanbotanicals.com/products/tulsi-tablets",
+      "keyIngredients": [
+        {
+          "name": "Tulsi (holy basil) aerials",
+          "scientificName": "Ocimum tenuiflorum",
+          "amount": "500 mg tablet",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/tulsi-tablets"
+        }
+      ],
+      "otherIngredients": [
+        "gum acacia"
+      ],
+      "label": {
+        "package": "90 count",
+        "servingSize": "Serving size: 2 tablets; each tablet is 500 mg. Servings per 90-count container: 45.",
+        "directions": "Take 1 to 2 tablets, once or twice daily, or as directed by your health practitioner.",
+        "allergens": "Brand says free of gluten, soy and dairy.",
+        "sourceUrl": "https://www.banyanbotanicals.com/products/tulsi-tablets"
+      },
+      "supportArea": {
+        "id": "calm_wellbeing",
+        "claim": "May support a healthy response to everyday stress.",
+        "sourceUrls": [
+          "https://pubmed.ncbi.nlm.nih.gov/36185698/"
+        ]
+      },
+      "evidence": {
+        "tier": "B",
+        "label": "Limited",
+        "appliesTo": "ingredient",
+        "summary": "Humans. A double-blind randomized trial in 100 adults experiencing stress gave a standardized holy basil extract (Holixer, 125 mg twice daily) or placebo for 8 weeks. Perceived stress and self-reported sleep scores improved more with the extract. The authors called for further research with better objective sleep measures. A 2017 systematic review of 24 human studies covered mixed outcomes. Banyan sells whole-herb tablets, not this extract.",
+        "citations": [
+          {
+            "title": "A randomized, double-blind, placebo-controlled trial investigating the effects of an Ocimum tenuiflorum (Holy Basil) extract (HolixerTM) on stress, mood, and sleep in adults experiencing stress.",
+            "publisher": "Frontiers in nutrition",
+            "date": "2022",
+            "pmid": "36185698",
+            "doi": "10.3389/fnut.2022.965130",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36185698/",
+            "accessedAt": "2026-12-29"
+          },
+          {
+            "title": "The Clinical Efficacy and Safety of Tulsi in Humans: A Systematic Review of the Literature.",
+            "publisher": "Evidence-based complementary and alternative medicine : eCAM",
+            "date": "2017",
+            "pmid": "28400848",
+            "doi": "10.1155/2017/9217567",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28400848/",
+            "accessedAt": "2026-12-29"
+          }
+        ]
+      },
+      "cautions": [
+        {
+          "text": "Do not use during pregnancy. Consult a health practitioner if breastfeeding, taking medications or managing a medical condition.",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/tulsi-tablets"
+        },
+        {
+          "text": "Avoid when trying to conceive. Animal studies found reproductive effects at large doses; human effects are unknown.",
+          "sourceUrl": "https://www.merckmanuals.com/professional/special-subjects/dietary-supplements/holy-basil"
+        },
+        {
+          "text": "May cause nausea or diarrhea. Safety beyond 8 weeks has not been studied.",
+          "sourceUrl": "https://www.merckmanuals.com/professional/special-subjects/dietary-supplements/holy-basil"
+        },
+        {
+          "text": "May lower thyroxine and may slow blood clotting, including around surgery.",
+          "sourceUrl": "https://www.merckmanuals.com/professional/special-subjects/dietary-supplements/holy-basil"
+        }
+      ],
+      "drugInteractions": {
+        "reviewStatus": "reviewed",
+        "interactions": [
+          {
+            "with": "Thyroid hormone medications",
+            "action": "exclude",
+            "sourceUrl": "https://www.merckmanuals.com/professional/special-subjects/dietary-supplements/holy-basil"
+          },
+          {
+            "with": "Antiplatelet or anticoagulant medications",
+            "action": "exclude",
+            "sourceUrl": "https://www.merckmanuals.com/professional/special-subjects/dietary-supplements/holy-basil"
+          },
+          {
+            "with": "Barbiturates",
+            "action": "exclude",
+            "sourceUrl": "https://www.merckmanuals.com/professional/special-subjects/dietary-supplements/holy-basil",
+            "note": "Based on animal data."
+          },
+          {
+            "with": "Medications that lower blood glucose",
+            "action": "exclude",
+            "sourceUrl": "https://www.merckmanuals.com/professional/special-subjects/dietary-supplements/holy-basil",
+            "note": "Precautionary exclusion because human studies describe lower blood glucose with tulsi. Merck does not list this as a confirmed interaction."
+          }
+        ],
+        "note": "Not exhaustive. No interaction list establishes that a product is safe."
+      },
+      "heavyMetalTesting": {
+        "status": "brand_reported",
+        "metals": [
+          "arsenic",
+          "cadmium",
+          "lead",
+          "mercury"
+        ],
+        "lab": null,
+        "reportUrl": null,
+        "testedAt": null,
+        "sourceUrl": "https://www.banyanbotanicals.com/pages/banyan-herbs-quality-control-and-testing",
+        "note": "Brand-wide statement: Banyan says independent third-party laboratories test its herbs and products for arsenic, cadmium, lead and mercury, and that its products meet ANSI 173 and AHPA guidelines. On December 29, 2026, Bhau accepted this general statement for Health matching. No batch certificates are published."
+      },
+      "conditionExclusions": [
+        "pregnancy",
+        "trying to conceive",
+        "breastfeeding",
+        "upcoming surgery",
+        "thyroid disorder"
+      ],
+      "affiliate": {
+        "status": "none",
+        "commissionVerified": false,
+        "disclosure": "On the current protocol preview, this item leads to the brand's own page. The protocol page says its plain brand links carry no commission.",
+        "sourceNote": "The protocol preview links directly to the brand with UTM parameters and says plain brand links carry no commission. Recheck at launch."
+      },
+      "unresolved": [],
+      "medicationCheckRequired": true,
+      "protocolUrl": "https://eternalorder.org/protocol#tulsi",
+      "protocolUrlStatus": "confirmed",
+      "startingPoints": [
+        "transition-reset",
+        "overloaded-noisy",
+        "split-attention"
+      ],
+      "matchingBasis": "editorial",
+      "matchingNote": "The protocol page groups this item under these starting points. None of the cited studies shows that this product changes the reader's measured trend.",
+      "requiredDisclosures": [
+        "Banyan says independent third-party laboratories test its products for heavy metals. Banyan does not publish batch certificates."
+      ]
+    },
+    {
+      "slug": "gotu-kola",
+      "name": "Gotu Kola",
+      "brandName": "Gotu Kola tablets",
+      "brand": "Banyan Botanicals",
+      "type": "ingestible",
+      "availability": "draft",
+      "reviewStatus": "NeedsFactCheck",
+      "reviewedAt": null,
+      "checkedAt": "2026-12-29",
+      "brandUrl": "https://www.banyanbotanicals.com/products/brahmi-gotu-kola-tablets",
+      "keyIngredients": [
+        {
+          "name": "Gotu Kola aerials",
+          "scientificName": "Centella asiatica",
+          "amount": "500 mg tablet",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/brahmi-gotu-kola-tablets"
+        }
+      ],
+      "otherIngredients": [
+        "gum acacia"
+      ],
+      "label": {
+        "package": "90 count",
+        "servingSize": "Serving size: 2 tablets; each tablet is 500 mg. Servings per 90-count container: 45.",
+        "directions": "Take 1 to 2 tablets, once or twice daily, or as directed by your health practitioner.",
+        "allergens": "Brand says free of gluten, soy and dairy.",
+        "sourceUrl": "https://www.banyanbotanicals.com/products/brahmi-gotu-kola-tablets"
+      },
+      "supportArea": {
+        "id": "clarity",
+        "claim": "Traditionally used to support mental clarity. Human evidence for a memory or thinking benefit is not strong.",
+        "sourceUrls": [
+          "https://pubmed.ncbi.nlm.nih.gov/28878245/"
+        ]
+      },
+      "evidence": {
+        "tier": "B",
+        "label": "Limited",
+        "appliesTo": "ingredient",
+        "summary": "Humans. A 2017 systematic review and meta-analysis found no significant difference from placebo in any cognitive domain. It reported some improvement in alertness and anger scores and noted variation among preparations. The studies were not shown to use this product. Wearables do not measure attention.",
+        "citations": [
+          {
+            "title": "Effects of Centella asiatica (L.) Urb. on cognitive function and mood related outcomes: A Systematic Review and Meta-analysis.",
+            "publisher": "Scientific reports",
+            "date": "2017",
+            "pmid": "28878245",
+            "doi": "10.1038/s41598-017-09823-9",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28878245/",
+            "accessedAt": "2026-12-29"
+          }
+        ]
+      },
+      "cautions": [
+        {
+          "text": "Consult a health practitioner before use if pregnant, breastfeeding, taking medications or managing a medical condition.",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/brahmi-gotu-kola-tablets"
+        },
+        {
+          "text": "Can cause skin rash or contact dermatitis. Liver toxicity has been reported.",
+          "sourceUrl": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/gotu-kola"
+        },
+        {
+          "text": "Three women developed liver injury and jaundice after taking Centella asiatica; the injury returned in one woman who took it again.",
+          "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/15801887/"
+        }
+      ],
+      "drugInteractions": {
+        "reviewStatus": "reviewed",
+        "interactions": [
+          {
+            "with": "Medications metabolized by CYP450 enzymes, including CYP1A2, CYP2C9, CYP2D6, CYP3A4 and CYP2C19",
+            "action": "exclude",
+            "sourceUrl": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/gotu-kola",
+            "note": "Laboratory findings; clinical relevance has not been determined. MSK lists these drugs under Do Not Take."
+          }
+        ],
+        "note": "Broad and not exhaustive. If the reader takes any medication and the catalog does not establish that it is outside this class, exclude this item."
+      },
+      "heavyMetalTesting": {
+        "status": "brand_reported",
+        "metals": [
+          "arsenic",
+          "cadmium",
+          "lead",
+          "mercury"
+        ],
+        "lab": null,
+        "reportUrl": null,
+        "testedAt": null,
+        "sourceUrl": "https://www.banyanbotanicals.com/pages/banyan-herbs-quality-control-and-testing",
+        "note": "Brand-wide statement: Banyan says independent third-party laboratories test its herbs and products for arsenic, cadmium, lead and mercury, and that its products meet ANSI 173 and AHPA guidelines. On December 29, 2026, Bhau accepted this general statement for Health matching. No batch certificates are published."
+      },
+      "conditionExclusions": [
+        "pregnancy",
+        "breastfeeding",
+        "liver disorder"
+      ],
+      "affiliate": {
+        "status": "physician_dispensary",
+        "commissionVerified": false,
+        "disclosure": "The protocol page may lead to Dr. Jagtap's physician-run dispensary, and the practice may earn money from purchases.",
+        "sourceNote": "The protocol preview links this item to Dr. Jagtap's dispensary and says such links may earn the practice a margin. Actual payout was not verified."
+      },
+      "unresolved": [
+        {
+          "item": "Confirm that the product sold through the protocol page is the same as the brand item recorded here (Banyan Botanicals Gotu Kola Tablets 90 ct). NeedsFactCheck.",
+          "status": "NeedsFactCheck",
+          "blocking": false
+        },
+        {
+          "item": "Safety during pregnancy and breastfeeding beyond the brand label. NeedsFactCheck.",
+          "status": "NeedsFactCheck",
+          "blocking": false
+        }
+      ],
+      "medicationCheckRequired": true,
+      "protocolUrl": "https://eternalorder.org/protocol#gotu-kola",
+      "protocolUrlStatus": "confirmed",
+      "startingPoints": [
+        "transition-reset",
+        "split-attention"
+      ],
+      "matchingBasis": "editorial",
+      "matchingNote": "The protocol page groups this item under these starting points. None of the cited studies shows that this product changes the reader's measured trend.",
+      "requiredDisclosures": [
+        "Banyan says independent third-party laboratories test its products for heavy metals. Banyan does not publish batch certificates."
+      ]
+    },
+    {
+      "slug": "ashwagandha",
+      "name": "Ashwagandha",
+      "brandName": "Ashwagandha tablets",
+      "brand": "Banyan Botanicals",
+      "type": "ingestible",
+      "availability": "draft",
+      "reviewStatus": "NeedsFactCheck",
+      "reviewedAt": null,
+      "checkedAt": "2026-12-29",
+      "brandUrl": "https://www.banyanbotanicals.com/products/ashwagandha-tablets-10",
+      "keyIngredients": [
+        {
+          "name": "Ashwagandha root",
+          "scientificName": "Withania somnifera",
+          "amount": "500 mg tablet",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/ashwagandha-tablets-10"
+        }
+      ],
+      "otherIngredients": [
+        "gum acacia"
+      ],
+      "label": {
+        "package": "90 count; also sold as 180 count",
+        "servingSize": "Serving size: 2 tablets; each tablet is 500 mg. Servings per 90-count container: 45.",
+        "directions": "Take 1 to 2 tablets, once or twice daily, or as directed by your health practitioner.",
+        "allergens": "Brand says free of gluten, soy and dairy.",
+        "sourceUrl": "https://www.banyanbotanicals.com/products/ashwagandha-tablets-10"
+      },
+      "supportArea": {
+        "id": "restful_sleep",
+        "claim": "May support restful sleep and a healthy response to everyday stress.",
+        "sourceUrls": [
+          "https://pubmed.ncbi.nlm.nih.gov/34559859/",
+          "https://www.nccih.nih.gov/health/ashwagandha"
+        ]
+      },
+      "evidence": {
+        "tier": "A",
+        "label": "RCT-supported for a modest effect",
+        "appliesTo": "ingredient",
+        "summary": "Humans. A 2021 meta-analysis of 5 randomized trials with 400 adults found a small but significant improvement in sleep with ashwagandha extract compared with placebo. Stress findings are less consistent: a 2025 meta-analysis found lower cortisol but no significant effect on perceived stress. Trials used extracts; Banyan uses whole root powder. Long-term safety is not established.",
+        "citations": [
+          {
+            "title": "Effect of Ashwagandha (Withania somnifera) extract on sleep: A systematic review and meta-analysis.",
+            "publisher": "PloS one",
+            "date": "2021",
+            "pmid": "34559859",
+            "doi": "10.1371/journal.pone.0257843",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34559859/",
+            "accessedAt": "2026-12-29"
+          },
+          {
+            "title": "Effects of Ashwagandha (Withania Somnifera) on stress and anxiety: A systematic review and meta-analysis.",
+            "publisher": "Explore (New York, N.Y.)",
+            "date": "2024",
+            "pmid": "39348746",
+            "doi": "10.1016/j.explore.2024.103062",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39348746/",
+            "accessedAt": "2026-12-29"
+          },
+          {
+            "title": "Dual impact of Ashwagandha: Significant cortisol reduction but no effects on perceived stress - A systematic review and meta-analysis.",
+            "publisher": "Nutrition and health",
+            "date": "2025",
+            "pmid": "40746175",
+            "doi": "10.1177/02601060251363647",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/40746175/",
+            "accessedAt": "2026-12-29"
+          }
+        ]
+      },
+      "cautions": [
+        {
+          "text": "Rare cases of liver injury have been linked to ashwagandha supplements. Stop use and contact a clinician if yellowing of the skin or eyes or other signs of liver problems appear.",
+          "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha"
+        },
+        {
+          "text": "A case series described liver injury with jaundice and itching associated with ashwagandha.",
+          "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/31991029/"
+        },
+        {
+          "text": "May cause drowsiness, stomach upset, diarrhea or vomiting. May be safe for short-term use up to 3 months; long-term safety is unknown.",
+          "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha"
+        },
+        {
+          "text": "Avoid during pregnancy and do not use while breastfeeding.",
+          "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha"
+        },
+        {
+          "text": "Not recommended before surgery or for people with autoimmune or thyroid disorders. People with hormone-sensitive prostate cancer should avoid it.",
+          "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha"
+        },
+        {
+          "text": "Ashwagandha may increase testosterone levels.",
+          "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha"
+        }
+      ],
+      "drugInteractions": {
+        "reviewStatus": "reviewed",
+        "interactions": [
+          {
+            "with": "Thyroid hormone medications",
+            "action": "exclude",
+            "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha"
+          },
+          {
+            "with": "Sedatives",
+            "action": "exclude",
+            "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha"
+          },
+          {
+            "with": "Immunosuppressants",
+            "action": "exclude",
+            "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha"
+          },
+          {
+            "with": "Medications for diabetes or high blood pressure",
+            "action": "exclude",
+            "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha"
+          },
+          {
+            "with": "Anti-seizure medications (anticonvulsants)",
+            "action": "exclude",
+            "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha"
+          }
+        ],
+        "note": "Not exhaustive."
+      },
+      "heavyMetalTesting": {
+        "status": "brand_reported",
+        "metals": [
+          "arsenic",
+          "cadmium",
+          "lead",
+          "mercury"
+        ],
+        "lab": null,
+        "reportUrl": null,
+        "testedAt": null,
+        "sourceUrl": "https://www.banyanbotanicals.com/pages/banyan-herbs-quality-control-and-testing",
+        "note": "Brand-wide statement: Banyan says independent third-party laboratories test its herbs and products for arsenic, cadmium, lead and mercury, and that its products meet ANSI 173 and AHPA guidelines. On December 29, 2026, Bhau accepted this general statement for Health matching. No batch certificates are published."
+      },
+      "conditionExclusions": [
+        "pregnancy",
+        "breastfeeding",
+        "upcoming surgery",
+        "autoimmune disorder",
+        "thyroid disorder",
+        "hormone-sensitive prostate cancer",
+        "liver disorder"
+      ],
+      "affiliate": {
+        "status": "physician_dispensary",
+        "commissionVerified": false,
+        "disclosure": "The protocol page may lead to Dr. Jagtap's physician-run dispensary, and the practice may earn money from purchases.",
+        "sourceNote": "The protocol preview links this item to Dr. Jagtap's dispensary and says such links may earn the practice a margin. Actual payout was not verified."
+      },
+      "unresolved": [
+        {
+          "item": "Confirm that the product sold through the protocol page is the same as the brand item recorded here (Banyan Ashwagandha Tablets 90 ct). NeedsFactCheck.",
+          "status": "NeedsFactCheck",
+          "blocking": false
+        }
+      ],
+      "medicationCheckRequired": true,
+      "protocolUrl": "https://eternalorder.org/protocol#ashwagandha",
+      "protocolUrlStatus": "confirmed",
+      "startingPoints": [
+        "high-output",
+        "building-discipline"
+      ],
+      "matchingBasis": "editorial",
+      "matchingNote": "The protocol page groups this item under these starting points. None of the cited studies shows that this product changes the reader's measured trend.",
+      "requiredDisclosures": [
+        "Banyan says independent third-party laboratories test its products for heavy metals. Banyan does not publish batch certificates."
+      ]
+    },
+    {
+      "slug": "shilajit-resin",
+      "name": "Shilajit resin",
+      "brandName": "Shilajit Resin",
+      "brand": "Trace Minerals Research",
+      "type": "ingestible",
+      "availability": "draft",
+      "reviewStatus": "NeedsFactCheck",
+      "reviewedAt": null,
+      "checkedAt": "2026-12-29",
+      "brandUrl": "https://www.traceminerals.com/products/shilajit-resin",
+      "keyIngredients": [
+        {
+          "name": "Shilajit resin",
+          "amount": "450 mg per 500 mg serving",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0596/4002/1174/files/2024-08_SHR01_ShilajitLabelSF_d6a5d083-6b49-409d-9ee2-e13480726b26.png",
+          "note": "Contains 338 mg fulvic acid per serving."
+        },
+        {
+          "name": "ConcenTrace Trace Minerals",
+          "amount": "50 mg per 500 mg serving",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0596/4002/1174/files/2024-08_SHR01_ShilajitLabelSF_d6a5d083-6b49-409d-9ee2-e13480726b26.png"
+        }
+      ],
+      "otherIngredients": [],
+      "label": {
+        "package": "1.06 oz (30 g), about 60 servings",
+        "servingSize": "500 mg (0.01 oz; a pea-sized ball)",
+        "directions": "Take a pea-sized quantity (500 mg) daily with the provided spoon. Mix with lukewarm water, tea or milk. This is the only serving to describe; do not use the traditional rice-grain measure mentioned on the protocol page.",
+        "allergens": "Brand says no known allergens.",
+        "sourceUrl": "https://www.traceminerals.com/products/shilajit-resin"
+      },
+      "supportArea": {
+        "id": "physical_stamina",
+        "claim": "Traditionally used to support physical stamina.",
+        "sourceUrls": [
+          "https://pubmed.ncbi.nlm.nih.gov/30728074/"
+        ]
+      },
+      "evidence": {
+        "tier": "B",
+        "label": "Limited",
+        "appliesTo": "ingredient",
+        "summary": "Humans. An 8-week randomized trial in 63 recreationally active young men compared a purified shilajit extract (PrimaVie, 250 mg or 500 mg daily) with placebo. Only the stronger half of participants taking 500 mg retained more strength after a fatiguing exercise test. A 2014 review found relatively few well-controlled human studies. Trace Minerals resin has a different composition.",
+        "citations": [
+          {
+            "title": "The effects of Shilajit supplementation on fatigue-induced decreases in muscular strength and serum hydroxyproline levels.",
+            "publisher": "Journal of the International Society of Sports Nutrition",
+            "date": "2019",
+            "pmid": "30728074",
+            "doi": "10.1186/s12970-019-0270-2",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30728074/",
+            "accessedAt": "2026-12-29"
+          },
+          {
+            "title": "Safety and efficacy of shilajit (mumie, moomiyo).",
+            "publisher": "Phytotherapy research : PTR",
+            "date": "2014",
+            "pmid": "23733436",
+            "doi": "10.1002/ptr.5018",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23733436/",
+            "accessedAt": "2026-12-29"
+          }
+        ]
+      },
+      "cautions": [
+        {
+          "text": "Some Ayurvedic preparations contain lead, mercury or arsenic in amounts that can be toxic.",
+          "sourceUrl": "https://www.nccih.nih.gov/health/ayurvedic-medicine-in-depth"
+        },
+        {
+          "text": "Shilajit composition varies by source and includes heavy metals. Standardization and testing matter.",
+          "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/38133965/"
+        },
+        {
+          "text": "A 2025 laboratory analysis detected thallium in natural shilajit and shilajit supplements and called for regular monitoring. It did not establish anything about this specific brand.",
+          "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/39827344/"
+        },
+        {
+          "text": "May cause mild digestive discomfort, according to the brand.",
+          "sourceUrl": "https://www.traceminerals.com/products/shilajit-resin"
+        },
+        {
+          "text": "A randomized trial found that purified shilajit increased testosterone and DHEAS in healthy middle-aged men.",
+          "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/26395129/"
+        }
+      ],
+      "drugInteractions": {
+        "reviewStatus": "NeedsFactCheck",
+        "interactions": [
+          {
+            "with": "Hormone treatments, including testosterone",
+            "action": "exclude",
+            "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/26395129/",
+            "note": "Precautionary editorial exclusion based on a trial showing changes in testosterone and DHEAS; a direct interaction was not established."
+          },
+          {
+            "with": "Any other medication or mineral supplement, until a clinician or pharmacist reviews it",
+            "action": "exclude",
+            "sourceUrl": "https://www.nccih.nih.gov/health/tips/tips-how-herbs-can-interact-with-medicines",
+            "note": "Precautionary editorial exclusion. No reliable product-specific interaction review was found."
+          }
+        ],
+        "note": "Specific drug interactions were not verified. Do not suggest shilajit to a reader who reports any medication or other supplement."
+      },
+      "heavyMetalTesting": {
+        "status": "unknown",
+        "metals": [],
+        "lab": null,
+        "reportUrl": null,
+        "testedAt": null,
+        "sourceUrl": "https://www.traceminerals.com/products/shilajit-resin",
+        "note": "No statement about third-party or heavy-metal testing was found on the brand product page, its label image, or the brand science and FAQ pages that were opened. NeedsFactCheck."
+      },
+      "conditionExclusions": [
+        "hormone-sensitive prostate cancer"
+      ],
+      "affiliate": {
+        "status": "physician_dispensary",
+        "commissionVerified": false,
+        "disclosure": "The protocol page may lead to Dr. Jagtap's physician-run dispensary, and the practice may earn money from purchases.",
+        "sourceNote": "The protocol preview links this item to Dr. Jagtap's dispensary and says such links may earn the practice a margin. Actual payout was not verified."
+      },
+      "unresolved": [
+        {
+          "item": "Product-specific heavy-metal and third-party testing, including thallium. NeedsFactCheck. Accepted by Bhau on December 29, 2026 for Health matching with disclosure to readers.",
+          "status": "NeedsFactCheck",
+          "blocking": false
+        },
+        {
+          "item": "Drug interactions, pregnancy, breastfeeding and other contraindications. NeedsFactCheck. Accepted by Bhau on December 29, 2026 for Health matching with disclosure to readers.",
+          "status": "NeedsFactCheck",
+          "blocking": false
+        },
+        {
+          "item": "Confirm that the product sold through the protocol page is the same as the brand item recorded here (Trace Minerals Research Shilajit Resin 30 g). NeedsFactCheck.",
+          "status": "NeedsFactCheck",
+          "blocking": false
+        }
+      ],
+      "medicationCheckRequired": true,
+      "protocolUrl": "https://eternalorder.org/protocol#shilajit-resin",
+      "protocolUrlStatus": "confirmed",
+      "startingPoints": [
+        "high-output",
+        "split-attention",
+        "steady-maintenance"
+      ],
+      "matchingBasis": "editorial",
+      "matchingNote": "The protocol page groups this item under these starting points. None of the cited studies shows that this product changes the reader's measured trend.",
+      "requiredDisclosures": [
+        "No third-party heavy-metal testing statement was found for this product, and its drug interactions aren't well documented, so check with your clinician before using it."
+      ]
+    },
+    {
+      "slug": "chyawanprash",
+      "name": "Amalaki / Chyawanprash",
+      "brandName": "Chyavanprash",
+      "brand": "Banyan Botanicals",
+      "type": "ingestible",
+      "availability": "draft",
+      "reviewStatus": "NeedsFactCheck",
+      "reviewedAt": null,
+      "checkedAt": "2026-12-29",
+      "brandUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7",
+      "keyIngredients": [
+        {
+          "name": "Jaggery (cane sugar)",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Honey",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Ghee (clarified butter)",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Amla (Amalaki) fruit",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Cardamom seed",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Pippali (Long Pepper) fruit",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Ashwagandha root",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Malabar Nut Tree leaf (Vasaka)",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Haritaki fruit",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Punarnava (Boerhavia) root",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Gokshura (Tribulus) fruit",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Yellow-fruit Nightshade aerials (Kantakari)",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Tinospora stem (Guduchi)",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Kudzu root (Vidari Kanda)",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Cyperus root (Musta)",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Bilva (Bael Tree) fruit",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "name": "Shatavari root",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        }
+      ],
+      "otherIngredients": [],
+      "label": {
+        "package": "8.6 oz, 16.9 oz, or 8.6 oz 2 pack",
+        "servingSize": "The brand lists no separate Supplement Facts serving size. Its directions give 1 to 2 teaspoons once or twice daily. Amounts of individual ingredients are not stated.",
+        "directions": "Take 1 to 2 teaspoons, once or twice daily, or as directed by your health practitioner.",
+        "allergens": "Contains milk (ghee). Contains honey and jaggery.",
+        "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+      },
+      "supportArea": {
+        "id": "daily_nourishment",
+        "claim": "A traditional rasayana preparation, which the protocol page describes as support for constitutional reserve.",
+        "sourceUrls": [
+          "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        ]
+      },
+      "evidence": {
+        "tier": "B",
+        "label": "Limited",
+        "appliesTo": "similar formulations and one ingredient",
+        "summary": "Humans. A 2001 randomized study in 10 healthy young men compared Chyawanprash with vitamin C. Glucose and lipid measures changed at 8 weeks but were no longer significantly different from baseline at 16 weeks. A 2024 systematic review of a different, disease-related use found no statistically significant benefit and high bias. A separate meta-analysis of 5 randomized trials of amla found changes in metabolic markers; that was amla alone. None of these establishes an effect on energy, recovery or longevity, or tests the Banyan product.",
+        "citations": [
+          {
+            "title": "Effect of Chyawanprash and vitamin C on glucose tolerance and lipoprotein profile.",
+            "publisher": "Peer-reviewed journal; bibliographic details at the linked PubMed record",
+            "date": "2001",
+            "pmid": "11211574",
+            "doi": null,
+            "url": "https://pubmed.ncbi.nlm.nih.gov/11211574/",
+            "accessedAt": "2026-12-29"
+          },
+          {
+            "title": "Safety and Efficacy of Chyawanprash as a Prophylaxis Treatment for COVID-19: A Systematic Review and Meta-Analysis of Randomized Control Trials.",
+            "publisher": "Cureus",
+            "date": "2024",
+            "pmid": "39544586",
+            "doi": "10.7759/cureus.71532",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39544586/",
+            "accessedAt": "2026-12-29"
+          },
+          {
+            "title": "The impact of Emblica Officinalis (Amla) on lipid profile, glucose, and C-reactive protein: A systematic review and meta-analysis of randomized controlled trials.",
+            "publisher": "Diabetes & metabolic syndrome",
+            "date": "2023",
+            "pmid": "36934568",
+            "doi": "10.1016/j.dsx.2023.102729",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/36934568/",
+            "accessedAt": "2026-12-29"
+          }
+        ]
+      },
+      "cautions": [
+        {
+          "text": "Not to be used during pregnancy. Consult a health practitioner if breastfeeding, taking medications or managing a medical condition.",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "text": "Contains milk. Contains jaggery (cane sugar) and honey.",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/chyavanprash-7"
+        },
+        {
+          "text": "Contains ashwagandha root. Apply all ashwagandha cautions, including rare liver injury, thyroid effects and pregnancy warnings, as a precaution. The amount in this jam is not stated.",
+          "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha"
+        },
+        {
+          "text": "Contains Tinospora stem (Guduchi). Liver injury has been associated with Tinospora cordifolia supplements; this does not establish that this formulation caused liver injury.",
+          "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/35037744/"
+        },
+        {
+          "text": "Amla changed blood glucose in human trials. People using glucose-lowering medication should check with a clinician.",
+          "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/36934568/"
+        }
+      ],
+      "drugInteractions": {
+        "reviewStatus": "reviewed_with_gaps",
+        "interactions": [
+          {
+            "with": "Thyroid hormone medications",
+            "action": "exclude",
+            "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha",
+            "note": "Precautionary: this product contains ashwagandha root."
+          },
+          {
+            "with": "Sedatives",
+            "action": "exclude",
+            "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha",
+            "note": "Precautionary: this product contains ashwagandha root."
+          },
+          {
+            "with": "Immunosuppressants",
+            "action": "exclude",
+            "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha",
+            "note": "Precautionary: this product contains ashwagandha root."
+          },
+          {
+            "with": "Medications for diabetes or high blood pressure",
+            "action": "exclude",
+            "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha",
+            "note": "Precautionary: this product contains ashwagandha root."
+          },
+          {
+            "with": "Anti-seizure medications (anticonvulsants)",
+            "action": "exclude",
+            "sourceUrl": "https://www.nccih.nih.gov/health/ashwagandha",
+            "note": "Precautionary: this product contains ashwagandha root."
+          },
+          {
+            "with": "Medications that lower blood glucose",
+            "action": "exclude",
+            "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/36934568/",
+            "note": "Precautionary exclusion based on human studies of amla and the product's sugar content."
+          }
+        ],
+        "note": "Contains ashwagandha. Always apply the full ashwagandha medication check, interactions and cautions before suggesting Chyawanprash, and never pair Chyawanprash with ashwagandha. Interactions for every other herb in this 17-ingredient formula were not individually verified."
+      },
+      "heavyMetalTesting": {
+        "status": "brand_reported",
+        "metals": [
+          "arsenic",
+          "cadmium",
+          "lead",
+          "mercury"
+        ],
+        "lab": null,
+        "reportUrl": null,
+        "testedAt": null,
+        "sourceUrl": "https://www.banyanbotanicals.com/pages/banyan-herbs-quality-control-and-testing",
+        "note": "Brand-wide statement: Banyan says independent third-party laboratories test its herbs and products for arsenic, cadmium, lead and mercury, and that its products meet ANSI 173 and AHPA guidelines. On December 29, 2026, Bhau accepted this general statement for Health matching. No batch certificates are published."
+      },
+      "conditionExclusions": [
+        "pregnancy",
+        "breastfeeding",
+        "upcoming surgery",
+        "autoimmune disorder",
+        "thyroid disorder",
+        "hormone-sensitive prostate cancer",
+        "liver disorder",
+        "milk allergy",
+        "diabetes or monitoring sugar intake"
+      ],
+      "affiliate": {
+        "status": "none",
+        "commissionVerified": false,
+        "disclosure": "On the current protocol preview, this item leads to the brand's own page. The protocol page says its plain brand links carry no commission.",
+        "sourceNote": "The protocol preview links directly to the brand with UTM parameters and says plain brand links carry no commission. Recheck at launch."
+      },
+      "unresolved": [
+        {
+          "item": "Interactions and cautions for the remaining herbs in the formula, and the amount of each ingredient. NeedsFactCheck.",
+          "status": "NeedsFactCheck",
+          "blocking": false
+        }
+      ],
+      "medicationCheckRequired": true,
+      "protocolUrl": "https://eternalorder.org/protocol#chyawanprash",
+      "protocolUrlStatus": "confirmed",
+      "startingPoints": [
+        "high-output",
+        "building-discipline",
+        "steady-maintenance"
+      ],
+      "matchingBasis": "editorial",
+      "matchingNote": "The protocol page groups this item under these starting points. None of the cited studies shows that this product changes the reader's measured trend.",
+      "requiredDisclosures": [
+        "Banyan says independent third-party laboratories test its products for heavy metals. Banyan does not publish batch certificates."
+      ]
+    },
+    {
+      "slug": "triphala",
+      "name": "Triphala",
+      "brandName": "Triphala tablets",
+      "brand": "Banyan Botanicals",
+      "type": "ingestible",
+      "availability": "draft",
+      "reviewStatus": "NeedsFactCheck",
+      "reviewedAt": null,
+      "checkedAt": "2026-12-29",
+      "brandUrl": "https://www.banyanbotanicals.com/products/triphala-tablets-11",
+      "keyIngredients": [
+        {
+          "name": "Amla fruit",
+          "scientificName": "Phyllanthus emblica",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/triphala-tablets-11"
+        },
+        {
+          "name": "Bibhitaki fruit",
+          "scientificName": "Terminalia bellirica",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/triphala-tablets-11"
+        },
+        {
+          "name": "Haritaki fruit",
+          "scientificName": "Terminalia chebula",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/triphala-tablets-11"
+        }
+      ],
+      "otherIngredients": [
+        "gum acacia"
+      ],
+      "label": {
+        "package": "90 count; also sold as 180 count",
+        "servingSize": "Serving size: 2 tablets; each tablet is 500 mg. Servings per 90-count container: 45. Individual fruit amounts are not stated.",
+        "directions": "The brand says: take 1 to 2 Triphala tablets daily, on an empty stomach at bedtime or upon waking, or as directed by your health practitioner.",
+        "allergens": "Brand says free of gluten, soy and dairy.",
+        "sourceUrl": "https://www.banyanbotanicals.com/products/triphala-tablets-11"
+      },
+      "supportArea": {
+        "id": "digestive_regularity",
+        "claim": "Traditionally used to support regular digestion.",
+        "sourceUrls": [
+          "https://pubmed.ncbi.nlm.nih.gov/28696777/"
+        ]
+      },
+      "evidence": {
+        "tier": "B",
+        "label": "Limited",
+        "appliesTo": "ingredient combination",
+        "summary": "Humans. A 4-week double-blind randomized placebo-controlled pilot trial randomized 31 healthy adults to triphala, another herb or placebo. It measured gut bacteria, found highly individual responses and no uniform change, and did not establish a benefit for bowel regularity. MSK describes the human studies of triphala as limited.",
+        "citations": [
+          {
+            "title": "Modulatory Effects of Triphala and Manjistha Dietary Supplementation on Human Gut Microbiota: A Double-Blind, Randomized, Placebo-Controlled Pilot Study.",
+            "publisher": "Journal of alternative and complementary medicine (New York, N.Y.)",
+            "date": "2020",
+            "pmid": "32955913",
+            "doi": "10.1089/acm.2020.0148",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/32955913/",
+            "accessedAt": "2026-12-29"
+          },
+          {
+            "title": "Therapeutic Uses of Triphala in Ayurvedic Medicine.",
+            "publisher": "Journal of alternative and complementary medicine (New York, N.Y.)",
+            "date": "2017",
+            "pmid": "28696777",
+            "doi": "10.1089/acm.2017.0083",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28696777/",
+            "accessedAt": "2026-12-29"
+          }
+        ]
+      },
+      "cautions": [
+        {
+          "text": "Has a laxative effect. Avoid with other laxatives or when the reader has ongoing diarrhea, as a precaution.",
+          "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/28696777/"
+        },
+        {
+          "text": "Gastrointestinal side effects are reported as rare by MSK.",
+          "sourceUrl": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/triphala"
+        },
+        {
+          "text": "Consult a health practitioner before use if pregnant, breastfeeding, taking medications or managing a medical condition.",
+          "sourceUrl": "https://www.banyanbotanicals.com/products/triphala-tablets-11"
+        }
+      ],
+      "drugInteractions": {
+        "reviewStatus": "reviewed",
+        "interactions": [
+          {
+            "with": "Medications metabolized by CYP3A4 or CYP2D6",
+            "action": "exclude",
+            "sourceUrl": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/triphala",
+            "note": "May increase the risk of side effects from these drugs."
+          },
+          {
+            "with": "Other laxatives",
+            "action": "exclude",
+            "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/28696777/",
+            "note": "Precautionary editorial exclusion based on triphala's laxative action."
+          },
+          {
+            "with": "Medications that lower blood glucose",
+            "action": "exclude",
+            "sourceUrl": "https://www.mskcc.org/cancer-care/integrative-medicine/herbs/triphala",
+            "note": "Precautionary editorial exclusion because MSK reports preliminary data on blood sugar."
+          }
+        ],
+        "note": "Not exhaustive. If the reader takes any medication and the catalog does not establish that it is outside the CYP classes, exclude this item."
+      },
+      "heavyMetalTesting": {
+        "status": "brand_reported",
+        "metals": [
+          "arsenic",
+          "cadmium",
+          "lead",
+          "mercury"
+        ],
+        "lab": null,
+        "reportUrl": null,
+        "testedAt": null,
+        "sourceUrl": "https://www.banyanbotanicals.com/pages/banyan-herbs-quality-control-and-testing",
+        "note": "Brand-wide statement: Banyan says independent third-party laboratories test its herbs and products for arsenic, cadmium, lead and mercury, and that its products meet ANSI 173 and AHPA guidelines. On December 29, 2026, Bhau accepted this general statement for Health matching. No batch certificates are published."
+      },
+      "conditionExclusions": [
+        "pregnancy",
+        "breastfeeding",
+        "ongoing diarrhea"
+      ],
+      "affiliate": {
+        "status": "physician_dispensary",
+        "commissionVerified": false,
+        "disclosure": "The protocol page may lead to Dr. Jagtap's physician-run dispensary, and the practice may earn money from purchases.",
+        "sourceNote": "The protocol preview links this item to Dr. Jagtap's dispensary and says such links may earn the practice a margin. Actual payout was not verified."
+      },
+      "unresolved": [
+        {
+          "item": "Confirm that the product sold through the protocol page is the same as the brand item recorded here (Banyan Organic Triphala Tablets 90 ct). NeedsFactCheck.",
+          "status": "NeedsFactCheck",
+          "blocking": false
+        },
+        {
+          "item": "No randomized trial or systematic review establishing oral triphala as effective for bowel regularity was verified. NeedsFactCheck.",
+          "status": "NeedsFactCheck",
+          "blocking": false
+        }
+      ],
+      "medicationCheckRequired": true,
+      "protocolUrl": "https://eternalorder.org/protocol#triphala",
+      "protocolUrlStatus": "confirmed",
+      "startingPoints": [
+        "overloaded-noisy",
+        "building-discipline",
+        "steady-maintenance"
+      ],
+      "matchingBasis": "editorial",
+      "matchingNote": "The protocol page groups this item under these starting points. None of the cited studies shows that this product changes the reader's measured trend.",
+      "requiredDisclosures": [
+        "Banyan says independent third-party laboratories test its products for heavy metals. Banyan does not publish batch certificates."
+      ]
+    },
+    {
+      "slug": "copper-tongue-scraper",
+      "name": "Copper tongue scraper",
+      "brandName": "PAAVANI Ayurveda Copper Tongue Cleaner",
+      "brand": "PAAVANI Ayurveda",
+      "type": "tool",
+      "availability": "draft",
+      "reviewStatus": "NeedsFactCheck",
+      "reviewedAt": null,
+      "checkedAt": "2026-12-29",
+      "brandUrl": "https://paavaniayurveda.com/products/copper-tongue-cleaner",
+      "keyIngredients": [
+        {
+          "name": "Copper",
+          "sourceUrl": "https://paavaniayurveda.com/products/copper-tongue-cleaner",
+          "note": "Material, not an ingredient. Brand page states 100% Pure Copper, Handcrafted in India."
+        }
+      ],
+      "otherIngredients": [],
+      "label": {
+        "package": "1 tongue cleaner, 100% pure copper, handcrafted (per brand page); $15",
+        "servingSize": "Not ingested.",
+        "directions": "Scrape the tongue gently from back to front on waking, rinse; not ingested",
+        "allergens": "Copper.",
+        "sourceUrl": "https://paavaniayurveda.com/products/copper-tongue-cleaner"
+      },
+      "supportArea": {
+        "id": "oral_routine",
+        "claim": "Supports a daily oral hygiene routine alongside brushing and flossing.",
+        "sourceUrls": [
+          "https://pubmed.ncbi.nlm.nih.gov/20961381/"
+        ]
+      },
+      "evidence": {
+        "tier": "B",
+        "label": "Limited",
+        "appliesTo": "practice of tongue cleaning",
+        "summary": "Humans. A 2010 systematic review of 5 studies, including 3 randomized trials, found that mechanical tongue cleaning in addition to toothbrushing could reduce breath odor and tongue coating. A 2019 Cochrane review rated the evidence for managing bad breath as low to very low certainty. Neither was identified as testing the replacement copper scraper, and neither supports a claim about digestion.",
+        "citations": [
+          {
+            "title": "Effectiveness of mechanical tongue cleaning on breath odour and tongue coating: a systematic review.",
+            "publisher": "International journal of dental hygiene",
+            "date": "2010",
+            "pmid": "20961381",
+            "doi": "10.1111/j.1601-5037.2010.00479.x",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20961381/",
+            "accessedAt": "2026-12-29"
+          },
+          {
+            "title": "Interventions for managing halitosis.",
+            "publisher": "The Cochrane database of systematic reviews",
+            "date": "2019",
+            "pmid": "31825092",
+            "doi": "10.1002/14651858.CD012213.pub2",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/31825092/",
+            "accessedAt": "2026-12-29"
+          }
+        ]
+      },
+      "cautions": [
+        {
+          "text": "Contains copper. Copper can cause contact allergy. Avoid if allergic to copper, and stop if your tongue becomes irritated.",
+          "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11712031/"
+        },
+        {
+          "text": "Follow the directions supplied with the scraper.",
+          "sourceUrl": "https://paavaniayurveda.com/products/copper-tongue-cleaner"
+        }
+      ],
+      "drugInteractions": {
+        "reviewStatus": "not_applicable",
+        "interactions": [],
+        "note": "External oral hygiene tool. No drug interaction source was identified; this is not a guarantee."
+      },
+      "heavyMetalTesting": {
+        "status": "not_applicable",
+        "metals": [],
+        "lab": null,
+        "reportUrl": null,
+        "testedAt": null,
+        "sourceUrl": null,
+        "note": "Non-ingested tool. No testing needed beyond material claim on the brand page."
+      },
+      "conditionExclusions": [
+        "copper allergy"
+      ],
+      "affiliate": {
+        "status": "unknown",
+        "commissionVerified": false,
+        "disclosure": "The product link on the protocol page is being updated. Eternal Order or Dr. Jagtap's practice may earn money from purchases on that page.",
+        "sourceNote": "Plain brand link on /protocol, no commission (confirmed by Eternal Order Chief of Staff, Dec 29)."
+      },
+      "unresolved": [
+        {
+          "item": "Fill in the replacement copper scraper's brand, URL, product directions and affiliate status once the site confirms them. The anchor #copper-tongue-scraper is unchanged, so this does not prevent matching.",
+          "status": "NeedsFactCheck",
+          "blocking": false
+        }
+      ],
+      "medicationCheckRequired": false,
+      "protocolUrl": "https://eternalorder.org/protocol#copper-tongue-scraper",
+      "protocolUrlStatus": "confirmed",
+      "startingPoints": [
+        "transition-reset",
+        "steady-maintenance"
+      ],
+      "matchingBasis": "editorial",
+      "matchingNote": "The protocol page groups this item under these starting points. None of the cited studies shows that this product changes the reader's measured trend."
+    },
+    {
+      "slug": "kansa-wand",
+      "name": "Kansa wand",
+      "brandName": "Kansa Massage Wand by Shankara",
+      "brand": "Sri Sri Tattva",
+      "type": "tool",
+      "availability": "draft",
+      "reviewStatus": "NeedsFactCheck",
+      "reviewedAt": null,
+      "checkedAt": "2026-12-29",
+      "brandUrl": "https://www.srisritattva.com/products/kansa-massage-wand-by-shankara",
+      "keyIngredients": [
+        {
+          "name": "Kansa metal alloy, mostly copper with tin, zinc and a few other trace metals",
+          "sourceUrl": "https://www.srisritattva.com/products/kansa-massage-wand-by-shankara",
+          "note": "Material, not an ingredient. Exact composition is not stated."
+        }
+      ],
+      "otherIngredients": [],
+      "label": {
+        "package": "Single tool",
+        "servingSize": "Not ingested.",
+        "directions": "Brand: apply Kumkumadi Oil to cleansed skin and massage the forehead, nose, cheeks, jawline and neck. The protocol page also describes a few slow passes on the soles or the face.",
+        "allergens": "Contains copper and other metals. Exact trace metals are not stated.",
+        "sourceUrl": "https://www.srisritattva.com/products/kansa-massage-wand-by-shankara"
+      },
+      "supportArea": {
+        "id": "massage_routine",
+        "claim": "A traditional tool for a gentle self-massage routine.",
+        "sourceUrls": [
+          "https://www.srisritattva.com/products/kansa-massage-wand-by-shankara"
+        ]
+      },
+      "evidence": {
+        "tier": "D",
+        "label": "Traditional use only",
+        "appliesTo": "traditional practice",
+        "summary": "The brand and the protocol page describe traditional massage use. No human randomized trial or systematic review of a kansa wand was found in the PubMed searches performed. Do not repeat the brand's claims about toxins, circulation or other effects.",
+        "citations": []
+      },
+      "cautions": [
+        {
+          "text": "For external use on skin with oil, as described by the brand.",
+          "sourceUrl": "https://www.srisritattva.com/products/kansa-massage-wand-by-shankara"
+        },
+        {
+          "text": "Contains copper. Copper can cause contact allergy. Avoid if allergic to copper or other metals, and stop if skin becomes irritated.",
+          "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11712031/"
+        }
+      ],
+      "drugInteractions": {
+        "reviewStatus": "not_applicable",
+        "interactions": [],
+        "note": "External tool. No drug interaction source was identified; this is not a guarantee."
+      },
+      "heavyMetalTesting": {
+        "status": "not_applicable",
+        "metals": [],
+        "lab": null,
+        "reportUrl": null,
+        "testedAt": null,
+        "sourceUrl": "https://www.srisritattva.com/products/kansa-massage-wand-by-shankara",
+        "note": "Non-ingested tool. No third-party or heavy-metal testing statement was found on the brand product page. The brand does not list the exact trace metals."
+      },
+      "conditionExclusions": [
+        "copper or metal allergy"
+      ],
+      "affiliate": {
+        "status": "none",
+        "commissionVerified": false,
+        "disclosure": "On the current protocol preview, this item leads to the brand's own page. The protocol page says its plain brand links carry no commission.",
+        "sourceNote": "The protocol preview links directly to the brand with UTM parameters and says plain brand links carry no commission. Recheck at launch."
+      },
+      "unresolved": [
+        {
+          "item": "Exact composition of the trace metals and any testing of the alloy. NeedsFactCheck.",
+          "status": "NeedsFactCheck",
+          "blocking": false
+        },
+        {
+          "item": "Brand vendor field reads Shankara Naturals India; the product is sold on Sri Sri Tattva's site. NeedsFactCheck.",
+          "status": "NeedsFactCheck",
+          "blocking": false
+        }
+      ],
+      "medicationCheckRequired": false,
+      "protocolUrl": "https://eternalorder.org/protocol#kansa-wand",
+      "protocolUrlStatus": "confirmed",
+      "startingPoints": [
+        "overloaded-noisy"
+      ],
+      "matchingBasis": "editorial",
+      "matchingNote": "The protocol page groups this item under these starting points. None of the cited studies shows that this product changes the reader's measured trend."
+    }
+  ],
+  "pageHeading": "Strengthen the vessel for the long arc ahead"
+}

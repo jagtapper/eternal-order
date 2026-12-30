@@ -47,5 +47,9 @@ next-env.d.ts
 # generated machine-surface files (written by scripts/write-machine-surface.mjs)
 /public/llms.txt
 /public/.well-known/
-/public/api/
+/public/api/*
+!/public/api/protocol/
+/public/api/protocol/*
+!/public/api/protocol/index.json
+!/public/api/protocol/rubric.json
 /public/protocol.json
