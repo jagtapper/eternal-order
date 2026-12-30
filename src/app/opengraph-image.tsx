@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { BRAND_MARK_GOLD, BRAND_MARK_INK } from "@/lib/brandMark";
 import { site } from "@/lib/site";
 
 export const size = { width: 1200, height: 630 };
@@ -15,7 +16,7 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-end",
-          background: "#0d0b0a",
+          background: BRAND_MARK_INK,
           padding: 72,
         }}
       >
@@ -24,10 +25,10 @@ export default function OpenGraphImage() {
             position: "absolute",
             top: 64,
             left: 72,
-            width: 88,
-            height: 88,
-            borderRadius: 999,
-            border: "3px solid #d98b45",
+            width: 120,
+            height: 120,
+            borderRadius: 28,
+            background: BRAND_MARK_INK,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -35,20 +36,32 @@ export default function OpenGraphImage() {
         >
           <div
             style={{
-              width: 16,
-              height: 16,
+              width: 84,
+              height: 84,
               borderRadius: 999,
-              background: "#d98b45",
+              border: `8px solid ${BRAND_MARK_GOLD}`,
               display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
             }}
-          />
+          >
+            <div
+              style={{
+                width: 22,
+                height: 22,
+                borderRadius: 999,
+                background: BRAND_MARK_GOLD,
+                display: "flex",
+              }}
+            />
+          </div>
         </div>
         <div
           style={{
             fontSize: 20,
             letterSpacing: 6,
             textTransform: "uppercase",
-            color: "#d98b45",
+            color: BRAND_MARK_GOLD,
             display: "flex",
           }}
         >

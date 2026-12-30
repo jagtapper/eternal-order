@@ -39,8 +39,15 @@ const mono = Geist_Mono({
   display: "swap",
 });
 
+function metadataBaseUrl() {
+  if (process.env.CONTEXT === "deploy-preview" && process.env.DEPLOY_PRIME_URL) {
+    return process.env.DEPLOY_PRIME_URL;
+  }
+  return site.url;
+}
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(metadataBaseUrl()),
   title: {
     default: site.title,
     template: `%s · ${site.name}`,
