@@ -28,6 +28,11 @@ export const partnerKeys = [
   "srisri",
 ] as const;
 
+/** Destinations actually opened by live /protocol product links. */
+export const linkSourceKeys = ["fullscript", "banyan", "srisri"] as const;
+
+export type LinkSourceKey = (typeof linkSourceKeys)[number];
+
 export type PartnerKey = (typeof partnerKeys)[number];
 
 export type PartnerLink = {

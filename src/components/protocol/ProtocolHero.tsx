@@ -105,7 +105,7 @@ export function ProtocolHero() {
           <VedicTerm id="sharira-sadhana">Sharira-Sadhana</VedicTerm> offers
           personalized classical inputs for daily resilience, clarity, and
           rhythm: pick what fits you right now, get a tailored botanical and
-          ritual protocol, and go straight to verified partner products.
+          ritual protocol, and go straight to the matching product pages.
         </p>
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
           <a

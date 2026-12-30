@@ -18,7 +18,7 @@ const steps = [
   },
   {
     eyebrow: "03",
-    title: "Open verified partner products",
+    title: "Open the matching product pages",
     role: "Go straight to the product page for each matched preparation or ritual tool.",
     href: "#rasayana",
     action: "See personalized inputs ↓",

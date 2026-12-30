@@ -65,6 +65,14 @@ describe("protocolJsonDocument", () => {
     assert.equal(byId.chyawanprash.link_type, "direct");
     assert.equal(byId["tongue-cleaner"].link_type, "direct");
     assert.equal(byId["kansa-wand"].link_type, "direct");
+    assert.deepEqual(
+      json.tiers.tier_2_daily_inputs.partners.map((source) => source.key),
+      ["fullscript", "banyan", "srisri"],
+    );
+    assert.doesNotMatch(
+      JSON.stringify(json.tiers.tier_2_daily_inputs.partners),
+      /Pure Himalayan Shilajit|Maharishi Ayurveda/,
+    );
 
     for (const preparation of json.preparations) {
       assert.ok(preparation.direct_product_url);

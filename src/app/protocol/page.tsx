@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "Sharira-Sadhana",
   description:
-    "Prolong your longevity as we enter the Satya Yuga. Sharira-Sadhana offers personalized classical inputs for daily resilience, clarity, and rhythm, with direct links to verified partner products.",
+    "Prolong your longevity as we enter the Satya Yuga. Sharira-Sadhana offers personalized classical inputs for daily resilience, clarity, and rhythm, with direct links to verified product pages.",
   alternates: {
     types: {
       "application/json": PROTOCOL_JSON_URL,

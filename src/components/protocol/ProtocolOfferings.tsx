@@ -70,7 +70,13 @@ export function ProtocolOfferings() {
 
   return (
     <>
-      <ProtocolRasayanaBand partners={partners} />
+      <ProtocolRasayanaBand
+        partners={{
+          fullscript: partners.fullscript,
+          banyan: partners.banyan,
+          srisri: partners.srisri,
+        }}
+      />
 
       <section id="simulator" className="scroll-mt-28 border-t border-ivory/10">
         <Reveal>

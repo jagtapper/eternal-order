@@ -3,9 +3,9 @@
 import Image from "next/image";
 import {
   buildTrackedUrl,
+  linkSourceKeys,
   partnerAccessPaused,
-  partnerKeys,
-  type PartnerKey,
+  type LinkSourceKey,
   type PartnerLink,
 } from "@/config/commerceLinks";
 import {
@@ -22,18 +22,16 @@ import {
   FULLSCRIPT_DISPENSARY_NOTE,
 } from "@/data/protocolDisclosures";
 
-const partnerLabels: Record<PartnerKey, string> = {
-  banyan: "Banyan Botanicals",
+const linkSourceLabels: Record<LinkSourceKey, string> = {
   fullscript: "Fullscript dispensary",
-  shilajit: "Pure Himalayan Shilajit",
-  maharishi: "Maharishi Ayurveda",
+  banyan: "Banyan Botanicals",
   srisri: "Sri Sri Tattva",
 };
 
 export function ProtocolRasayanaBand({
   partners,
 }: {
-  partners: Record<PartnerKey, PartnerLink>;
+  partners: Record<LinkSourceKey, PartnerLink>;
 }) {
   const seasonId = useProtocolSelection()?.activeId ?? "vessel";
 
@@ -60,7 +58,7 @@ export function ProtocolRasayanaBand({
             Classical botanicals and daily ritual tools
           </h2>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ivory-dim">
-            Curated partner preparations and practice tools that support{" "}
+            Curated preparations and practice tools that support{" "}
             <VedicTerm id="ojas">Ojas</VedicTerm>,{" "}
             <VedicTerm id="agni">Agni</VedicTerm>, and constitutional reserve.
             Your starting plan above shows which ones fit.
@@ -136,33 +134,33 @@ export function ProtocolRasayanaBand({
 
           <div className="mt-8">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
-              Vetted partner apothecaries
+              Where these links go
             </p>
             <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
-              {partnerKeys.map((key) => {
-                const partner = partners[key];
+              {linkSourceKeys.map((key) => {
+                const source = partners[key];
                 const href = partnerAccessPaused
                   ? ""
-                  : buildTrackedUrl(partner.href, seasonId, key);
+                  : buildTrackedUrl(source.href, seasonId, key);
                 return (
                   <li key={key}>
                     {href ? (
                       <ProtocolCommerceLink
                         href={href}
-                        rel="sponsored noopener noreferrer"
+                        rel="noopener noreferrer"
                         event="protocol_affiliate_click"
                         params={{
-                          partner: partnerLabels[key],
+                          partner: linkSourceLabels[key],
                           botanical: "Classical Rasayanas",
                           season_id: seasonId,
                         }}
                         className="text-[13px] text-ivory-dim transition-colors duration-500 hover:text-gold"
                       >
-                        {partnerLabels[key]} ↗
+                        {linkSourceLabels[key]} ↗
                       </ProtocolCommerceLink>
                     ) : (
                       <span className="text-[13px] text-ivory-dim">
-                        {partnerLabels[key]}
+                        {linkSourceLabels[key]}
                       </span>
                     )}
                   </li>

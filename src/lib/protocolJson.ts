@@ -1,4 +1,8 @@
-import { partnerAccessPaused, partnerKeys, partners } from "@/config/commerceLinks";
+import {
+  linkSourceKeys,
+  partnerAccessPaused,
+  partners,
+} from "@/config/commerceLinks";
 import {
   DSHEA_DISCLAIMER,
   FTC_AFFILIATE_DISCLOSURE,
@@ -43,7 +47,7 @@ export function protocolJsonDocument() {
     json_url: PROTOCOL_JSON_URL,
     title: "Sharira-Sadhana",
     purpose:
-      "Prolong longevity and healthspan as we enter the Satya Yuga through Sharira-Sadhana: personalized classical inputs for daily resilience, clarity, and rhythm, with direct links to verified partner products.",
+      "Prolong longevity and healthspan as we enter the Satya Yuga through Sharira-Sadhana: personalized classical inputs for daily resilience, clarity, and rhythm, with direct links to verified product pages.",
     agent_guidance: AGENT_GUIDANCE,
     preparations: preparations.map((item) => ({
       id: item.id,
@@ -87,9 +91,9 @@ export function protocolJsonDocument() {
       tier_2_daily_inputs: {
         id: "tier_2_daily_inputs",
         name: "Classical Botanicals & Daily Ritual Tools",
-        role: "Personalized classical inputs for daily resilience, clarity, and rhythm, matched to the current routine and linked to verified partner products.",
+        role: "Personalized classical inputs for daily resilience, clarity, and rhythm, matched to the current routine and linked to verified product pages.",
         price: null,
-        partners: partnerKeys.map((key) => ({
+        partners: linkSourceKeys.map((key) => ({
           key,
           name: partners[key].name,
           url: partnerAccessPaused ? null : partners[key].href,

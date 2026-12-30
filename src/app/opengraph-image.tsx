@@ -1,12 +1,23 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { BRAND_MARK_GOLD, BRAND_MARK_INK } from "@/lib/brandMark";
+import { Mark } from "@/components/brand/Mark";
 import { site } from "@/lib/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = site.tagline;
 
-export default function OpenGraphImage() {
+const COPPER = "#d98b45";
+const INK = "#0d0b0a";
+const IVORY = "#f5ece0";
+
+export default async function OpenGraphImage() {
+  const [display, mono] = await Promise.all([
+    readFile(join(process.cwd(), "src/app/fonts/InknutAntiqua-Regular.ttf")),
+    readFile(join(process.cwd(), "src/app/fonts/GeistMono-Regular.ttf")),
+  ]);
+
   return new ImageResponse(
     (
       <div
@@ -15,65 +26,59 @@ export default function OpenGraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "flex-end",
-          background: BRAND_MARK_INK,
+          justifyContent: "space-between",
+          background: INK,
           padding: 72,
         }}
       >
         <div
           style={{
-            position: "absolute",
-            top: 64,
-            left: 72,
-            width: 120,
-            height: 120,
-            borderRadius: 28,
-            background: BRAND_MARK_INK,
             display: "flex",
             alignItems: "center",
-            justifyContent: "center",
+            gap: 28,
           }}
         >
+          <Mark size={112} color={COPPER} className="" />
           <div
             style={{
-              width: 84,
-              height: 84,
-              borderRadius: 999,
-              border: `8px solid ${BRAND_MARK_GOLD}`,
               display: "flex",
-              alignItems: "center",
+              flexDirection: "column",
               justifyContent: "center",
             }}
           >
             <div
               style={{
-                width: 22,
-                height: 22,
-                borderRadius: 999,
-                background: BRAND_MARK_GOLD,
+                fontFamily: "Inknut Antiqua",
+                fontSize: 64,
+                lineHeight: 1,
+                color: IVORY,
                 display: "flex",
               }}
-            />
+            >
+              {site.shortName}
+            </div>
+            <div
+              style={{
+                marginTop: 14,
+                fontFamily: "Geist Mono",
+                fontSize: 22,
+                letterSpacing: 6,
+                textTransform: "uppercase",
+                color: COPPER,
+                display: "flex",
+              }}
+            >
+              {site.subtitle}
+            </div>
           </div>
         </div>
         <div
           style={{
-            fontSize: 20,
-            letterSpacing: 6,
-            textTransform: "uppercase",
-            color: BRAND_MARK_GOLD,
-            display: "flex",
-          }}
-        >
-          Eternal Order | Sanatan Dharma
-        </div>
-        <div
-          style={{
-            marginTop: 24,
-            fontSize: 68,
-            lineHeight: 1.05,
-            color: "#f5ece0",
-            maxWidth: 940,
+            fontFamily: "Inknut Antiqua",
+            fontSize: 64,
+            lineHeight: 1.08,
+            color: IVORY,
+            maxWidth: 980,
             display: "flex",
           }}
         >
@@ -81,6 +86,22 @@ export default function OpenGraphImage() {
         </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+      fonts: [
+        {
+          name: "Inknut Antiqua",
+          data: display,
+          style: "normal",
+          weight: 400,
+        },
+        {
+          name: "Geist Mono",
+          data: mono,
+          style: "normal",
+          weight: 400,
+        },
+      ],
+    },
   );
 }

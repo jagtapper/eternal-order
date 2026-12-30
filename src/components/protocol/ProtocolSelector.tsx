@@ -248,7 +248,7 @@ export function ProtocolSelector() {
               <p className="mt-6 text-[15px] leading-relaxed text-ivory-dim">
                 This is your tailored starting plan.{" "}
                 <a href="#rasayana" className="text-gold transition-colors hover:text-ivory">
-                  Open the matching partner products →
+                  Open the matching product pages →
                 </a>
               </p>
             </div>
