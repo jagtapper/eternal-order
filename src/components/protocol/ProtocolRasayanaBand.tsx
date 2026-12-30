@@ -76,7 +76,7 @@ export function ProtocolRasayanaBand({
               {preparations.map((item) => {
                 const href = trackedPreparationUrl(item, seasonId);
                 const rowClass =
-                  "flex flex-col gap-3 rounded-2xl border border-ivory/12 bg-ink/45 px-3 py-3 text-[14px] text-ivory backdrop-blur-sm sm:flex-row sm:items-center sm:px-4";
+                  "protocol-product-card flex flex-col gap-3 rounded-2xl border border-ivory/12 bg-ink/45 px-3 py-3 text-[14px] text-ivory backdrop-blur-sm sm:flex-row sm:items-center sm:px-4";
                 const body = (
                   <>
                     <span className="flex min-w-0 items-center gap-3">
@@ -111,6 +111,7 @@ export function ProtocolRasayanaBand({
                   <li key={item.id}>
                     {href ? (
                       <ProtocolCommerceLink
+                        id={item.slug}
                         href={href}
                         rel="sponsored noopener noreferrer"
                         event="protocol_affiliate_click"
@@ -124,7 +125,9 @@ export function ProtocolRasayanaBand({
                         {body}
                       </ProtocolCommerceLink>
                     ) : (
-                      <div className={rowClass}>{body}</div>
+                      <div id={item.slug} className={rowClass}>
+                        {body}
+                      </div>
                     )}
                   </li>
                 );

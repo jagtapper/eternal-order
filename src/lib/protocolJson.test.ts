@@ -47,6 +47,27 @@ describe("protocolJsonDocument", () => {
     const byId = Object.fromEntries(
       json.preparations.map((preparation) => [preparation.id, preparation]),
     );
+    assert.equal(byId.ashwagandha.slug, "ashwagandha");
+    assert.equal(
+      byId.ashwagandha.anchorUrl,
+      "https://eternalorder.org/protocol#ashwagandha",
+    );
+    assert.equal(byId["brahmi-gotu-kola"].slug, "gotu-kola");
+    assert.equal(byId.shilajit.slug, "shilajit-resin");
+    assert.equal(byId["tongue-cleaner"].slug, "copper-tongue-scraper");
+    assert.deepEqual(
+      json.preparations.map((preparation) => preparation.slug).sort(),
+      [
+        "ashwagandha",
+        "chyawanprash",
+        "copper-tongue-scraper",
+        "gotu-kola",
+        "kansa-wand",
+        "shilajit-resin",
+        "triphala",
+        "tulsi",
+      ],
+    );
     assert.equal(byId.ashwagandha.link_type, "fullscript");
     assert.match(
       byId.ashwagandha.direct_product_url ?? "",

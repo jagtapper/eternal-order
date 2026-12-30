@@ -9,6 +9,7 @@ import {
 } from "@/data/protocolDisclosures";
 import {
   preparations,
+  preparationAnchorUrl,
   preparationForName,
   trackedPreparationUrl,
 } from "@/data/preparations";
@@ -52,6 +53,7 @@ export function protocolJsonDocument() {
     agent_guidance: AGENT_GUIDANCE,
     preparations: preparations.map((item) => ({
       id: item.id,
+      slug: item.slug,
       name: item.name,
       partner: item.partnerName,
       link_type: item.linkType,
@@ -59,6 +61,7 @@ export function protocolJsonDocument() {
       direct_product_url: partnerAccessPaused
         ? null
         : trackedPreparationUrl(item, "vessel"),
+      anchorUrl: preparationAnchorUrl(item),
     })),
     starting_points: protocols.map((state) => ({
       id: state.id,
@@ -85,6 +88,7 @@ export function protocolJsonDocument() {
             preparation && !partnerAccessPaused
               ? trackedPreparationUrl(preparation, state.id)
               : null,
+          anchorUrl: preparation ? preparationAnchorUrl(preparation) : null,
         };
       }),
     })),
@@ -101,6 +105,7 @@ export function protocolJsonDocument() {
         })),
         preparations: preparations.map((item) => ({
           id: item.id,
+          slug: item.slug,
           name: item.name,
           partner: item.partnerName,
           link_type: item.linkType,
@@ -108,6 +113,7 @@ export function protocolJsonDocument() {
           direct_product_url: partnerAccessPaused
             ? null
             : trackedPreparationUrl(item, "vessel"),
+          anchorUrl: preparationAnchorUrl(item),
         })),
         disclosure: FTC_AFFILIATE_DISCLOSURE,
       },

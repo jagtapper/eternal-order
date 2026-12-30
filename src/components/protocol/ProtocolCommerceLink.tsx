@@ -12,6 +12,7 @@ export function ProtocolCommerceLink({
   className,
   rel = "noopener noreferrer",
   showArrow = false,
+  id,
 }: {
   href: string;
   children: ReactNode;
@@ -20,9 +21,11 @@ export function ProtocolCommerceLink({
   className?: string;
   rel?: string;
   showArrow?: boolean;
+  id?: string;
 }) {
   return (
     <a
+      id={id}
       href={href}
       target="_blank"
       rel={rel}

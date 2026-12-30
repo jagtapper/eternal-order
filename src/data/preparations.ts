@@ -17,8 +17,19 @@ export type PreparationId =
 
 export type PreparationLinkType = "fullscript" | "direct";
 
+export type PreparationSlug =
+  | "ashwagandha"
+  | "triphala"
+  | "gotu-kola"
+  | "shilajit-resin"
+  | "tulsi"
+  | "chyawanprash"
+  | "copper-tongue-scraper"
+  | "kansa-wand";
+
 export type Preparation = {
   id: PreparationId;
+  slug: PreparationSlug;
   name: string;
   aliases: readonly string[];
   partner: PartnerKey;
@@ -34,6 +45,7 @@ export type Preparation = {
 export const preparations: readonly Preparation[] = [
   {
     id: "tulsi",
+    slug: "tulsi",
     name: "Tulsi",
     aliases: ["Tulsi"],
     partner: "banyan",
@@ -46,6 +58,7 @@ export const preparations: readonly Preparation[] = [
   },
   {
     id: "brahmi-gotu-kola",
+    slug: "gotu-kola",
     name: "Gotu Kola",
     aliases: ["Gotu Kola", "Brahmi / Gotu Kola", "Brahmi"],
     partner: "banyan",
@@ -59,6 +72,7 @@ export const preparations: readonly Preparation[] = [
   },
   {
     id: "ashwagandha",
+    slug: "ashwagandha",
     name: "Ashwagandha",
     aliases: ["Ashwagandha"],
     partner: "banyan",
@@ -72,6 +86,7 @@ export const preparations: readonly Preparation[] = [
   },
   {
     id: "shilajit",
+    slug: "shilajit-resin",
     name: "Shilajit resin",
     aliases: ["Shilajit resin", "Shilajit"],
     partner: "shilajit",
@@ -85,6 +100,7 @@ export const preparations: readonly Preparation[] = [
   },
   {
     id: "chyawanprash",
+    slug: "chyawanprash",
     name: "Amalaki / Chyawanprash",
     aliases: ["Amalaki / Chyawanprash"],
     partner: "banyan",
@@ -97,6 +113,7 @@ export const preparations: readonly Preparation[] = [
   },
   {
     id: "triphala",
+    slug: "triphala",
     name: "Triphala",
     aliases: ["Triphala"],
     partner: "banyan",
@@ -110,6 +127,7 @@ export const preparations: readonly Preparation[] = [
   },
   {
     id: "tongue-cleaner",
+    slug: "copper-tongue-scraper",
     name: "Copper tongue scraper",
     aliases: ["Copper tongue scraper"],
     partner: "banyan",
@@ -122,6 +140,7 @@ export const preparations: readonly Preparation[] = [
   },
   {
     id: "kansa-wand",
+    slug: "kansa-wand",
     name: "Kansa wand",
     aliases: ["Kansa wand"],
     partner: "srisri",
@@ -140,6 +159,10 @@ const byAlias = new Map(
 
 export function preparationForName(name: string) {
   return byAlias.get(name) ?? null;
+}
+
+export function preparationAnchorUrl(preparation: Preparation) {
+  return `https://eternalorder.org/protocol#${preparation.slug}`;
 }
 
 /** Keep partner affiliate query params on direct links, then add protocol campaign params. */

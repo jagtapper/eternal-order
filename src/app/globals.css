@@ -27,6 +27,30 @@
   --stage-top: 4.75rem;
 }
 
+.protocol-product-card {
+  scroll-margin-top: 7rem;
+}
+
+.protocol-product-card:target {
+  border-color: rgb(217 139 69 / 0.75);
+  animation: protocol-card-target 1.6s ease-out;
+}
+
+@keyframes protocol-card-target {
+  0% {
+    box-shadow: 0 0 0 0 rgb(217 139 69 / 0);
+    background: rgb(217 139 69 / 0.16);
+  }
+  35% {
+    box-shadow: 0 0 0 3px rgb(217 139 69 / 0.45);
+    background: rgb(217 139 69 / 0.12);
+  }
+  100% {
+    box-shadow: 0 0 0 1px rgb(217 139 69 / 0.35);
+    background: rgb(13 11 10 / 0.45);
+  }
+}
+
 @media (min-width: 768px) {
   :root {
     --stage-top: 5.1rem;
