@@ -98,14 +98,17 @@ export function ProtocolHero() {
           Vessel &amp; Signal Protocol
         </p>
         <h1 className="relative z-0 mt-4 max-w-[14em] font-display text-4xl leading-[1.05] tracking-[-0.035em] text-ivory sm:text-5xl md:text-6xl">
-          Prolong your longevity as we enter the{" "}
-          <VedicTerm id="satya-yuga">Satya Yuga</VedicTerm>
+          Strengthen the{" "}
+          <span className="text-gold underline decoration-gold/55 decoration-dotted underline-offset-[0.14em]">
+            vessel
+          </span>{" "}
+          for the long arc ahead
         </h1>
         <p className="relative z-10 mt-5 max-w-xl text-base leading-relaxed text-ivory-dim md:text-lg">
           <VedicTerm id="sharira-sadhana">Sharira-Sadhana</VedicTerm> offers
           personalized classical inputs for daily resilience, clarity, and
           rhythm: pick what fits you right now, get a tailored botanical and
-          ritual protocol, and go straight to the matching product pages.
+          ritual protocol, and go straight to trusted products.
         </p>
         <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
           <a
@@ -121,6 +124,16 @@ export function ProtocolHero() {
             See personalized inputs ↓
           </a>
         </div>
+        {/* Essay still in Bhau's review. Restore this link when /education/singularity-and-satya-yuga is published.
+        <p className="mt-4">
+          <a
+            href="/education/singularity-and-satya-yuga"
+            className="text-[13px] tracking-[0.04em] text-ivory-dim underline decoration-gold/40 underline-offset-4 transition-colors duration-500 hover:text-gold"
+          >
+            Why we think the Singularity and Satya Yuga may rhyme
+          </a>
+        </p>
+        */}
       </div>
     </section>
   );
