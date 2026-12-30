@@ -24,6 +24,16 @@ export async function generateMetadata({
   return {
     title: card.title,
     description: card.description,
+    openGraph: {
+      title: card.title,
+      description: card.description,
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: card.title,
+      description: card.description,
+    },
   };
 }
 
