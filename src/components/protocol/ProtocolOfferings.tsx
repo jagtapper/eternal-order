@@ -13,6 +13,7 @@ import {
   DSHEA_DISCLAIMER,
   FTC_AFFILIATE_DISCLOSURE,
   FULLSCRIPT_DISPENSARY_NOTE,
+  TESTING_LIMITATION_NOTE,
 } from "@/data/protocolDisclosures";
 
 const actionClass =
@@ -75,6 +76,7 @@ export function ProtocolOfferings() {
           fullscript: partners.fullscript,
           banyan: partners.banyan,
           srisri: partners.srisri,
+          paavani: partners.paavani,
         }}
       />
 
@@ -117,6 +119,9 @@ export function ProtocolDisclosures() {
             {partnerAccessPaused
               ? "Partner access is opening soon. No vendor links are live on this page while affiliate approvals are under review."
               : FTC_AFFILIATE_DISCLOSURE}
+          </p>
+          <p className="text-[12px] leading-relaxed text-stone">
+            {TESTING_LIMITATION_NOTE}
           </p>
         </div>
       </div>

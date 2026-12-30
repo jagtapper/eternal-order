@@ -6,6 +6,7 @@ import {
 import {
   DSHEA_DISCLAIMER,
   FTC_AFFILIATE_DISCLOSURE,
+  TESTING_LIMITATION_NOTE,
 } from "@/data/protocolDisclosures";
 import {
   preparations,
@@ -121,6 +122,7 @@ export function protocolJsonDocument() {
     disclosures: {
       dshea: DSHEA_DISCLAIMER,
       ftc_affiliate: FTC_AFFILIATE_DISCLOSURE,
+      testing_limitation: TESTING_LIMITATION_NOTE,
     },
   };
 }

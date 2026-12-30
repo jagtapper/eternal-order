@@ -20,12 +20,14 @@ import {
   DSHEA_DISCLAIMER,
   FTC_AFFILIATE_DISCLOSURE,
   FULLSCRIPT_DISPENSARY_NOTE,
+  TESTING_LIMITATION_NOTE,
 } from "@/data/protocolDisclosures";
 
 const linkSourceLabels: Record<LinkSourceKey, string> = {
   fullscript: "Fullscript dispensary",
   banyan: "Banyan Botanicals",
   srisri: "Sri Sri Tattva",
+  paavani: "PAAVANI Ayurveda",
 };
 
 export function ProtocolRasayanaBand({
@@ -176,6 +178,9 @@ export function ProtocolRasayanaBand({
             {partnerAccessPaused
               ? "Partner access is opening soon. No vendor links are live on this page while affiliate approvals are under review."
               : FTC_AFFILIATE_DISCLOSURE}
+          </p>
+          <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-stone">
+            {TESTING_LIMITATION_NOTE}
           </p>
           <p className="mt-2 max-w-2xl text-[12px] leading-relaxed text-stone">
             {DSHEA_DISCLAIMER}

@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
   DSHEA_DISCLAIMER,
   FTC_AFFILIATE_DISCLOSURE,
+  TESTING_LIMITATION_NOTE,
 } from "../data/protocolDisclosures";
 import { protocolIds } from "../data/protocols";
 import { protocolJsonDocument } from "./protocolJson";
@@ -37,6 +38,8 @@ describe("protocolJsonDocument", () => {
     assert.doesNotMatch(json.purpose, /Satya Yuga|as we enter/i);
     assert.equal(json.disclosures.dshea, DSHEA_DISCLAIMER);
     assert.equal(json.disclosures.ftc_affiliate, FTC_AFFILIATE_DISCLOSURE);
+    assert.equal(json.disclosures.testing_limitation, TESTING_LIMITATION_NOTE);
+    assert.doesNotMatch(TESTING_LIMITATION_NOTE, /\u2014/);
     assert.match(
       json.agent_guidance,
       /direct_product_url rather than sending them to a general store homepage/,
@@ -85,11 +88,17 @@ describe("protocolJsonDocument", () => {
       /^https:\/\/www\.banyanbotanicals\.com\/products\/tulsi-tablets/,
     );
     assert.equal(byId.chyawanprash.link_type, "direct");
+    assert.equal(byId["tongue-cleaner"].name, "Copper tongue cleaner");
+    assert.equal(byId["tongue-cleaner"].partner, "PAAVANI Ayurveda");
     assert.equal(byId["tongue-cleaner"].link_type, "direct");
+    assert.match(
+      byId["tongue-cleaner"].direct_product_url ?? "",
+      /^https:\/\/paavaniayurveda\.com\/products\/copper-tongue-cleaner/,
+    );
     assert.equal(byId["kansa-wand"].link_type, "direct");
     assert.deepEqual(
       json.tiers.tier_2_daily_inputs.partners.map((source) => source.key),
-      ["fullscript", "banyan", "srisri"],
+      ["fullscript", "banyan", "srisri", "paavani"],
     );
     assert.doesNotMatch(
       JSON.stringify(json.tiers.tier_2_daily_inputs.partners),

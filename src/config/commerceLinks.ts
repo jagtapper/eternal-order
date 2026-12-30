@@ -26,10 +26,16 @@ export const partnerKeys = [
   "shilajit",
   "maharishi",
   "srisri",
+  "paavani",
 ] as const;
 
 /** Destinations actually opened by live /protocol product links. */
-export const linkSourceKeys = ["fullscript", "banyan", "srisri"] as const;
+export const linkSourceKeys = [
+  "fullscript",
+  "banyan",
+  "srisri",
+  "paavani",
+] as const;
 
 export type LinkSourceKey = (typeof linkSourceKeys)[number];
 
@@ -47,6 +53,7 @@ const AFFILIATE_FALLBACKS = {
   shilajit: "https://www.purehimalayanshilajit.com/",
   maharishi: "https://mapi.com/",
   srisri: "https://www.srisritattva.com/",
+  paavani: "https://paavaniayurveda.com/",
 } as const;
 
 function parseHttpUrl(value: string | undefined): string | null {
@@ -124,6 +131,11 @@ export const partners: Record<PartnerKey, PartnerLink> = {
       process.env.NEXT_PUBLIC_AFFILIATE_SRISRI_URL,
       AFFILIATE_FALLBACKS.srisri,
     ),
+  },
+  paavani: {
+    key: "paavani",
+    name: "PAAVANI Ayurveda",
+    href: AFFILIATE_FALLBACKS.paavani,
   },
 };
 
