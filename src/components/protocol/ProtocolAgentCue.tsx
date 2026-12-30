@@ -25,7 +25,7 @@ export function ProtocolAgentCue() {
         Point your Yuga Signal bot (or any AI assistant) at this page to match
         your daily routine to the highest-value protocol.
       </p>
-      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="mt-3">
         <button
           type="button"
           onClick={copyPrompt}
@@ -33,14 +33,6 @@ export function ProtocolAgentCue() {
         >
           {copied ? "Copied" : "Copy prompt for your bot"}
         </button>
-        <a
-          href="/protocol.json"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[13px] tracking-[0.04em] text-ivory-dim transition-colors duration-500 hover:text-gold"
-        >
-          View agent spec (`/protocol.json`)
-        </a>
       </div>
     </div>
   );

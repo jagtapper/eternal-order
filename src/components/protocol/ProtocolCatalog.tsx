@@ -5,12 +5,6 @@ export function ProtocolCatalog() {
   return (
     <section id="protocol-catalog" className="sr-only">
       <h2>Sharira-Sadhana starting points</h2>
-      <p>
-        Machine-readable spec:{" "}
-        <a href="https://eternalorder.org/protocol.json">
-          https://eternalorder.org/protocol.json
-        </a>
-      </p>
       {protocols.map((state) => (
         <article key={state.id}>
           <h3>

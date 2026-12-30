@@ -42,12 +42,39 @@ describe("protocolJsonDocument", () => {
     );
     assert.ok(json.preparations.length >= 8);
     assert.ok(json.tiers.tier_2_daily_inputs.preparations.length >= 8);
+
+    const byId = Object.fromEntries(
+      json.preparations.map((preparation) => [preparation.id, preparation]),
+    );
+    assert.equal(byId.ashwagandha.link_type, "fullscript");
+    assert.match(
+      byId.ashwagandha.direct_product_url ?? "",
+      /^https:\/\/us\.fullscript\.com\/s\/pjagtap\/shop\/product\/U3ByZWU6OlByb2R1Y3QtNTY0OTE=/,
+    );
+    assert.equal(byId.triphala.link_type, "fullscript");
+    assert.equal(byId["brahmi-gotu-kola"].name, "Gotu Kola");
+    assert.equal(byId["brahmi-gotu-kola"].link_type, "fullscript");
+    assert.equal(byId.shilajit.name, "Shilajit resin");
+    assert.equal(byId.shilajit.partner, "Trace Minerals Research");
+    assert.equal(byId.shilajit.link_type, "fullscript");
+    assert.equal(byId.tulsi.link_type, "direct");
+    assert.match(
+      byId.tulsi.direct_product_url ?? "",
+      /^https:\/\/www\.banyanbotanicals\.com\/products\/tulsi-tablets/,
+    );
+    assert.equal(byId.chyawanprash.link_type, "direct");
+    assert.equal(byId["tongue-cleaner"].link_type, "direct");
+    assert.equal(byId["kansa-wand"].link_type, "direct");
+
     for (const preparation of json.preparations) {
-      assert.equal(preparation.direct_product_url, null);
+      assert.ok(preparation.direct_product_url);
+      assert.match(preparation.direct_product_url, /^https:\/\//);
     }
     for (const point of json.starting_points) {
       for (const item of point.botanical_support) {
-        assert.equal(item.direct_product_url, null);
+        if (item.direct_product_url) {
+          assert.match(item.direct_product_url, /^https:\/\//);
+        }
       }
     }
   });

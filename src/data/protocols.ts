@@ -77,7 +77,7 @@ export const protocols: readonly ProtocolState[] = [
       },
       {
         role: "Mental clarity and focus",
-        name: "Brahmi / Gotu Kola",
+        name: "Gotu Kola",
         anupana: "Warm water",
         timing: "After the morning sit, before the day fills",
         note: "Classical support for medha, the faculty of retention and clear regard.",
@@ -131,7 +131,7 @@ export const protocols: readonly ProtocolState[] = [
       },
       {
         role: "Steady baseline vitality",
-        name: "Shilajit",
+        name: "Shilajit resin",
         anupana: "Warm water",
         timing: "Morning, apart from the heavy meal",
         note: "A mineral-pitch rasayana, classically taken to support ojas. Follow the partner's labeled serving. A rice-grain of resin in warm water is the traditional measure.",
@@ -232,7 +232,7 @@ export const protocols: readonly ProtocolState[] = [
     rasayanas: [
       {
         role: "Mental clarity and focus",
-        name: "Brahmi / Gotu Kola",
+        name: "Gotu Kola",
         anupana: "Warm water",
         timing: "Morning",
         note: "Classical support for medha.",
@@ -246,7 +246,7 @@ export const protocols: readonly ProtocolState[] = [
       },
       {
         role: "Steady baseline vitality",
-        name: "Shilajit",
+        name: "Shilajit resin",
         anupana: "Warm water",
         timing: "Morning, on days the vessel feels spent",
         note: "Classical ojas support. Follow the partner's labeled serving.",
@@ -340,7 +340,7 @@ export const protocols: readonly ProtocolState[] = [
     rasayanas: [
       {
         role: "Steady baseline vitality",
-        name: "Shilajit",
+        name: "Shilajit resin",
         anupana: "Warm water",
         timing: "Morning",
         note: "Mineral tone for ojas. A steady classical measure. Follow the partner's labeled serving.",

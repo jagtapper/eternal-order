@@ -12,6 +12,7 @@ import { VedicText } from "@/components/VedicTerm";
 import {
   DSHEA_DISCLAIMER,
   FTC_AFFILIATE_DISCLOSURE,
+  FULLSCRIPT_DISPENSARY_NOTE,
 } from "@/data/protocolDisclosures";
 
 const actionClass =
@@ -102,11 +103,16 @@ export function ProtocolDisclosures() {
           Disclosures
         </h2>
         <p className="text-[12px] leading-relaxed text-stone">{DSHEA_DISCLAIMER}</p>
-        <p className="text-[12px] leading-relaxed text-stone">
-          {partnerAccessPaused
-            ? "Partner access is opening soon. No vendor links are live on this page while affiliate approvals are under review."
-            : FTC_AFFILIATE_DISCLOSURE}
-        </p>
+        <div className="space-y-2">
+          <p className="text-[12px] leading-relaxed text-stone">
+            {FULLSCRIPT_DISPENSARY_NOTE}
+          </p>
+          <p className="text-[12px] leading-relaxed text-stone">
+            {partnerAccessPaused
+              ? "Partner access is opening soon. No vendor links are live on this page while affiliate approvals are under review."
+              : FTC_AFFILIATE_DISCLOSURE}
+          </p>
+        </div>
       </div>
     </section>
   );

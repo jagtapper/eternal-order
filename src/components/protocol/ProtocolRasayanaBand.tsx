@@ -19,10 +19,12 @@ import { useProtocolSelection } from "@/components/protocol/ProtocolSelection";
 import {
   DSHEA_DISCLAIMER,
   FTC_AFFILIATE_DISCLOSURE,
+  FULLSCRIPT_DISPENSARY_NOTE,
 } from "@/data/protocolDisclosures";
 
 const partnerLabels: Record<PartnerKey, string> = {
   banyan: "Banyan Botanicals",
+  fullscript: "Fullscript dispensary",
   shilajit: "Pure Himalayan Shilajit",
   maharishi: "Maharishi Ayurveda",
   srisri: "Sri Sri Tattva",
@@ -68,6 +70,9 @@ export function ProtocolRasayanaBand({
           <div className="mt-8">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
               Direct links by preparation
+            </p>
+            <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-ivory-dim">
+              {FULLSCRIPT_DISPENSARY_NOTE}
             </p>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               {preparations.map((item) => {

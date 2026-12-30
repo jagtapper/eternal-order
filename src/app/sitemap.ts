@@ -6,6 +6,7 @@ export default function sitemap() {
   const staticRoutes = [
     "",
     "/education",
+    "/protocol",
     "/education/raising-hindu-children-in-america",
     "/education/share-hinduism-with-your-childs-school",
     "/education/hindu-festivals-time-off-work",

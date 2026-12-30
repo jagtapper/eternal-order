@@ -39,7 +39,7 @@ export function VesselCue() {
                   data-reveal
                   className="mt-4 max-w-xl text-[15px] leading-relaxed text-ivory-dim md:text-base"
                 >
-                  <VedicTerm id="sharira-sadhana">Sharira-Sadhana</VedicTerm> —
+                  <VedicTerm id="sharira-sadhana">Sharira-Sadhana</VedicTerm>:
                   prolong your longevity as we enter the{" "}
                   <VedicTerm id="satya-yuga">Satya Yuga</VedicTerm>.
                 </p>

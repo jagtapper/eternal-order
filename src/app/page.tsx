@@ -7,6 +7,7 @@ import { FourVarnas } from "@/components/home/FourVarnas";
 import { Hero } from "@/components/home/Hero";
 import { InnerInstrument } from "@/components/home/InnerInstrument";
 import { UnityLesson } from "@/components/home/UnityLesson";
+import { VesselCue } from "@/components/home/VesselCue";
 import { Yugas } from "@/components/home/Yugas";
 import { getAllArticles, getFeatured } from "@/lib/content";
 import { getFrontierCards } from "@/lib/frontier";
@@ -30,7 +31,7 @@ export default function Home() {
         spotlights={spotlights}
         frontier={frontier}
       />
-      {/* VesselCue stays unpublished until affiliate approvals land. */}
+      <VesselCue />
       <FourVarnas />
       <DharmaAspects />
       <Yugas />

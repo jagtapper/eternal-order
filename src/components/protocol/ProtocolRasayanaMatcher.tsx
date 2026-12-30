@@ -19,7 +19,7 @@ export function ProtocolRasayanaMatcher() {
   return (
     <div className="mt-6 max-w-2xl rounded-2xl border border-gold/25 bg-ink/55 px-4 py-4 backdrop-blur-sm md:px-5">
       <p className="text-[15px] leading-relaxed text-ivory">
-        Skip the 200-item catalog — let your Yuga Signal bot pick the 1–2
+        Skip the long catalog. Let your Yuga Signal bot pick the 1 to 2
         preparations for your routine.
       </p>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">

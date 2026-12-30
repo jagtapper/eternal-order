@@ -18,9 +18,15 @@
  */
 
 /** Public vendor/distributor clicks stay paused until affiliate approvals land. */
-export const partnerAccessPaused = true;
+export const partnerAccessPaused = false;
 
-export const partnerKeys = ["banyan", "shilajit", "maharishi", "srisri"] as const;
+export const partnerKeys = [
+  "banyan",
+  "fullscript",
+  "shilajit",
+  "maharishi",
+  "srisri",
+] as const;
 
 export type PartnerKey = (typeof partnerKeys)[number];
 
@@ -32,6 +38,7 @@ export type PartnerLink = {
 
 const AFFILIATE_FALLBACKS = {
   banyan: "https://www.banyanbotanicals.com/",
+  fullscript: "https://us.fullscript.com/s/pjagtap",
   shilajit: "https://www.purehimalayanshilajit.com/",
   maharishi: "https://mapi.com/",
   srisri: "https://www.srisritattva.com/",
@@ -83,6 +90,11 @@ export const partners: Record<PartnerKey, PartnerLink> = {
       process.env.NEXT_PUBLIC_AFFILIATE_BANYAN_URL,
       AFFILIATE_FALLBACKS.banyan,
     ),
+  },
+  fullscript: {
+    key: "fullscript",
+    name: "Fullscript dispensary",
+    href: AFFILIATE_FALLBACKS.fullscript,
   },
   shilajit: {
     key: "shilajit",
