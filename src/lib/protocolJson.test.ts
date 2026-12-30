@@ -30,10 +30,11 @@ describe("protocolJsonDocument", () => {
       /tier_1|tier_3|Satya Longevity Codex|\$27|Yantra|Yuga Plate|metal plate|environment.anchor|\$98/i,
     );
     assert.match(json.agent_guidance, /personalized classical botanical or daily ritual/);
-    assert.match(
+    assert.equal(
       json.purpose,
-      /personalized classical inputs for daily resilience, clarity, and rhythm/,
+      "Sharira-Sadhana: personalized classical botanicals and daily ritual tools to strengthen the vessel for the long arc ahead. Educational only.",
     );
+    assert.doesNotMatch(json.purpose, /Satya Yuga|as we enter/i);
     assert.equal(json.disclosures.dshea, DSHEA_DISCLAIMER);
     assert.equal(json.disclosures.ftc_affiliate, FTC_AFFILIATE_DISCLOSURE);
     assert.match(

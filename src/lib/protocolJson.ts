@@ -17,6 +17,8 @@ import { vedicGlossary, type VedicGlossaryId } from "@/data/vedicGlossary";
 
 export const PROTOCOL_PAGE_URL = "https://eternalorder.org/protocol";
 export const PROTOCOL_JSON_URL = "https://eternalorder.org/protocol.json";
+export const PROTOCOL_PAGE_DESCRIPTION =
+  "Sharira-Sadhana: personalized classical botanicals and daily ritual tools to strengthen the vessel for the long arc ahead. Educational only.";
 
 const AGENT_GUIDANCE = [
   "Interview the visitor with 2–3 operational questions about the current daily routine: waking and lights-down hours, meal timing, workload, attention load, and whether the week is already steady.",
@@ -46,8 +48,7 @@ export function protocolJsonDocument() {
     page_url: PROTOCOL_PAGE_URL,
     json_url: PROTOCOL_JSON_URL,
     title: "Sharira-Sadhana",
-    purpose:
-      "Prolong longevity and healthspan as we enter the Satya Yuga through Sharira-Sadhana: personalized classical inputs for daily resilience, clarity, and rhythm, with direct links to verified product pages.",
+    purpose: PROTOCOL_PAGE_DESCRIPTION,
     agent_guidance: AGENT_GUIDANCE,
     preparations: preparations.map((item) => ({
       id: item.id,
@@ -131,7 +132,7 @@ export function protocolPageJsonLd() {
         description: doc.purpose,
         isPartOf: { "@id": "https://eternalorder.org/#website" },
         about:
-          "A structured daily longevity system for prolonging longevity as we enter the Satya Yuga.",
+          "Personalized classical botanicals and daily ritual tools to strengthen the vessel for the long arc ahead.",
         significantLink: PROTOCOL_JSON_URL,
       },
       {

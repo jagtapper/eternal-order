@@ -8,13 +8,22 @@ import { ProtocolTiers } from "@/components/protocol/ProtocolTiers";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   PROTOCOL_JSON_URL,
+  PROTOCOL_PAGE_DESCRIPTION,
   protocolPageJsonLd,
 } from "@/lib/protocolJson";
 
 export const metadata: Metadata = {
   title: "Sharira-Sadhana",
-  description:
-    "Prolong your longevity as we enter the Satya Yuga. Sharira-Sadhana offers personalized classical inputs for daily resilience, clarity, and rhythm, with direct links to verified product pages.",
+  description: PROTOCOL_PAGE_DESCRIPTION,
+  openGraph: {
+    title: "Sharira-Sadhana",
+    description: PROTOCOL_PAGE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sharira-Sadhana",
+    description: PROTOCOL_PAGE_DESCRIPTION,
+  },
   alternates: {
     types: {
       "application/json": PROTOCOL_JSON_URL,
