@@ -86,3 +86,35 @@
   to = "/api/protocol"
   status = 200
   force = false
+
+# Your Living Myth (standalone SPA proxied invisibly at eternalorder.org/your-myth)
+[[redirects]]
+  from = "/your-myth/assets/*"
+  to = "https://your-living-myth.vercel.app/assets/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/your-myth"
+  to = "https://your-living-myth.vercel.app/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/your-myth/"
+  to = "https://your-living-myth.vercel.app/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/your-myth/*"
+  to = "https://your-living-myth.vercel.app/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/simulator"
+  to = "/your-myth"
+  status = 301
+  force = true
+
