@@ -9,6 +9,7 @@ import { ScrollWheel } from "@/components/motion/ScrollWheel";
 import { CodexClaimModal } from "@/components/protocol/CodexClaimModal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteJsonLd } from "@/lib/article-jsonld";
+import { metadataBaseFromEnv } from "@/lib/metadataBase";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -39,15 +40,8 @@ const mono = Geist_Mono({
   display: "swap",
 });
 
-function metadataBaseUrl() {
-  if (process.env.CONTEXT === "deploy-preview" && process.env.DEPLOY_PRIME_URL) {
-    return process.env.DEPLOY_PRIME_URL;
-  }
-  return site.url;
-}
-
 export const metadata: Metadata = {
-  metadataBase: new URL(metadataBaseUrl()),
+  metadataBase: new URL(metadataBaseFromEnv()),
   title: {
     default: site.title,
     template: `%s · ${site.name}`,

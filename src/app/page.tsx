@@ -11,9 +11,31 @@ import { VesselCue } from "@/components/home/VesselCue";
 import { Yugas } from "@/components/home/Yugas";
 import { getAllArticles, getFeatured } from "@/lib/content";
 import { getFrontierCards } from "@/lib/frontier";
+import { metadataBaseFromRequest } from "@/lib/metadataBase";
 import { getNowNotes, getSpotlights } from "@/lib/now";
+import type { Metadata } from "next";
+import { headers } from "next/headers";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const headerList = await headers();
+  const origin = metadataBaseFromRequest(
+    headerList.get("x-forwarded-host") ?? headerList.get("host"),
+    headerList.get("x-forwarded-proto"),
+  );
+  const image = `${origin}/opengraph-image`;
+  return {
+    metadataBase: new URL(origin),
+    openGraph: {
+      images: [{ url: image, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [image],
+    },
+  };
+}
 
 export default function Home() {
   const featured = getFeatured();
