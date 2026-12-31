@@ -1,7 +1,7 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "status": "published",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-31",
   "publisher": "Eternal Order",
   "canonicalUrl": "https://eternalorder.org/api/protocol/rubric.json",
   "title": "Eternal Order personal health trend matching rubric",
@@ -196,8 +196,7 @@
       "dailyRoutine": "Hold a quiet moment on waking and keep the evening screen-quiet.",
       "preferred": [
         "tulsi",
-        "gotu-kola",
-        "copper-tongue-scraper"
+        "gotu-kola"
       ],
       "adjustments": [
         {
@@ -206,7 +205,6 @@
           ],
           "order": [
             "tulsi",
-            "copper-tongue-scraper",
             "gotu-kola"
           ]
         }
@@ -240,7 +238,6 @@
       "pageDescription": "Fits a heavy workload with a tightly held day, where waking, meals, and lights-down still need a regular hour.",
       "dailyRoutine": "Keep the same waking time and the same time to turn in, including on late days.",
       "preferred": [
-        "chyawanprash",
         "ashwagandha",
         "shilajit-resin"
       ],
@@ -253,7 +250,6 @@
           ],
           "order": [
             "ashwagandha",
-            "chyawanprash",
             "shilajit-resin"
           ]
         }
@@ -301,7 +297,6 @@
       "dailyRoutine": "Eat three regular meals and sit quietly for a few minutes at the same time each morning.",
       "preferred": [
         "tulsi",
-        "kansa-wand",
         "triphala"
       ],
       "adjustments": [],
@@ -390,7 +385,6 @@
       "pageDescription": "Fits a long work day that needs a light morning, one substantial midday meal, and a lighter evening close.",
       "dailyRoutine": "Add one short, repeatable habit, such as a walk after the midday meal.",
       "preferred": [
-        "chyawanprash",
         "triphala",
         "ashwagandha"
       ],
@@ -402,8 +396,7 @@
           ],
           "order": [
             "ashwagandha",
-            "triphala",
-            "chyawanprash"
+            "triphala"
           ]
         }
       ],
@@ -430,8 +423,6 @@
       "pageDescription": "Fits a week that is already steady, where the ordinary waking window, midday meal, and one lighter day keep the baseline intact.",
       "dailyRoutine": "Keep the same waking window and leave one day of the week lighter.",
       "preferred": [
-        "copper-tongue-scraper",
-        "chyawanprash",
         "triphala",
         "shilajit-resin"
       ],
@@ -458,7 +449,6 @@
       "ashwagandha",
       "shilajit-resin",
       "triphala",
-      "chyawanprash",
       "tulsi",
       "gotu-kola"
     ],
@@ -478,10 +468,6 @@
           "No third-party heavy-metal testing statement was found for this product, and its drug interactions aren't well documented, so check with your clinician before using it."
         ],
         "note": "Approved by Bhau on December 29, 2026 for this Trace Minerals Research Shilajit Resin only. Failed testing still excludes the product."
-      },
-      "copper-tongue-scraper": {
-        "allowUnknownAffiliateStatus": true,
-        "note": "Now PAAVANI Ayurveda Copper Tongue Cleaner, plain link with no commission. Anchor #copper-tongue-scraper unchanged. Keep eligible."
       }
     },
     "testingNote": "Decided by Bhau on December 29, 2026: accept Banyan's general statement of third-party heavy-metal testing for its supplement products, and tell readers that no batch certificates are published. Include Trace Minerals Research Shilajit Resin with its testing and interaction gaps disclosed. Always complete the medication check before suggesting any supplement. Other brand-reported testing still requires its limitation to be stated.",
@@ -505,34 +491,14 @@
       "note": "Precautionary exclusion. NCCIH advises people taking narrow therapeutic index medicines to tell their clinician about herbal supplements."
     },
     "requiredDisclosures": "Include every entry in a product's requiredDisclosures whenever that product is suggested.",
-    "inheritMedicationChecks": {
-      "chyawanprash": {
-        "inheritsFrom": "ashwagandha",
-        "reason": "Chyawanprash contains ashwagandha. Apply every ashwagandha medication check, interaction, caution and condition exclusion to Chyawanprash as well."
-      }
-    }
+    "inheritMedicationChecks": {}
   },
   "ranking": {
     "minItems": 1,
     "maxItems": 2,
     "zeroAllowed": true,
     "order": "Use the chosen starting point's preferred order. The first adjustment whose any signal is active replaces that order. Skip ineligible items.",
-    "neverCombine": [
-      {
-        "items": [
-          "ashwagandha",
-          "chyawanprash"
-        ],
-        "reason": "Chyawanprash contains ashwagandha root. Never pair Chyawanprash with ashwagandha, and exclude either one if the reader already takes the other."
-      },
-      {
-        "items": [
-          "chyawanprash",
-          "triphala"
-        ],
-        "reason": "Both contain amla and haritaki."
-      }
-    ],
+    "neverCombine": [],
     "readerAlreadyUses": "Exclude any item the reader already uses or that shares a key herb with a supplement they already take.",
     "onlyWithinStartingPoint": true,
     "ignoreCommission": true,
@@ -542,12 +508,12 @@
   },
   "links": {
     "healthAnswerProductLinkTemplate": "https://eternalorder.org/protocol#{slug}",
-    "pattern": "^https://eternalorder\\.org/protocol#(ashwagandha|triphala|gotu-kola|shilajit-resin|tulsi|chyawanprash|copper-tongue-scraper|kansa-wand)$",
+    "pattern": "^https://eternalorder\\.org/protocol#(ashwagandha|triphala|gotu-kola|shilajit-resin|tulsi)$",
     "allowQueryParameters": false,
     "allowTrackedOrSellerLinks": false,
     "citationsAsPlainText": true,
     "anchorStatus": "confirmed",
-    "anchorNote": "All eight anchors are confirmed built in site PR #6 (Dec 29) and go live when it merges. Each is also listed as anchorUrl in /protocol.json and /api/protocol."
+    "anchorNote": "All five anchors (#tulsi, #gotu-kola, #ashwagandha, #shilajit-resin and #triphala) are confirmed in site PR #6 and go live when it merges."
   },
   "privacy": {
     "saveHealthData": false,
