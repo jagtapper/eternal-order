@@ -6,11 +6,11 @@ import { describe, it } from "node:test";
 const files = [
   {
     path: "public/api/protocol/index.json",
-    sha256: "93dba6854885adb6417747ca870040397f8b21aa156c91396c842b002619691d",
+    sha256: "819fdca37b6162e40a5b9bbd661dde0119dc5d44b0853cda84e1bce086de5262",
   },
   {
     path: "public/api/protocol/rubric.json",
-    sha256: "04845f580c5a0b166d74df07c4922700c4eb75943ca8b4f96b7a901593a14c7b",
+    sha256: "2615e383bbdcbda19ea0eb621a8597786345f1c7b9aa5068c0a87f4612a2119c",
   },
 ] as const;
 
