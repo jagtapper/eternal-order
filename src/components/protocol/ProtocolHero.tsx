@@ -99,7 +99,7 @@ export function ProtocolHero() {
         </p>
         <h1 className="relative z-0 mt-4 max-w-[14em] font-display text-4xl leading-[1.05] tracking-[-0.035em] text-ivory sm:text-5xl md:text-6xl">
           Strengthen the{" "}
-          <span className="text-gold underline decoration-gold/55 decoration-dotted underline-offset-[0.14em]">
+          <span className="text-gold">
             vessel
           </span>{" "}
           for the long arc ahead
