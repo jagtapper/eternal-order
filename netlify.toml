@@ -66,6 +66,16 @@
   path = "/api/dining/*"
   function = "dining-fetch-log"
 
+[[edge_functions]]
+  path = "/your-myth"
+  function = "your-myth-head"
+  excludedPath = "/your-myth/assets/*"
+
+[[edge_functions]]
+  path = "/your-myth/*"
+  function = "your-myth-head"
+  excludedPath = "/your-myth/assets/*"
+
 [[headers]]
   for = "/protocol.json"
   [headers.values]
