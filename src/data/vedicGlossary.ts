@@ -57,6 +57,7 @@ export type VedicGlossaryId =
   | "nyaya"
   | "sutra"
   | "samsaya"
+  | "vikara"
   | "diwali"
   | "holi"
   | "navratri"
@@ -322,6 +323,10 @@ export const vedicGlossary: Record<VedicGlossaryId, VedicGlossaryEntry> = {
     term: "saṃśaya",
     meaning: "Doubt: a wavering judgment when the specific character of a thing is not yet settled.",
   },
+  vikara: {
+    term: "Vikāra",
+    meaning: "Modification: one substance appearing in different forms or states.",
+  },
   diwali: {
     term: "Diwali",
     meaning: "The festival of lights: lamps, shared meals, and a household turning toward clarity.",
@@ -505,6 +510,7 @@ export const vedicMatchers: { key: VedicGlossaryId; source: string }[] = [
   { key: "nyaya", source: "Ny[aā]ya" },
   { key: "sutra", source: "S[uū]tras?" },
   { key: "samsaya", source: "sa[ṃm]śaya|samsaya" },
+  { key: "vikara", source: "Vik[aā]ra|vik[aā]ra" },
   { key: "seva", source: "Seva|Sewa" },
   { key: "rakhi", source: "Rakhi" },
   { key: "rita", source: "Rita" },
