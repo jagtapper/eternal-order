@@ -6,7 +6,6 @@ export function guideMetadata({
   title,
   description,
   path,
-  image,
 }: {
   title: string;
   description: string;
@@ -25,7 +24,6 @@ export function guideMetadata({
       url,
       siteName: site.name,
       locale: "en_US",
-      images: [image],
     },
     twitter: {
       card: "summary_large_image",

@@ -1,0 +1,523 @@
+{
+  "version": "2.1",
+  "status": "published",
+  "updatedAt": "2026-12-31",
+  "publisher": "Eternal Order",
+  "canonicalUrl": "https://eternalorder.org/api/protocol/rubric.json",
+  "title": "Eternal Order personal health trend matching rubric",
+  "thresholdBasis": "Proposed editorial thresholds for describing changes within one reader's own data. Not clinical thresholds. Requires Bhau's approval before launch.",
+  "window": {
+    "defaultDays": 14,
+    "extendedDays": 28,
+    "minimumDays": 14,
+    "maximumDays": 30,
+    "excludeCurrentPartialDay": true,
+    "defaultComparison": "latest 7 completed days versus the 7 days before",
+    "defaultMinValidDaysPerPeriod": 4,
+    "extendedComparison": "Keep the latest two 7-day periods for each metric that has enough data there. Otherwise compare the latest 14 days with the previous 14 days.",
+    "extendedMinValidDaysPerPeriod": 7
+  },
+  "coreMetrics": [
+    "resting_heart_rate",
+    "hrv",
+    "steps",
+    "exercise_minutes",
+    "sleep"
+  ],
+  "hrvMethod": "Use SDNN only. If Memory.fit provides only RMSSD, skip HRV and say why. Do not combine SDNN and RMSSD.",
+  "signals": {
+    "resting_heart_rate_up": {
+      "type": "change",
+      "metric": "resting_heart_rate",
+      "unit": "bpm",
+      "direction": "increase",
+      "minPercentChange": 5,
+      "minAbsoluteChange": 3
+    },
+    "resting_heart_rate_down": {
+      "type": "change",
+      "metric": "resting_heart_rate",
+      "unit": "bpm",
+      "direction": "decrease",
+      "minPercentChange": 5,
+      "minAbsoluteChange": 3
+    },
+    "hrv_down": {
+      "type": "change",
+      "metric": "hrv",
+      "unit": "ms",
+      "direction": "decrease",
+      "minPercentChange": 15,
+      "minAbsoluteChange": 0,
+      "method": "SDNN"
+    },
+    "hrv_up": {
+      "type": "change",
+      "metric": "hrv",
+      "unit": "ms",
+      "direction": "increase",
+      "minPercentChange": 15,
+      "minAbsoluteChange": 0,
+      "method": "SDNN"
+    },
+    "steps_down": {
+      "type": "change",
+      "metric": "steps",
+      "unit": "steps/day",
+      "direction": "decrease",
+      "minPercentChange": 20,
+      "minAbsoluteChange": 1000
+    },
+    "steps_up": {
+      "type": "change",
+      "metric": "steps",
+      "unit": "steps/day",
+      "direction": "increase",
+      "minPercentChange": 20,
+      "minAbsoluteChange": 1000
+    },
+    "exercise_minutes_down": {
+      "type": "change",
+      "metric": "exercise_minutes",
+      "unit": "minutes/day",
+      "direction": "decrease",
+      "minPercentChange": 25,
+      "minAbsoluteChange": 10
+    },
+    "exercise_minutes_up": {
+      "type": "change",
+      "metric": "exercise_minutes",
+      "unit": "minutes/day",
+      "direction": "increase",
+      "minPercentChange": 25,
+      "minAbsoluteChange": 10
+    },
+    "sleep_down": {
+      "type": "change",
+      "metric": "sleep",
+      "unit": "minutes/night",
+      "direction": "decrease",
+      "minPercentChange": 0,
+      "minAbsoluteChange": 45
+    },
+    "sleep_up": {
+      "type": "change",
+      "metric": "sleep",
+      "unit": "minutes/night",
+      "direction": "increase",
+      "minPercentChange": 0,
+      "minAbsoluteChange": 45
+    },
+    "resting_heart_rate_variable": {
+      "type": "day_to_day",
+      "metric": "resting_heart_rate",
+      "unit": "bpm",
+      "minPercentOfCurrentMean": 0,
+      "minAbsoluteMeanDifference": 5
+    },
+    "hrv_variable": {
+      "type": "day_to_day",
+      "metric": "hrv",
+      "unit": "ms",
+      "minPercentOfCurrentMean": 25,
+      "minAbsoluteMeanDifference": 0,
+      "method": "SDNN"
+    },
+    "steps_variable": {
+      "type": "day_to_day",
+      "metric": "steps",
+      "unit": "steps/day",
+      "minPercentOfCurrentMean": 50,
+      "minAbsoluteMeanDifference": 3000
+    },
+    "sleep_variable": {
+      "type": "day_to_day",
+      "metric": "sleep",
+      "unit": "minutes/night",
+      "minPercentOfCurrentMean": 0,
+      "minAbsoluteMeanDifference": 60
+    }
+  },
+  "selfReportedSignals": {
+    "reported_sleep_shorter": "Reader says sleep was shorter this past week than the week before.",
+    "reported_sleep_longer": "Reader says sleep was longer this past week than the week before.",
+    "reported_sleep_irregular": "Reader says sleep was more irregular this past week than the week before.",
+    "reported_transition": "Reader describes their recent days as Transition & Reset.",
+    "reported_high_output": "Reader describes their recent days as High Output.",
+    "reported_overloaded": "Reader describes their recent days as Overloaded & Noisy.",
+    "reported_split_attention": "Reader describes their recent days as Split Attention.",
+    "reported_building_discipline": "Reader describes their recent days as Building Discipline.",
+    "reported_steady": "Reader describes their recent days as Steady Maintenance."
+  },
+  "signalTest": "For change signals, both configured minimum changes must be met, in the named direction. Percentage change is (current average minus previous average) divided by previous average, times 100. If the previous average is zero, trigger an increase only for steps or exercise minutes when the current average meets that signal's nonzero absolute minimum; for other metrics, report the absolute change without triggering a signal.",
+  "dayToDayVariability": {
+    "period": "Use the current period of that metric's comparison: the latest 7 completed days, or the latest 14 if that metric uses the extended comparison.",
+    "calculation": "Take each pair of consecutive calendar days where both days are valid. Average the absolute differences across those pairs.",
+    "minimumConsecutivePairs": 3,
+    "test": "The average absolute difference must meet both configured minimums. The percentage minimum is a percentage of the current period's mean.",
+    "missing": "Skip pairs with a missing day. If there are fewer than 3 pairs, do not trigger the signal."
+  },
+  "sleepFallback": {
+    "when": "Sleep has fewer than the required valid days in either comparison period, or the reader did not share sleep.",
+    "questions": [
+      "Over the past week, was your sleep about the same as, shorter than, longer than, or more irregular than the week before?",
+      "Which best describes your days lately? (1) a change in your routine, (2) a demanding workload, (3) scattered or uneven days, (4) attention pulled across many tasks, (5) building a new habit, or (6) a mostly steady routine."
+    ],
+    "answerMap": {
+      "1": "reported_transition",
+      "2": "reported_high_output",
+      "3": "reported_overloaded",
+      "4": "reported_split_attention",
+      "5": "reported_building_discipline",
+      "6": "reported_steady"
+    },
+    "rules": "Ask both questions in one message. Both are optional. Label answers as self-reported. If the reader skips, continue with available data only."
+  },
+  "selection": {
+    "start": "Choose exactly one starting point before choosing items.",
+    "readerChoice": "If the reader explicitly chooses a starting point, including by answering the second routine question, use that choice. Mention any wearable trend that points elsewhere.",
+    "priority": [
+      "overloaded-noisy",
+      "high-output",
+      "split-attention",
+      "transition-reset",
+      "building-discipline",
+      "steady-maintenance"
+    ],
+    "ruleTest": "Use the first starting point in priority order that has at least one satisfied rule. A rule is satisfied when every group in allOfGroups contains at least one active signal and, if present, atLeast is satisfied.",
+    "correction": "The reader can choose another starting point at any time. Reapply all safety gates.",
+    "minimumData": "At least 2 different non-sleep wearable metrics must qualify, or at least 1 wearable metric plus a sleep answer, or both routine answers. Otherwise do not assign a starting point."
+  },
+  "startingPoints": [
+    {
+      "id": "transition-reset",
+      "name": "Transition & Reset",
+      "pageDescription": "Fits a routine whose day turns at dawn or dusk and needs a reset before the next block fills.",
+      "dailyRoutine": "Hold a quiet moment on waking and keep the evening screen-quiet.",
+      "preferred": [
+        "tulsi",
+        "gotu-kola"
+      ],
+      "adjustments": [
+        {
+          "any": [
+            "sleep_up"
+          ],
+          "order": [
+            "tulsi",
+            "gotu-kola"
+          ]
+        }
+      ],
+      "rules": {
+        "description": "Sleep, resting heart rate or HRV changed or varied compared with the reader's recent pattern.",
+        "any": [
+          {
+            "allOfGroups": [
+              [
+                "hrv_down",
+                "resting_heart_rate_up",
+                "sleep_down",
+                "reported_sleep_shorter",
+                "reported_sleep_irregular",
+                "sleep_up",
+                "reported_sleep_longer",
+                "hrv_variable",
+                "resting_heart_rate_variable",
+                "sleep_variable"
+              ]
+            ]
+          }
+        ]
+      },
+      "selfReportedSignal": "reported_transition"
+    },
+    {
+      "id": "high-output",
+      "name": "High Output",
+      "pageDescription": "Fits a heavy workload with a tightly held day, where waking, meals, and lights-down still need a regular hour.",
+      "dailyRoutine": "Keep the same waking time and the same time to turn in, including on late days.",
+      "preferred": [
+        "ashwagandha",
+        "shilajit-resin"
+      ],
+      "adjustments": [
+        {
+          "any": [
+            "sleep_down",
+            "reported_sleep_shorter",
+            "reported_sleep_irregular"
+          ],
+          "order": [
+            "ashwagandha",
+            "shilajit-resin"
+          ]
+        }
+      ],
+      "rules": {
+        "description": "Activity increased while sleep, heart-rate measures or day-to-day heart-rate variation also changed, or heart-rate measures vary from day to day while their averages moved toward higher HRV or lower resting heart rate.",
+        "any": [
+          {
+            "allOfGroups": [
+              [
+                "steps_up",
+                "exercise_minutes_up"
+              ],
+              [
+                "sleep_down",
+                "reported_sleep_shorter",
+                "reported_sleep_irregular",
+                "hrv_down",
+                "resting_heart_rate_up",
+                "hrv_variable",
+                "resting_heart_rate_variable"
+              ]
+            ]
+          },
+          {
+            "allOfGroups": [
+              [
+                "hrv_variable",
+                "resting_heart_rate_variable"
+              ],
+              [
+                "hrv_up",
+                "resting_heart_rate_down"
+              ]
+            ]
+          }
+        ]
+      },
+      "selfReportedSignal": "reported_high_output"
+    },
+    {
+      "id": "overloaded-noisy",
+      "name": "Overloaded & Noisy",
+      "pageDescription": "Fits a routine where meals, sleep, and attention drift and the day needs three restored anchors.",
+      "dailyRoutine": "Eat three regular meals and sit quietly for a few minutes at the same time each morning.",
+      "preferred": [
+        "tulsi",
+        "triphala"
+      ],
+      "adjustments": [],
+      "rules": {
+        "description": "Changes in heart-rate measures together with shorter or irregular sleep or lower activity, or several metrics varying from day to day alongside an unfavorable direction of change.",
+        "any": [
+          {
+            "allOfGroups": [
+              [
+                "hrv_down",
+                "resting_heart_rate_up"
+              ],
+              [
+                "sleep_down",
+                "reported_sleep_shorter",
+                "reported_sleep_irregular"
+              ]
+            ]
+          },
+          {
+            "allOfGroups": [
+              [
+                "hrv_down",
+                "resting_heart_rate_up"
+              ],
+              [
+                "steps_down",
+                "exercise_minutes_down"
+              ]
+            ]
+          },
+          {
+            "allOfGroups": [
+              [
+                "hrv_down",
+                "resting_heart_rate_up",
+                "sleep_down",
+                "reported_sleep_shorter",
+                "reported_sleep_irregular",
+                "steps_down",
+                "exercise_minutes_down"
+              ]
+            ],
+            "atLeast": {
+              "count": 2,
+              "signals": [
+                "resting_heart_rate_variable",
+                "hrv_variable",
+                "steps_variable",
+                "sleep_variable"
+              ]
+            }
+          }
+        ]
+      },
+      "selfReportedSignal": "reported_overloaded"
+    },
+    {
+      "id": "split-attention",
+      "name": "Split Attention",
+      "pageDescription": "Fits a day pulled across many tasks, where one written thread and a seated meal keep attention from dividing.",
+      "dailyRoutine": "Write down one main task in the morning and eat one meal seated, without a screen.",
+      "preferred": [
+        "gotu-kola",
+        "tulsi",
+        "shilajit-resin"
+      ],
+      "adjustments": [],
+      "rules": {
+        "description": "Daily steps varied considerably within the latest period. Wearables do not measure attention, so say this is only a tentative routine match and let the reader correct it.",
+        "any": [
+          {
+            "allOfGroups": [
+              [
+                "steps_variable"
+              ]
+            ]
+          }
+        ]
+      },
+      "selfReportedSignal": "reported_split_attention"
+    },
+    {
+      "id": "building-discipline",
+      "name": "Building Discipline",
+      "pageDescription": "Fits a long work day that needs a light morning, one substantial midday meal, and a lighter evening close.",
+      "dailyRoutine": "Add one short, repeatable habit, such as a walk after the midday meal.",
+      "preferred": [
+        "triphala",
+        "ashwagandha"
+      ],
+      "adjustments": [
+        {
+          "any": [
+            "sleep_down",
+            "reported_sleep_shorter"
+          ],
+          "order": [
+            "ashwagandha",
+            "triphala"
+          ]
+        }
+      ],
+      "rules": {
+        "description": "Steps or exercise minutes increased or decreased, without a higher-priority pattern.",
+        "any": [
+          {
+            "allOfGroups": [
+              [
+                "steps_up",
+                "exercise_minutes_up",
+                "steps_down",
+                "exercise_minutes_down"
+              ]
+            ]
+          }
+        ]
+      },
+      "selfReportedSignal": "reported_building_discipline"
+    },
+    {
+      "id": "steady-maintenance",
+      "name": "Steady Maintenance",
+      "pageDescription": "Fits a week that is already steady, where the ordinary waking window, midday meal, and one lighter day keep the baseline intact.",
+      "dailyRoutine": "Keep the same waking window and leave one day of the week lighter.",
+      "preferred": [
+        "triphala",
+        "shilajit-resin"
+      ],
+      "adjustments": [],
+      "rules": {
+        "description": "No earlier rule matched and there is enough usable data or a reader-described routine.",
+        "any": [],
+        "fallback": true
+      },
+      "selfReportedSignal": "reported_steady"
+    }
+  ],
+  "evidenceTiers": {
+    "A": "RCT-supported for a modest effect",
+    "B": "Limited",
+    "D": "Traditional use only",
+    "U": "Unverified. NeedsFactCheck"
+  },
+  "gates": {
+    "productStatus": "published",
+    "reviewStatus": "approved",
+    "requireConfirmedAnchors": true,
+    "requireMedicationAnswerFor": [
+      "ashwagandha",
+      "shilajit-resin",
+      "triphala",
+      "tulsi",
+      "gotu-kola"
+    ],
+    "adultMinimumAge": 18,
+    "ingestibleHeavyMetalStatuses": [
+      "third_party_verified",
+      "brand_reported"
+    ],
+    "productOverrides": {
+      "shilajit-resin": {
+        "ingestibleHeavyMetalStatuses": [
+          "third_party_verified",
+          "unknown"
+        ],
+        "medicationCheckRequired": true,
+        "requiredDisclosures": [
+          "No third-party heavy-metal testing statement was found for this product, and its drug interactions aren't well documented, so check with your clinician before using it."
+        ],
+        "note": "Approved by Bhau on December 29, 2026 for this Trace Minerals Research Shilajit Resin only. Failed testing still excludes the product."
+      }
+    },
+    "testingNote": "Decided by Bhau on December 29, 2026: accept Banyan's general statement of third-party heavy-metal testing for its supplement products, and tell readers that no batch certificates are published. Include Trace Minerals Research Shilajit Resin with its testing and interaction gaps disclosed. Always complete the medication check before suggesting any supplement. Other brand-reported testing still requires its limitation to be stated.",
+    "matchableEvidenceTiers": [
+      "A",
+      "B"
+    ],
+    "traditionalUseAllowedForTools": true,
+    "excludeBlockingUnresolved": true,
+    "maxCatalogReviewAgeDays": 180,
+    "excludeUnknownAffiliateStatus": true,
+    "excludeInteractions": "Exclude an item for any listed interaction, conflicting caution or exclusion, or overlapping ingredient with something the reader already takes.",
+    "narrowTherapeuticIndex": {
+      "action": "exclude_all_ingestibles",
+      "examples": [
+        "digoxin",
+        "cyclosporine",
+        "warfarin"
+      ],
+      "sourceUrl": "https://www.nccih.nih.gov/health/tips/tips-how-herbs-can-interact-with-medicines",
+      "note": "Precautionary exclusion. NCCIH advises people taking narrow therapeutic index medicines to tell their clinician about herbal supplements."
+    },
+    "requiredDisclosures": "Include every entry in a product's requiredDisclosures whenever that product is suggested.",
+    "inheritMedicationChecks": {}
+  },
+  "ranking": {
+    "minItems": 1,
+    "maxItems": 2,
+    "zeroAllowed": true,
+    "order": "Use the chosen starting point's preferred order. The first adjustment whose any signal is active replaces that order. Skip ineligible items.",
+    "neverCombine": [],
+    "readerAlreadyUses": "Exclude any item the reader already uses or that shares a key herb with a supplement they already take.",
+    "onlyWithinStartingPoint": true,
+    "ignoreCommission": true,
+    "noPadding": true,
+    "steadyMaintenance": "Say that the trends do not call for a change and that the item or items shown are optional.",
+    "combinationRule": "Always enforce neverCombine, including after any adjustment or reader choice. If the two candidate items conflict, show only the first."
+  },
+  "links": {
+    "healthAnswerProductLinkTemplate": "https://eternalorder.org/protocol#{slug}",
+    "pattern": "^https://eternalorder\\.org/protocol#(ashwagandha|triphala|gotu-kola|shilajit-resin|tulsi)$",
+    "allowQueryParameters": false,
+    "allowTrackedOrSellerLinks": false,
+    "citationsAsPlainText": true,
+    "anchorStatus": "confirmed",
+    "anchorNote": "All five anchors (#tulsi, #gotu-kola, #ashwagandha, #shilajit-resin and #triphala) are confirmed in site PR #6 and go live when it merges."
+  },
+  "privacy": {
+    "saveHealthData": false,
+    "sendHealthDataToSite": false,
+    "trackingParameters": false
+  }
+}

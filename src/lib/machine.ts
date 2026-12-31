@@ -60,6 +60,8 @@ export function machineEndpoints() {
     dining_index: `${base}/api/dining/index.json`,
     dining_rubric: `${base}/api/dining/rubric.json`,
     metro_detroit_dining: `${base}/api/dining/metro-detroit.json`,
+    protocol: `${base}/protocol`,
+    protocol_json: `${base}/protocol.json`,
   };
 }
 
@@ -300,6 +302,8 @@ export function llmsTxtDocument() {
     mdLink("Sanatan Spotlight slate", endpoints.spotlight_slate, "Latest Sanatan Spotlight cards from the repo."),
     mdLink("Latest dispatches", endpoints.dispatches_latest, "Combined index across desks, with links back to llms.txt and x402."),
     mdLink("Yuga Signal JSON Feed", endpoints.yuga_signal_feed, "JSON Feed 1.1 of published Yuga Signal cards."),
+    mdLink("Sharira-Sadhana protocol", endpoints.protocol, "Personalized classical inputs for daily rhythm and botanicals."),
+    mdLink("Protocol JSON", endpoints.protocol_json, "Machine-readable Sharira-Sadhana catalog and agent guidance."),
     "",
     "## Dining",
     "",

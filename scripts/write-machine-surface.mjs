@@ -137,6 +137,8 @@ function endpoints() {
     dining_index: `${BASE}/api/dining/index.json`,
     dining_rubric: `${BASE}/api/dining/rubric.json`,
     metro_detroit_dining: `${BASE}/api/dining/metro-detroit.json`,
+    protocol: `${BASE}/protocol`,
+    protocol_json: `${BASE}/protocol.json`,
   };
 }
 
@@ -350,6 +352,16 @@ function llmsTxtDocument() {
       "Yuga Signal JSON Feed",
       eps.yuga_signal_feed,
       "JSON Feed 1.1 of published Yuga Signal cards.",
+    ),
+    mdLink(
+      "Sharira-Sadhana protocol",
+      eps.protocol,
+      "Personalized classical inputs for daily rhythm, botanicals, and ritual tools.",
+    ),
+    mdLink(
+      "Protocol JSON",
+      eps.protocol_json,
+      "Machine-readable Sharira-Sadhana catalog and agent guidance.",
     ),
     "",
     "## Dining",

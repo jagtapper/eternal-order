@@ -6,6 +6,7 @@
 // visitor has read a quarter of the page; tapping it opens the same card.
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, X } from "@phosphor-icons/react";
 import { GROKBOT_LINK, YUGA_TEMPLATE_LINK } from "@/lib/yuga-links";
 
@@ -21,10 +22,12 @@ function subscribeMobile(onStoreChange: () => void) {
 }
 
 function getMobileSnapshot() {
-  return window.matchMedia("(hover: none)").matches;
+  return !!window.matchMedia?.("(hover: none)").matches;
 }
 
 export function YugaSignalOffer() {
+  const pathname = usePathname();
+  const hideOnProtocol = pathname === "/protocol" || pathname.startsWith("/protocol/");
   const [open, setOpen] = useState(false);
   const [showButton, setShowButton] = useState(false);
   const isMobile = useSyncExternalStore(subscribeMobile, getMobileSnapshot, () => false);
@@ -49,7 +52,7 @@ export function YugaSignalOffer() {
 
   useEffect(() => {
     startedAt.current = Date.now();
-    const mobile = !!window.matchMedia?.("(hover: none)").matches;
+    const mobile = isMobile;
 
     if (mobile) {
       let maxY = window.scrollY;
@@ -116,6 +119,8 @@ export function YugaSignalOffer() {
 
   const templateHref = YUGA_TEMPLATE_LINK || "/education#yuga-signal";
   const templateExternal = !!YUGA_TEMPLATE_LINK;
+
+  if (hideOnProtocol) return null;
 
   return (
     <>

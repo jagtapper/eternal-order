@@ -18,9 +18,23 @@
  */
 
 /** Public vendor/distributor clicks stay paused until affiliate approvals land. */
-export const partnerAccessPaused = true;
+export const partnerAccessPaused = false;
 
-export const partnerKeys = ["banyan", "shilajit", "maharishi", "srisri"] as const;
+export const partnerKeys = [
+  "banyan",
+  "fullscript",
+  "shilajit",
+  "maharishi",
+  "srisri",
+  "paavani",
+  "organicindia",
+  "thorne",
+] as const;
+
+/** Destinations actually opened by live /protocol catalog links. */
+export const linkSourceKeys = ["fullscript", "thorne"] as const;
+
+export type LinkSourceKey = (typeof linkSourceKeys)[number];
 
 export type PartnerKey = (typeof partnerKeys)[number];
 
@@ -32,9 +46,13 @@ export type PartnerLink = {
 
 const AFFILIATE_FALLBACKS = {
   banyan: "https://www.banyanbotanicals.com/",
+  fullscript: "https://us.fullscript.com/s/pjagtap",
   shilajit: "https://www.purehimalayanshilajit.com/",
   maharishi: "https://mapi.com/",
   srisri: "https://www.srisritattva.com/",
+  paavani: "https://paavaniayurveda.com/",
+  organicindia: "https://us.fullscript.com/s/pjagtap",
+  thorne: "https://www.thorne.com/u/eternalorder",
 } as const;
 
 function parseHttpUrl(value: string | undefined): string | null {
@@ -84,6 +102,11 @@ export const partners: Record<PartnerKey, PartnerLink> = {
       AFFILIATE_FALLBACKS.banyan,
     ),
   },
+  fullscript: {
+    key: "fullscript",
+    name: "Fullscript dispensary",
+    href: AFFILIATE_FALLBACKS.fullscript,
+  },
   shilajit: {
     key: "shilajit",
     name: "Pure Himalayan Shilajit",
@@ -107,6 +130,21 @@ export const partners: Record<PartnerKey, PartnerLink> = {
       process.env.NEXT_PUBLIC_AFFILIATE_SRISRI_URL,
       AFFILIATE_FALLBACKS.srisri,
     ),
+  },
+  paavani: {
+    key: "paavani",
+    name: "PAAVANI Ayurveda",
+    href: AFFILIATE_FALLBACKS.paavani,
+  },
+  organicindia: {
+    key: "organicindia",
+    name: "Organic India",
+    href: AFFILIATE_FALLBACKS.organicindia,
+  },
+  thorne: {
+    key: "thorne",
+    name: "Thorne dispensary",
+    href: AFFILIATE_FALLBACKS.thorne,
   },
 };
 

@@ -24,8 +24,12 @@ export async function generateMetadata({
       title: article.title,
       description: article.description,
       type: "article",
-      images: [article.cover],
       url: `${site.url}/ideas/${slug}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.description,
     },
   };
 }

@@ -4,11 +4,12 @@ import { Footer } from "@/components/site/Footer";
 import { YugaSignalOffer } from "@/components/site/YugaSignalOffer";
 import { Nav } from "@/components/site/Nav";
 import { Analytics } from "@/components/site/Analytics";
-import { CodexClaimModal } from "@/components/protocol/CodexClaimModal";
 import { MotionRoot } from "@/components/motion/MotionRoot";
 import { ScrollWheel } from "@/components/motion/ScrollWheel";
+import { CodexClaimModal } from "@/components/protocol/CodexClaimModal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteJsonLd } from "@/lib/article-jsonld";
+import { metadataBaseFromEnv } from "@/lib/metadataBase";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -40,7 +41,7 @@ const mono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(metadataBaseFromEnv()),
   title: {
     default: site.title,
     template: `%s · ${site.name}`,

@@ -66,6 +66,41 @@
   path = "/api/dining/*"
   function = "dining-fetch-log"
 
+[[headers]]
+  for = "/protocol.json"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/api/protocol"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/api/protocol/index.json"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/api/protocol/rubric.json"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+
+# Serve the static machine spec when present; otherwise fall through to the API route.
+# /api/protocol/index.json and /api/protocol/rubric.json are static files.
+# Do not add an /api/protocol/* rewrite that would shadow them.
+[[redirects]]
+  from = "/protocol.json"
+  to = "/api/protocol"
+  status = 200
+  force = false
+
 # Your Living Myth (standalone SPA proxied invisibly at eternalorder.org/your-myth)
 [[redirects]]
   from = "/your-myth/assets/*"
@@ -96,3 +131,4 @@
   to = "/your-myth"
   status = 301
   force = true
+
