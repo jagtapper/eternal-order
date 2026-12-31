@@ -40,7 +40,7 @@ export function VesselCue() {
                   className="mt-4 max-w-xl text-[15px] leading-relaxed text-ivory-dim md:text-base"
                 >
                   <VedicTerm id="sharira-sadhana">Sharira-Sadhana</VedicTerm>:
-                  personalized classical botanicals and daily ritual tools to
+                  personalized classical botanicals to
                   strengthen the vessel for the long arc ahead.
                 </p>
               </div>

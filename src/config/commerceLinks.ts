@@ -27,15 +27,12 @@ export const partnerKeys = [
   "maharishi",
   "srisri",
   "paavani",
+  "organicindia",
+  "thorne",
 ] as const;
 
-/** Destinations actually opened by live /protocol product links. */
-export const linkSourceKeys = [
-  "fullscript",
-  "banyan",
-  "srisri",
-  "paavani",
-] as const;
+/** Destinations actually opened by live /protocol catalog links. */
+export const linkSourceKeys = ["fullscript", "thorne"] as const;
 
 export type LinkSourceKey = (typeof linkSourceKeys)[number];
 
@@ -54,6 +51,8 @@ const AFFILIATE_FALLBACKS = {
   maharishi: "https://mapi.com/",
   srisri: "https://www.srisritattva.com/",
   paavani: "https://paavaniayurveda.com/",
+  organicindia: "https://us.fullscript.com/s/pjagtap",
+  thorne: "https://www.thorne.com/u/eternalorder",
 } as const;
 
 function parseHttpUrl(value: string | undefined): string | null {
@@ -136,6 +135,16 @@ export const partners: Record<PartnerKey, PartnerLink> = {
     key: "paavani",
     name: "PAAVANI Ayurveda",
     href: AFFILIATE_FALLBACKS.paavani,
+  },
+  organicindia: {
+    key: "organicindia",
+    name: "Organic India",
+    href: AFFILIATE_FALLBACKS.organicindia,
+  },
+  thorne: {
+    key: "thorne",
+    name: "Thorne dispensary",
+    href: AFFILIATE_FALLBACKS.thorne,
   },
 };
 

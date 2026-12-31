@@ -20,7 +20,7 @@ import { vedicGlossary, type VedicGlossaryId } from "@/data/vedicGlossary";
 export const PROTOCOL_PAGE_URL = "https://eternalorder.org/protocol";
 export const PROTOCOL_JSON_URL = "https://eternalorder.org/protocol.json";
 export const PROTOCOL_PAGE_DESCRIPTION =
-  "Sharira-Sadhana: personalized classical botanicals and daily ritual tools to strengthen the vessel for the long arc ahead. Educational only.";
+  "Sharira-Sadhana: personalized classical botanicals to strengthen the vessel for the long arc ahead. Educational only.";
 
 const AGENT_GUIDANCE = [
   "Interview the visitor with 2–3 operational questions about the current daily routine: waking and lights-down hours, meal timing, workload, attention load, and whether the week is already steady.",
@@ -96,7 +96,7 @@ export function protocolJsonDocument() {
     tiers: {
       tier_2_daily_inputs: {
         id: "tier_2_daily_inputs",
-        name: "Classical Botanicals & Daily Ritual Tools",
+        name: "Classical Botanicals",
         role: "Personalized classical inputs for daily resilience, clarity, and rhythm, matched to the current routine and linked to verified product pages.",
         price: null,
         partners: linkSourceKeys.map((key) => ({
@@ -140,7 +140,7 @@ export function protocolPageJsonLd() {
         description: doc.purpose,
         isPartOf: { "@id": "https://eternalorder.org/#website" },
         about:
-          "Personalized classical botanicals and daily ritual tools to strengthen the vessel for the long arc ahead.",
+          "Personalized classical botanicals to strengthen the vessel for the long arc ahead.",
         significantLink: PROTOCOL_JSON_URL,
       },
       {

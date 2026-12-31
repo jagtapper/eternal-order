@@ -82,13 +82,6 @@ export const protocols: readonly ProtocolState[] = [
         timing: "After the morning sit, before the day fills",
         note: "Classical support for medha, the faculty of retention and clear regard.",
       },
-      {
-        role: "A clean start to the morning",
-        name: "Copper tongue scraper",
-        anupana: "Not ingested",
-        timing: "Waking, before water or food",
-        note: "A dinacharya instrument. It clears the night coat so the morning starts clean.",
-      },
     ],
   },
   {
@@ -136,13 +129,6 @@ export const protocols: readonly ProtocolState[] = [
         timing: "Morning, apart from the heavy meal",
         note: "A mineral-pitch rasayana, classically taken to support ojas. Follow the partner's labeled serving. A rice-grain of resin in warm water is the traditional measure.",
       },
-      {
-        role: "Support for the constitutional reserve",
-        name: "Amalaki / Chyawanprash",
-        anupana: "Warm water alongside a small portion",
-        timing: "Morning",
-        note: "A classical rasayana for the constitutional reserve.",
-      },
     ],
   },
   {
@@ -160,7 +146,7 @@ export const protocols: readonly ProtocolState[] = [
     dinacharya: [
       {
         anchor: "Dawn",
-        text: "Scrape the tongue at waking, then take a few slow passes with a kansa wand, before any intake.",
+        text: "Scrape the tongue at waking, before any intake.",
       },
       {
         anchor: "Meals",
@@ -182,13 +168,6 @@ export const protocols: readonly ProtocolState[] = [
         anupana: "Warm water, apart from the meal",
         timing: "Evening",
         note: "Classical support for agni as the day closes.",
-      },
-      {
-        role: "Settle before sleep",
-        name: "Kansa wand",
-        anupana: "A drop of oil if the skin is dry. Not ingested.",
-        timing: "Night, a few slow passes on the soles or the face",
-        note: "A dinacharya instrument for settling the surface of the body before sleep.",
       },
       {
         role: "Calm afternoon reset",
@@ -285,13 +264,6 @@ export const protocols: readonly ProtocolState[] = [
     ],
     rasayanas: [
       {
-        role: "Support for the constitutional reserve",
-        name: "Amalaki / Chyawanprash",
-        anupana: "Warm water alongside a small portion",
-        timing: "Morning, while agni is waking",
-        note: "A classical rasayana for the constitutional reserve.",
-      },
-      {
         role: "A settled close to the day",
         name: "Triphala",
         anupana: "Warm water, apart from the meal",
@@ -346,25 +318,11 @@ export const protocols: readonly ProtocolState[] = [
         note: "Mineral tone for ojas. A steady classical measure. Follow the partner's labeled serving.",
       },
       {
-        role: "Support for the constitutional reserve",
-        name: "Amalaki / Chyawanprash",
-        anupana: "Warm water alongside a small portion",
-        timing: "Morning",
-        note: "Support for the constitutional reserve.",
-      },
-      {
         role: "A settled close to the day",
         name: "Triphala",
         anupana: "Warm water, apart from the meal",
         timing: "Evening",
         note: "The day's agni closed with a clearing note.",
-      },
-      {
-        role: "A clean start to the morning",
-        name: "Copper tongue scraper",
-        anupana: "Not ingested",
-        timing: "Every waking, before water",
-        note: "The baseline instrument of dinacharya.",
       },
     ],
   },

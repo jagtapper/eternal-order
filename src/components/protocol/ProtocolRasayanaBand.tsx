@@ -25,10 +25,19 @@ import {
 
 const linkSourceLabels: Record<LinkSourceKey, string> = {
   fullscript: "Fullscript dispensary",
-  banyan: "Banyan Botanicals",
-  srisri: "Sri Sri Tattva",
-  paavani: "PAAVANI Ayurveda",
+  thorne: "Thorne dispensary",
 };
+
+const catalogLinks = [
+  {
+    label: "Fullscript dispensary",
+    href: "https://us.fullscript.com/s/pjagtap/shop",
+  },
+  {
+    label: "Thorne dispensary",
+    href: "https://www.thorne.com/u/eternalorder",
+  },
+] as const;
 
 export function ProtocolRasayanaBand({
   partners,
@@ -57,10 +66,10 @@ export function ProtocolRasayanaBand({
             Personalized Inputs
           </p>
           <h2 className="mt-3 max-w-xl font-display text-3xl leading-[1.12] tracking-[-0.03em] text-ivory md:text-4xl">
-            Classical botanicals and daily ritual tools
+            Classical botanicals
           </h2>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-ivory-dim">
-            Curated preparations and practice tools that support{" "}
+            Curated preparations that support{" "}
             <VedicTerm id="ojas">Ojas</VedicTerm>,{" "}
             <VedicTerm id="agni">Agni</VedicTerm>, and constitutional reserve.
             Your starting plan above shows which ones fit.
@@ -130,6 +139,40 @@ export function ProtocolRasayanaBand({
                       <div id={item.slug} className={rowClass}>
                         {body}
                       </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div className="mt-8 rounded-2xl border border-ivory/12 bg-ink/45 px-4 py-4 backdrop-blur-sm">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
+              Browse the full catalog
+            </p>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+              {catalogLinks.map((item) => {
+                const href = partnerAccessPaused
+                  ? ""
+                  : buildTrackedUrl(item.href, seasonId, "catalog");
+                return (
+                  <li key={item.href}>
+                    {href ? (
+                      <ProtocolCommerceLink
+                        href={href}
+                        rel="sponsored noopener noreferrer"
+                        event="protocol_affiliate_click"
+                        params={{
+                          partner: item.label,
+                          botanical: "Full catalog",
+                          season_id: seasonId,
+                        }}
+                        className="text-[13px] text-ivory-dim transition-colors duration-500 hover:text-gold"
+                      >
+                        {item.label} ↗
+                      </ProtocolCommerceLink>
+                    ) : (
+                      <span className="text-[13px] text-ivory-dim">{item.label}</span>
                     )}
                   </li>
                 );

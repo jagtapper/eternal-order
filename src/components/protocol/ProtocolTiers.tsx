@@ -12,14 +12,14 @@ const steps = [
   {
     eyebrow: "02",
     title: "Get a tailored protocol",
-    role: "See the matching daily rhythm and the classical botanicals and ritual tools that fit it.",
+    role: "See the matching daily rhythm and the classical botanicals that fit it.",
     href: "#states",
     action: "See the starting plan ↓",
   },
   {
     eyebrow: "03",
     title: "Open the matching product pages",
-    role: "Go straight to the product page for each matched preparation or ritual tool.",
+    role: "Go straight to the product page for each matched preparation.",
     href: "#rasayana",
     action: "See personalized inputs ↓",
   },
@@ -34,12 +34,12 @@ export function ProtocolTiers() {
             Personalized Inputs
           </p>
           <h2 className="mt-3 font-display text-3xl leading-[1.15] tracking-[-0.03em] text-ivory md:text-4xl">
-            Classical botanicals and daily ritual tools
+            Classical botanicals
           </h2>
           <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-ivory-dim">
             Match your current routine to a short list of{" "}
-            <VedicTerm id="rasayana">Rasayana</VedicTerm> preparations and
-            practice tools, then open the verified product pages directly.
+            <VedicTerm id="rasayana">Rasayana</VedicTerm> preparations, then
+            open the product pages directly.
           </p>
         </Reveal>
         <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">

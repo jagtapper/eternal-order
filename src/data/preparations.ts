@@ -10,10 +10,7 @@ export type PreparationId =
   | "brahmi-gotu-kola"
   | "ashwagandha"
   | "shilajit"
-  | "chyawanprash"
-  | "triphala"
-  | "tongue-cleaner"
-  | "kansa-wand";
+  | "triphala";
 
 export type PreparationLinkType = "fullscript" | "direct";
 
@@ -22,10 +19,7 @@ export type PreparationSlug =
   | "triphala"
   | "gotu-kola"
   | "shilajit-resin"
-  | "tulsi"
-  | "chyawanprash"
-  | "copper-tongue-scraper"
-  | "kansa-wand";
+  | "tulsi";
 
 export type Preparation = {
   id: PreparationId;
@@ -41,20 +35,21 @@ export type Preparation = {
   imageAlt: string;
 };
 
-/** Product-level URLs verified live on the vetted partner storefronts. */
+/** Product-level URLs verified live on the Fullscript dispensary. */
 export const preparations: readonly Preparation[] = [
   {
     id: "tulsi",
     slug: "tulsi",
-    name: "Tulsi",
-    aliases: ["Tulsi"],
-    partner: "banyan",
-    partnerName: "Banyan Botanicals",
-    productUrl: "https://www.banyanbotanicals.com/products/tulsi-tablets",
-    linkType: "direct",
+    name: "Tulsi Holy Basil",
+    aliases: ["Tulsi", "Tulsi Holy Basil"],
+    partner: "organicindia",
+    partnerName: "Organic India",
+    productUrl:
+      "https://us.fullscript.com/s/pjagtap/shop/product/U3ByZWU6OlByb2R1Y3QtNzYxMTk=",
+    linkType: "fullscript",
     whoItFits: "A morning or afternoon reset when the day needs a calm opening.",
     image: "/images/protocol/cards/product-tulsi.webp",
-    imageAlt: "Fresh Tulsi holy basil sprigs on dark stone",
+    imageAlt: "Organic India Tulsi Holy Basil bottle",
   },
   {
     id: "brahmi-gotu-kola",
@@ -99,19 +94,6 @@ export const preparations: readonly Preparation[] = [
     imageAlt: "Dark shilajit resin in a brass spoon beside a rough mineral stone",
   },
   {
-    id: "chyawanprash",
-    slug: "chyawanprash",
-    name: "Amalaki / Chyawanprash",
-    aliases: ["Amalaki / Chyawanprash"],
-    partner: "banyan",
-    partnerName: "Banyan Botanicals",
-    productUrl: "https://www.banyanbotanicals.com/products/chyavanprash-7",
-    linkType: "direct",
-    whoItFits: "A morning rasayana for constitutional reserve across a steady or building week.",
-    image: "/images/protocol/cards/product-chyawanprash.webp",
-    imageAlt: "Fresh amalaki fruit beside a clay jar and a wooden spoon of chyawanprash",
-  },
-  {
     id: "triphala",
     slug: "triphala",
     name: "Triphala",
@@ -124,32 +106,6 @@ export const preparations: readonly Preparation[] = [
     whoItFits: "An evening close when the day needs a settled finish.",
     image: "/images/protocol/cards/product-triphala.webp",
     imageAlt: "Triphala fruits and a small pile of powder on dark stone",
-  },
-  {
-    id: "tongue-cleaner",
-    slug: "copper-tongue-scraper",
-    name: "Copper tongue cleaner",
-    aliases: ["Copper tongue cleaner", "Copper tongue scraper"],
-    partner: "paavani",
-    partnerName: "PAAVANI Ayurveda",
-    productUrl: "https://paavaniayurveda.com/products/copper-tongue-cleaner",
-    linkType: "direct",
-    whoItFits: "A waking instrument for a clean start before water or food.",
-    image: "/images/protocol/cards/product-copper-tongue-scraper.webp",
-    imageAlt: "A copper tongue scraper resting on dark stone",
-  },
-  {
-    id: "kansa-wand",
-    slug: "kansa-wand",
-    name: "Kansa wand",
-    aliases: ["Kansa wand"],
-    partner: "srisri",
-    partnerName: "Sri Sri Tattva",
-    productUrl: "https://www.srisritattva.com/products/kansa-massage-wand-by-shankara",
-    linkType: "direct",
-    whoItFits: "A night settling pass when the day has been noisy or unanchored.",
-    image: "/images/protocol/cards/product-kansa-wand.webp",
-    imageAlt: "A kansa massage wand with a wooden handle on dark stone",
   },
 ];
 

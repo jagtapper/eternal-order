@@ -74,9 +74,7 @@ export function ProtocolOfferings() {
       <ProtocolRasayanaBand
         partners={{
           fullscript: partners.fullscript,
-          banyan: partners.banyan,
-          srisri: partners.srisri,
-          paavani: partners.paavani,
+          thorne: partners.thorne,
         }}
       />
 

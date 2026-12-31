@@ -33,7 +33,7 @@ describe("protocolJsonDocument", () => {
     assert.match(json.agent_guidance, /personalized classical botanical or daily ritual/);
     assert.equal(
       json.purpose,
-      "Sharira-Sadhana: personalized classical botanicals and daily ritual tools to strengthen the vessel for the long arc ahead. Educational only.",
+      "Sharira-Sadhana: personalized classical botanicals to strengthen the vessel for the long arc ahead. Educational only.",
     );
     assert.doesNotMatch(json.purpose, /Satya Yuga|as we enter/i);
     assert.equal(json.disclosures.dshea, DSHEA_DISCLAIMER);
@@ -44,8 +44,12 @@ describe("protocolJsonDocument", () => {
       json.agent_guidance,
       /direct_product_url rather than sending them to a general store homepage/,
     );
-    assert.ok(json.preparations.length >= 8);
-    assert.ok(json.tiers.tier_2_daily_inputs.preparations.length >= 8);
+    assert.equal(json.preparations.length, 5);
+    assert.equal(json.tiers.tier_2_daily_inputs.preparations.length, 5);
+    assert.doesNotMatch(
+      JSON.stringify(json),
+      /chyawanprash|copper-tongue-scraper|kansa-wand|PAAVANI|Sri Sri Tattva|tulsi-tablets/,
+    );
 
     const byId = Object.fromEntries(
       json.preparations.map((preparation) => [preparation.id, preparation]),
@@ -57,19 +61,9 @@ describe("protocolJsonDocument", () => {
     );
     assert.equal(byId["brahmi-gotu-kola"].slug, "gotu-kola");
     assert.equal(byId.shilajit.slug, "shilajit-resin");
-    assert.equal(byId["tongue-cleaner"].slug, "copper-tongue-scraper");
     assert.deepEqual(
       json.preparations.map((preparation) => preparation.slug).sort(),
-      [
-        "ashwagandha",
-        "chyawanprash",
-        "copper-tongue-scraper",
-        "gotu-kola",
-        "kansa-wand",
-        "shilajit-resin",
-        "triphala",
-        "tulsi",
-      ],
+      ["ashwagandha", "gotu-kola", "shilajit-resin", "triphala", "tulsi"],
     );
     assert.equal(byId.ashwagandha.link_type, "fullscript");
     assert.match(
@@ -82,23 +76,16 @@ describe("protocolJsonDocument", () => {
     assert.equal(byId.shilajit.name, "Shilajit resin");
     assert.equal(byId.shilajit.partner, "Trace Minerals Research");
     assert.equal(byId.shilajit.link_type, "fullscript");
-    assert.equal(byId.tulsi.link_type, "direct");
+    assert.equal(byId.tulsi.name, "Tulsi Holy Basil");
+    assert.equal(byId.tulsi.partner, "Organic India");
+    assert.equal(byId.tulsi.link_type, "fullscript");
     assert.match(
       byId.tulsi.direct_product_url ?? "",
-      /^https:\/\/www\.banyanbotanicals\.com\/products\/tulsi-tablets/,
+      /^https:\/\/us\.fullscript\.com\/s\/pjagtap\/shop\/product\/U3ByZWU6OlByb2R1Y3QtNzYxMTk=/,
     );
-    assert.equal(byId.chyawanprash.link_type, "direct");
-    assert.equal(byId["tongue-cleaner"].name, "Copper tongue cleaner");
-    assert.equal(byId["tongue-cleaner"].partner, "PAAVANI Ayurveda");
-    assert.equal(byId["tongue-cleaner"].link_type, "direct");
-    assert.match(
-      byId["tongue-cleaner"].direct_product_url ?? "",
-      /^https:\/\/paavaniayurveda\.com\/products\/copper-tongue-cleaner/,
-    );
-    assert.equal(byId["kansa-wand"].link_type, "direct");
     assert.deepEqual(
       json.tiers.tier_2_daily_inputs.partners.map((source) => source.key),
-      ["fullscript", "banyan", "srisri", "paavani"],
+      ["fullscript", "thorne"],
     );
     assert.doesNotMatch(
       JSON.stringify(json.tiers.tier_2_daily_inputs.partners),
