@@ -48,7 +48,7 @@ export function YugaSignalInviteBar({ className = "" }: { className?: string }) 
             Get Yuga Signal updates
           </h2>
           <p className="mt-1 text-[13px] leading-snug text-ivory-dim">
-            One note when new cards are ready. No membership. Not sold.
+            A weekly brief matched to what you care about, plus an optional heads-up the day a new card fits. No membership. Not sold.
           </p>
         </div>
         <div className="flex min-w-0 flex-1 flex-col gap-3">
@@ -91,7 +91,7 @@ export function YugaSignalInvite({
       </p>
       <Subscribe
         variant="embed"
-        hint="One note when the next Yuga Signal cards are ready. That is all."
+        hint="A weekly brief matched to what you care about, plus an optional heads-up the day a new card fits. That is all."
       />
       <div className="mt-6 border-t border-ivory/10 pt-6">
         <p className="text-[13px] leading-relaxed text-ivory-dim">
