@@ -1,5 +1,5 @@
 {
-  "version": "2.1",
+  "version": "2.3",
   "status": "published",
   "updatedAt": "2026-12-31",
   "publisher": "Eternal Order",
@@ -159,12 +159,12 @@
       "affiliate": {
         "status": "physician_dispensary",
         "commissionVerified": false,
-        "disclosure": "The protocol page may lead to Dr. Jagtap's physician-run dispensary, and the practice may earn money from purchases.",
-        "sourceNote": "Fullscript listing: Organic India Tulsi Holy Basil, 90 capsules, in stock (confirmed by Eternal Order Chief of Staff, Dec 31, 2026). Fullscript pays Bhau a 30% margin on regular orders as of Dec 31, 2026, as reported by Eternal Order Chief of Staff. Actual payout was not independently verified."
+        "disclosure": "The protocol page may lead to the Eternal Order Fullscript dispensary, and Eternal Order may earn money from purchases.",
+        "sourceNote": "Fullscript listing: Organic India Tulsi Holy Basil, 90 capsules, in stock (confirmed by Eternal Order Chief of Staff, Dec 31, 2026). Eternal Order may earn from purchases through these links."
       },
       "unresolved": [
         {
-          "item": "Heavy-metal and third-party testing for Organic India Tulsi - Holy Basil Capsules, and the California lead warning on its product page. NeedsFactCheck. The current rubric excludes supplements with unknown heavy-metal testing unless Bhau has approved an exception.",
+          "item": "Heavy-metal and third-party testing for Organic India Tulsi - Holy Basil Capsules, and the California lead warning on its product page. NeedsFactCheck. The current rubric excludes supplements with unknown heavy-metal testing unless the editor has approved an exception.",
           "status": "NeedsFactCheck",
           "blocking": true
         }
@@ -275,7 +275,7 @@
         "reportUrl": null,
         "testedAt": null,
         "sourceUrl": "https://www.banyanbotanicals.com/pages/banyan-herbs-quality-control-and-testing",
-        "note": "Brand-wide statement: Banyan says independent third-party laboratories test its herbs and products for arsenic, cadmium, lead and mercury, and that its products meet ANSI 173 and AHPA guidelines. On December 29, 2026, Bhau accepted this general statement for Health matching. No batch certificates are published."
+        "note": "Brand-wide statement: Banyan says independent third-party laboratories test its herbs and products for arsenic, cadmium, lead and mercury, and that its products meet ANSI 173 and AHPA guidelines. On December 29, 2026, the editor accepted this general statement for Health matching. No batch certificates are published."
       },
       "conditionExclusions": [
         "pregnancy",
@@ -285,8 +285,8 @@
       "affiliate": {
         "status": "physician_dispensary",
         "commissionVerified": false,
-        "disclosure": "The protocol page may lead to Dr. Jagtap's physician-run dispensary, and the practice may earn money from purchases.",
-        "sourceNote": "The protocol preview links this item to Dr. Jagtap's dispensary and says such links may earn the practice a margin. Actual payout was not verified."
+        "disclosure": "The protocol page may lead to the Eternal Order Fullscript dispensary, and Eternal Order may earn money from purchases.",
+        "sourceNote": "The protocol preview links this item to the Eternal Order Fullscript dispensary and says such links may earn a margin. Actual payout was not verified."
       },
       "unresolved": [
         {
@@ -454,7 +454,7 @@
         "reportUrl": null,
         "testedAt": null,
         "sourceUrl": "https://www.banyanbotanicals.com/pages/banyan-herbs-quality-control-and-testing",
-        "note": "Brand-wide statement: Banyan says independent third-party laboratories test its herbs and products for arsenic, cadmium, lead and mercury, and that its products meet ANSI 173 and AHPA guidelines. On December 29, 2026, Bhau accepted this general statement for Health matching. No batch certificates are published."
+        "note": "Brand-wide statement: Banyan says independent third-party laboratories test its herbs and products for arsenic, cadmium, lead and mercury, and that its products meet ANSI 173 and AHPA guidelines. On December 29, 2026, the editor accepted this general statement for Health matching. No batch certificates are published."
       },
       "conditionExclusions": [
         "pregnancy",
@@ -468,8 +468,8 @@
       "affiliate": {
         "status": "physician_dispensary",
         "commissionVerified": false,
-        "disclosure": "The protocol page may lead to Dr. Jagtap's physician-run dispensary, and the practice may earn money from purchases.",
-        "sourceNote": "The protocol preview links this item to Dr. Jagtap's dispensary and says such links may earn the practice a margin. Actual payout was not verified."
+        "disclosure": "The protocol page may lead to the Eternal Order Fullscript dispensary, and Eternal Order may earn money from purchases.",
+        "sourceNote": "The protocol preview links this item to the Eternal Order Fullscript dispensary and says such links may earn a margin. Actual payout was not verified."
       },
       "unresolved": [
         {
@@ -611,17 +611,17 @@
       "affiliate": {
         "status": "physician_dispensary",
         "commissionVerified": false,
-        "disclosure": "The protocol page may lead to Dr. Jagtap's physician-run dispensary, and the practice may earn money from purchases.",
-        "sourceNote": "The protocol preview links this item to Dr. Jagtap's dispensary and says such links may earn the practice a margin. Actual payout was not verified."
+        "disclosure": "The protocol page may lead to the Eternal Order Fullscript dispensary, and Eternal Order may earn money from purchases.",
+        "sourceNote": "The protocol preview links this item to the Eternal Order Fullscript dispensary and says such links may earn a margin. Actual payout was not verified."
       },
       "unresolved": [
         {
-          "item": "Product-specific heavy-metal and third-party testing, including thallium. NeedsFactCheck. Accepted by Bhau on December 29, 2026 for Health matching with disclosure to readers.",
+          "item": "Product-specific heavy-metal and third-party testing, including thallium. NeedsFactCheck. Accepted by the editor on December 29, 2026 for Health matching with disclosure to readers.",
           "status": "NeedsFactCheck",
           "blocking": false
         },
         {
-          "item": "Drug interactions, pregnancy, breastfeeding and other contraindications. NeedsFactCheck. Accepted by Bhau on December 29, 2026 for Health matching with disclosure to readers.",
+          "item": "Drug interactions, pregnancy, breastfeeding and other contraindications. NeedsFactCheck. Accepted by the editor on December 29, 2026 for Health matching with disclosure to readers.",
           "status": "NeedsFactCheck",
           "blocking": false
         },
@@ -766,7 +766,7 @@
         "reportUrl": null,
         "testedAt": null,
         "sourceUrl": "https://www.banyanbotanicals.com/pages/banyan-herbs-quality-control-and-testing",
-        "note": "Brand-wide statement: Banyan says independent third-party laboratories test its herbs and products for arsenic, cadmium, lead and mercury, and that its products meet ANSI 173 and AHPA guidelines. On December 29, 2026, Bhau accepted this general statement for Health matching. No batch certificates are published."
+        "note": "Brand-wide statement: Banyan says independent third-party laboratories test its herbs and products for arsenic, cadmium, lead and mercury, and that its products meet ANSI 173 and AHPA guidelines. On December 29, 2026, the editor accepted this general statement for Health matching. No batch certificates are published."
       },
       "conditionExclusions": [
         "pregnancy",
@@ -776,8 +776,8 @@
       "affiliate": {
         "status": "physician_dispensary",
         "commissionVerified": false,
-        "disclosure": "The protocol page may lead to Dr. Jagtap's physician-run dispensary, and the practice may earn money from purchases.",
-        "sourceNote": "The protocol preview links this item to Dr. Jagtap's dispensary and says such links may earn the practice a margin. Actual payout was not verified."
+        "disclosure": "The protocol page may lead to the Eternal Order Fullscript dispensary, and Eternal Order may earn money from purchases.",
+        "sourceNote": "The protocol preview links this item to the Eternal Order Fullscript dispensary and says such links may earn a margin. Actual payout was not verified."
       },
       "unresolved": [
         {

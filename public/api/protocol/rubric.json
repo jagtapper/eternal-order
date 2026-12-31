@@ -1,11 +1,11 @@
 {
-  "version": "2.1",
+  "version": "2.3",
   "status": "published",
   "updatedAt": "2026-12-31",
   "publisher": "Eternal Order",
   "canonicalUrl": "https://eternalorder.org/api/protocol/rubric.json",
   "title": "Eternal Order personal health trend matching rubric",
-  "thresholdBasis": "Proposed editorial thresholds for describing changes within one reader's own data. Not clinical thresholds. Requires Bhau's approval before launch.",
+  "thresholdBasis": "Proposed editorial thresholds for describing changes within one reader's own data. Not clinical thresholds. Requires the editor's approval before launch.",
   "window": {
     "defaultDays": 14,
     "extendedDays": 28,
@@ -467,10 +467,10 @@
         "requiredDisclosures": [
           "No third-party heavy-metal testing statement was found for this product, and its drug interactions aren't well documented, so check with your clinician before using it."
         ],
-        "note": "Approved by Bhau on December 29, 2026 for this Trace Minerals Research Shilajit Resin only. Failed testing still excludes the product."
+        "note": "Approved by the editor on December 29, 2026 for this Trace Minerals Research Shilajit Resin only. Failed testing still excludes the product."
       }
     },
-    "testingNote": "Decided by Bhau on December 29, 2026: accept Banyan's general statement of third-party heavy-metal testing for its supplement products, and tell readers that no batch certificates are published. Include Trace Minerals Research Shilajit Resin with its testing and interaction gaps disclosed. Always complete the medication check before suggesting any supplement. Other brand-reported testing still requires its limitation to be stated.",
+    "testingNote": "Decided by the editor on December 29, 2026: accept Banyan's general statement of third-party heavy-metal testing for its supplement products, and tell readers that no batch certificates are published. Include Trace Minerals Research Shilajit Resin with its testing and interaction gaps disclosed. Always complete the medication check before suggesting any supplement. Other brand-reported testing still requires its limitation to be stated.",
     "matchableEvidenceTiers": [
       "A",
       "B"
