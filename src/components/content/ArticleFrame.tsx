@@ -10,9 +10,11 @@ import { VedicText } from "@/components/VedicTerm";
 export function ArticleFrame({
   article,
   children,
+  plainTitle = false,
 }: {
   article: Article;
   children: ReactNode;
+  plainTitle?: boolean;
 }) {
   const kind = kindMeta[article.kind];
 
@@ -32,7 +34,7 @@ export function ArticleFrame({
           ) : null}
         </p>
         <h1 className="mt-5 font-display text-4xl leading-[1.08] tracking-[-0.03em] text-ivory md:text-6xl">
-          <VedicText text={article.title} />
+          {plainTitle ? article.title : <VedicText text={article.title} />}
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ivory-dim">
           <VedicText text={article.description} />

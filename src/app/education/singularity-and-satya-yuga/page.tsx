@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArticleFrame } from "@/components/content/ArticleFrame";
 import { VedicTerm } from "@/components/VedicTerm";
@@ -39,9 +40,25 @@ const practices = [
   "daily practice",
 ] as const;
 
+function EssayStill({ src, alt }: { src: string; alt: string }) {
+  return (
+    <figure className="media-frame !mt-8">
+      <div className="relative aspect-[16/9] overflow-hidden">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="(max-width: 768px) 100vw, 680px"
+          className="object-cover"
+        />
+      </div>
+    </figure>
+  );
+}
+
 export default function SingularityEssayPage() {
   return (
-    <ArticleFrame article={singularityEssay}>
+    <ArticleFrame article={singularityEssay} plainTitle>
       <h2>Two maps of the same horizon</h2>
       <p>
         Futurists describe a coming Singularity, the point where machine
@@ -60,6 +77,10 @@ export default function SingularityEssayPage() {
         <em>The Holy Science</em> (1894), Sri Yukteswar proposed a shorter cycle
         in which humanity is already climbing.
       </p>
+      <EssayStill
+        src="/images/protocol/cards/selector-transition-reset.webp"
+        alt="AI illustration: a smooth dark stone resting in still water at the turn of the day"
+      />
 
       <h2>Why we hold them side by side</h2>
       <blockquote>We aren&apos;t predicting either one.</blockquote>
@@ -76,12 +97,20 @@ export default function SingularityEssayPage() {
         intelligence well. That&apos;s where subjective inquiry and objective
         reality meet.
       </p>
+      <EssayStill
+        src="/images/mind-citta.webp"
+        alt="AI illustration: gold dust settling in layered sediment in a dark stone basin"
+      />
       <blockquote>
         The lab can extend the vessel, but only practice decides what lives in
         it.
       </blockquote>
 
       <h2>What that means in practice</h2>
+      <EssayStill
+        src="/home/vessel-cue-still.webp"
+        alt="AI illustration: a hammered copper vessel beside a lit oil lamp, water, and fresh leaves"
+      />
       <p>
         Strengthen the vessel now: sleep, rhythm, movement, clean inputs and a
         daily practice that steadies the mind.
