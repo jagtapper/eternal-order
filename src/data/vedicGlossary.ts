@@ -8,6 +8,8 @@ export type VedicGlossaryId =
   | "yuga"
   | "satya"
   | "satya-yuga"
+  | "kali-yuga"
+  | "rishi"
   | "treta"
   | "dvapara"
   | "kali"
@@ -128,6 +130,14 @@ export const vedicGlossary: Record<VedicGlossaryId, VedicGlossaryEntry> = {
   "satya-yuga": {
     term: "Satya Yuga",
     meaning: "The first age in the long cycle, when truth and conduct still match.",
+  },
+  "kali-yuga": {
+    term: "Kali Yuga",
+    meaning: "The thin age, when remembering becomes daily practice.",
+  },
+  rishi: {
+    term: "Rishi",
+    meaning: "A seer who received and kept the old teaching.",
   },
   treta: {
     term: "Treta",
@@ -470,6 +480,8 @@ export const vedicMatchers: { key: VedicGlossaryId; source: string }[] = [
   { key: "sanatan-dharma", source: "Sanatan Dharma" },
   { key: "maha-yuga", source: "Maha-Yuga" },
   { key: "satya-yuga", source: "Satya Yuga" },
+  { key: "kali-yuga", source: "Kali Yuga" },
+  { key: "rishi", source: "Rishis?" },
   { key: "sri-yantra", source: "Sri Yantra" },
   { key: "yantra", source: "Yantras?" },
   { key: "dinacharya", source: "Dinacharya" },

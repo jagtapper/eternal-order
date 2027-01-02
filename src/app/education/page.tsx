@@ -2,6 +2,7 @@ import { IndexFrame } from "@/components/content/IndexFrame";
 import { YugaSignalBlock } from "@/components/content/YugaSignal";
 import { FamilyGuideCards } from "@/components/guides/RelatedGuides";
 import { WordsNote } from "@/components/guides/WordsNote";
+import { singularityEssay } from "@/data/singularityEssay";
 import { getAll } from "@/lib/content";
 import { getFrontierCards } from "@/lib/frontier";
 import type { Metadata } from "next";
@@ -18,7 +19,7 @@ export default function EducationPage() {
       <IndexFrame
         title="Education"
         lede="A way of life, walked in pieces: how the mind is built, four ages, four aims, how a society divided its labor, two rows of fives, then the stories."
-        pieces={getAll("education")}
+        pieces={[singularityEssay, ...getAll("education")]}
       />
       <div className="px-5 pb-8 md:px-8">
         <div className="mx-auto max-w-[1180px]">

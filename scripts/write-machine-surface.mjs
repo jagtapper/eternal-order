@@ -394,6 +394,11 @@ function llmsTxtDocument() {
     "",
     "## Education essays",
     "",
+    mdLink(
+      "The Singularity and the Satya Yuga: why they might rhyme",
+      `${BASE}/education/singularity-and-satya-yuga`,
+      "Two maps of the same horizon: a coming Singularity and the Satya Yuga, held side by side without a promised date.",
+    ),
     ...essays.map((essay) =>
       mdLink(essay.title, `${BASE}/education/${essay.slug}`, essay.description),
     ),
