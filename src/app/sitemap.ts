@@ -11,6 +11,7 @@ export default function sitemap() {
     "/education/share-hinduism-with-your-childs-school",
     "/education/hindu-festivals-time-off-work",
     "/education/hindu-traditions-in-interfaith-families",
+    "/education/singularity-and-satya-yuga",
     "/michigan-hindu-community",
     "/videos",
     "/digests",

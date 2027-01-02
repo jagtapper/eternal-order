@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { VedicTerm } from "@/components/VedicTerm";
 
 const DESKTOP_LOOP = "/protocol/hero-vessel-loop.mp4";
@@ -124,16 +125,14 @@ export function ProtocolHero() {
             See personalized inputs ↓
           </a>
         </div>
-        {/* Essay still in Bhau's review. Restore this link when /education/singularity-and-satya-yuga is published.
         <p className="mt-4">
-          <a
+          <Link
             href="/education/singularity-and-satya-yuga"
             className="text-[13px] tracking-[0.04em] text-ivory-dim underline decoration-gold/40 underline-offset-4 transition-colors duration-500 hover:text-gold"
           >
             Why we think the Singularity and Satya Yuga may rhyme
-          </a>
+          </Link>
         </p>
-        */}
       </div>
     </section>
   );
